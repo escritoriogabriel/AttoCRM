@@ -2,7 +2,29 @@
   "name": "attocrm",
   "private": true,
   "packageManager": "pnpm@10.18.3",
-  "scripts": { "dev": "pnpm --parallel --filter @attocrm/api --filter @attocrm/web dev", "build": "pnpm -r build", "test": "pnpm --filter @attocrm/api test", "lint": "pnpm -r lint", "format": "prettier --write .", "db:migrate": "pnpm --filter @attocrm/api prisma:migrate", "db:seed": "pnpm --filter @attocrm/api prisma:seed", "prepare": "husky" },
-  "devDependencies": { "@types/node": "^22.15.3", "husky": "^9.1.7", "lint-staged": "^16.1.2", "prettier": "^3.5.3", "typescript": "^5.8.3" },
-  "lint-staged": { "*.{ts,tsx,js,json,md}": "prettier --write" }
+  "scripts": {
+    "dev": "pnpm --parallel --filter @attocrm/api --filter @attocrm/web dev",
+    "build": "pnpm -r build",
+    "test": "pnpm --filter @attocrm/api test",
+    "lint": "pnpm -r lint",
+    "format": "prettier --write .",
+    "db:migrate": "pnpm --filter @attocrm/api prisma:migrate",
+    "db:seed": "pnpm --filter @attocrm/api prisma:seed",
+    "prepare": "husky",
+    "dev:local": "bash infra/scripts/dev-local.sh",
+    "db:validate": "pnpm --filter @attocrm/api prisma:validate",
+    "typecheck": "pnpm --filter @attocrm/api exec tsc --noEmit && pnpm --filter @attocrm/web exec tsc --noEmit"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.15.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.2",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.71.2"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,json,md}": "prettier --write"
+  }
 }
