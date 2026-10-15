@@ -1,0 +1,281 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+enum UserRole {
+ ADMIN
+ MANAGER
+ AGENT
+}
+enum ChannelStatus {
+ DISCONNECTED
+ CONNECTING
+ WAITING_QR
+ CONNECTED
+ ERROR
+}
+enum ConversationStatus {
+ OPEN
+ PENDING
+ SNOOZED
+ CLOSED
+}
+enum MessageDirection {
+ INBOUND
+ OUTBOUND
+}
+enum MessageStatus {
+ QUEUED
+ SENT
+ DELIVERED
+ READ
+ FAILED
+}
+enum MessageType {
+ TEXT
+ IMAGE
+ AUDIO
+ VIDEO
+ DOCUMENT
+ OTHER
+}
+enum OpportunityStatus {
+ OPEN
+ WON
+ LOST
+}
+enum TaskStatus {
+ PENDING
+ IN_PROGRESS
+ DONE
+ CANCELED
+}
+enum TaskPriority {
+ LOW
+ MEDIUM
+ HIGH
+ URGENT
+}
+enum ReceivableStatus {
+ OPEN
+ PAID
+ OVERDUE
+ CANCELED
+}
+enum TemplateCategory {
+ WELCOME
+ FOLLOW_UP
+ PAYMENT
+ SCHEDULING
+ OTHER
+}
+model User {
+ id String @id @default(cuid())
+ name String
+ email String @unique
+ passwordHash String
+ role UserRole @default(AGENT)
+ isActive Boolean @default(true)
+ teamId String?
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+model Team {
+ id String @id @default(cuid())
+ name String @unique
+ description String?
+ isActive Boolean @default(true)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+model WhatsAppChannel {
+ id String @id @default(cuid())
+ name String
+ waAkgSessionId String @unique
+ phoneNumber String?
+ status ChannelStatus @default(DISCONNECTED)
+ teamId String?
+ isActive Boolean @default(true)
+ lastConnectedAt DateTime?
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+model Contact {
+ id String @id @default(cuid())
+ name String?
+ phone String @unique
+ email String?
+ company String?
+ source String?
+ notes String?
+ isBlocked Boolean @default(false)
+ isAnonymized Boolean @default(false)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+model Conversation {
+ id String @id @default(cuid())
+ channelId String
+ contactId String
+ assignedUserId String?
+ assignedTeamId String?
+ status ConversationStatus @default(OPEN)
+ unreadCount Int @default(0)
+ version Int @default(0)
+ lastMessageAt DateTime?
+ lastInboundMessageAt DateTime?
+ lastOutboundMessageAt DateTime?
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+model Message {
+ id String @id @default(cuid())
+ conversationId String
+ externalMessageId String?
+ direction MessageDirection
+ status MessageStatus
+ type MessageType
+ body String?
+ mediaUrl String?
+ mediaMimeType String?
+ sentByUserId String?
+ sentAt DateTime?
+ deliveredAt DateTime?
+ readAt DateTime?
+ failedAt DateTime?
+ failureReason String?
+ createdAt DateTime @default(now())
+ @@unique([externalMessageId,direction])
+}
+model Tag {
+ id String @id @default(cuid())
+ name String @unique
+ color String
+ isActive Boolean @default(true)
+}
+model ContactTag {
+ contactId String
+ tagId String
+ @@id([contactId,tagId])
+}
+model Pipeline {
+ id String @id @default(cuid())
+ name String @unique
+ isDefault Boolean @default(false)
+ isActive Boolean @default(true)
+}
+model PipelineStage {
+ id String @id @default(cuid())
+ pipelineId String
+ name String
+ position Int
+ color String?
+ isFinal Boolean @default(false)
+ @@unique([pipelineId,position])
+}
+model Opportunity {
+ id String @id @default(cuid())
+ contactId String
+ pipelineId String
+ stageId String
+ title String
+ estimatedValue Decimal? @db.Decimal(14,2)
+ status OpportunityStatus @default(OPEN)
+ assignedUserId String?
+ lostReason String?
+ expectedCloseDate DateTime?
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+model Task {
+ id String @id @default(cuid())
+ title String
+ description String?
+ status TaskStatus @default(PENDING)
+ priority TaskPriority @default(MEDIUM)
+ dueAt DateTime?
+ completedAt DateTime?
+ assignedUserId String
+ contactId String?
+ opportunityId String?
+ conversationId String?
+ createdByUserId String
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+model CalendarEvent {
+ id String @id @default(cuid())
+ title String
+ description String?
+ startsAt DateTime
+ endsAt DateTime
+ assignedUserId String
+ contactId String?
+ opportunityId String?
+ createdByUserId String
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+model Receivable {
+ id String @id @default(cuid())
+ description String
+ amount Decimal @db.Decimal(14,2)
+ dueDate DateTime
+ paidAt DateTime?
+ status ReceivableStatus @default(OPEN)
+ contactId String?
+ opportunityId String?
+ createdByUserId String
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+model MessageTemplate {
+ id String @id @default(cuid())
+ name String @unique
+ category TemplateCategory
+ content String
+ isActive Boolean @default(true)
+ createdByUserId String
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+model ConsentRecord {
+ id String @id @default(cuid())
+ contactId String
+ purpose String
+ granted Boolean
+ source String
+ recordedAt DateTime @default(now())
+ revokedAt DateTime?
+}
+model AuditLog {
+ id String @id @default(cuid())
+ userId String?
+ action String
+ entityType String
+ entityId String?
+ previousData Json?
+ newData Json?
+ ipAddress String?
+ createdAt DateTime @default(now())
+}
+model RefreshToken {
+ id String @id @default(cuid())
+ tokenHash String @unique
+ userId String
+ expiresAt DateTime
+ createdAt DateTime @default(now())
+}
+model RawWebhookEvent {
+ id String @id @default(cuid())
+ dedupeKey String @unique
+ eventType String
+ payload Json
+ receivedAt DateTime @default(now())
+ processedAt DateTime?
+ attempts Int @default(0)
+ error String?
+}

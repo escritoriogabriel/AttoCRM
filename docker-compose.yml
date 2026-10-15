@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: attocrm, POSTGRES_USER: attocrm, POSTGRES_PASSWORD: attocrm_local_password }
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U attocrm -d attocrm"], interval: 5s, timeout: 5s, retries: 20 }
+    networks: [internal]
+  redis:
+    image: redis:7-alpine
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 20 }
+    networks: [internal]
+  wa-akg-db:
+    image: mysql:8.0
+    environment: { MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-wa_akg_local_password}, MYSQL_DATABASE: wa_akg }
+    volumes: [wa_akg_mysql:/var/lib/mysql]
+    healthcheck: { test: ["CMD", "mysqladmin", "ping", "-h", "localhost"], interval: 10s, timeout: 5s, retries: 20 }
+    networks: [internal]
+  wa-akg:
+    build:
+      context: https://github.com/mrifqidaffaaditya/WA-AKG.git#c7dd01a04339e4363b549beb3a41fe02cf131acb
+    environment:
+      DATABASE_URL: mysql://root:${MYSQL_ROOT_PASSWORD:-wa_akg_local_password}@wa-akg-db:3306/wa_akg
+      AUTH_SECRET: ${WA_AKG_AUTH_SECRET}
+      BASE_URL: http://localhost:3002
+      NEXTAUTH_URL: http://localhost:3002
+      ADMIN_EMAIL: ${WA_AKG_ADMIN_EMAIL:-gateway@attocrm.local}
+      ADMIN_PASSWORD: ${WA_AKG_ADMIN_PASSWORD:-ChangeThisGatewayPassword123!}
+      TZ: America/Sao_Paulo
+      NEXT_PUBLIC_SWAGGER_ENABLED: "false"
+    ports: ["3002:3000"]
+    volumes: [wa_akg_data:/app/data, wa_akg_uploads:/app/uploads]
+    depends_on: { wa-akg-db: { condition: service_healthy } }
+    networks: [internal]
+  attocrm-api:
+    build: { context: ., dockerfile: infra/docker/api.Dockerfile }
+    environment:
+      DATABASE_URL: postgresql://attocrm:attocrm_local_password@postgres:5432/attocrm?schema=public
+      REDIS_URL: redis://redis:6379
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@attocrm.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-ChangeThisLocalPassword123!}
+      WA_AKG_URL: http://wa-akg:3000
+      WA_AKG_CALLBACK_URL: http://attocrm-api:3001/api/webhooks/wa-akg
+      WA_AKG_WEBHOOK_SECRET: ${WA_AKG_WEBHOOK_SECRET}
+      TZ: America/Sao_Paulo
+    ports: ["3001:3001"]
+    depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy } }
+    networks: [internal]
+  attocrm-web:
+    build: { context: ., dockerfile: infra/docker/web.Dockerfile, args: { NEXT_PUBLIC_API_URL: http://localhost:3001/api } }
+    ports: ["3000:3000"]
+    depends_on: [attocrm-api]
+    networks: [internal]
+volumes: { postgres_data: {}, wa_akg_mysql: {}, wa_akg_data: {}, wa_akg_uploads: {} }
+networks: { internal: { driver: bridge } }
