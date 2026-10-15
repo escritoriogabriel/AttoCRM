@@ -11,7 +11,7 @@
     "db:migrate": "pnpm --filter @attocrm/api prisma:migrate",
     "db:seed": "pnpm --filter @attocrm/api prisma:seed",
     "prepare": "husky",
-    "dev:local": "bash infra/scripts/dev-local.sh",
+    "dev:local": "node infra/scripts/dev-local.mjs",
     "db:validate": "pnpm --filter @attocrm/api prisma:validate",
     "typecheck": "pnpm --filter @attocrm/api exec tsc --noEmit && pnpm --filter @attocrm/web exec tsc --noEmit"
   },
