@@ -1,6 +1,7 @@
 import { existsSync, copyFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { spawnSync, spawn } from "node:child_process";
+import { createConnection } from "node:net";
 import process from "node:process";
 
 const root = process.cwd();
@@ -26,6 +27,20 @@ function run(command, args, options = {}) {
   if (result.error || result.status !== 0) process.exit(result.status ?? 1);
 }
 
+function portOpen(host, port, timeoutMs = 1500) {
+  return new Promise((resolve) => {
+    const socket = createConnection({ host, port });
+    const finish = (open) => {
+      socket.destroy();
+      resolve(open);
+    };
+    socket.setTimeout(timeoutMs);
+    socket.once("connect", () => finish(true));
+    socket.once("timeout", () => finish(false));
+    socket.once("error", () => finish(false));
+  });
+}
+
 if (!commandExists("node", ["--version"])) fail("Node.js 22+ é obrigatório.");
 if (!commandExists(pnpm, ["--version"])) fail("pnpm 10.18.3+ é obrigatório.");
 if (!existsSync(envFile)) {
@@ -42,12 +57,12 @@ if (!isWindows && commandExists("systemctl", ["--version"])) {
   spawnSync("sudo", ["systemctl", "start", "postgresql", "redis-server"], { stdio: "ignore" });
 }
 
-if (!commandExists("pg_isready", ["-h", "localhost", "-p", "5432"])) {
+if (!(await portOpen("127.0.0.1", 5432))) {
   fail(isWindows
-    ? "PostgreSQL não respondeu em localhost:5432. Instale o PostgreSQL, inicie o serviço no Windows e execute novamente."
+    ? "PostgreSQL não respondeu em localhost:5432. Verifique se o serviço postgresql-x64-18 está Running."
     : "PostgreSQL não está disponível em localhost:5432.");
 }
-if (!commandExists("redis-cli", ["ping"])) {
+if (!(await portOpen("127.0.0.1", 6379))) {
   fail(isWindows
     ? "Redis não respondeu em localhost:6379. Inicie o Redis/WSL ou um serviço Redis compatível e execute novamente."
     : "Redis não está disponível em localhost:6379.");
