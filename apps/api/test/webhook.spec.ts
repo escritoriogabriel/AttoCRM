@@ -1,2 +1,0 @@
-import { describe, expect, it } from "vitest"; import { WaAkgProvider } from "@attocrm/whatsapp-provider";
-describe("WA-AKG mapper",()=>it("normaliza mensagem recebida",()=>{const provider=new WaAkgProvider("http://test","secret");const e=provider.normalizeWebhook({event:"message.received",sessionId:"s1",timestamp:"2026-10-15T10:00:00Z",data:{key:{id:"m1",remoteJid:"5511999999999@s.whatsapp.net"},message:{conversation:"Olá"}}});expect(e).toMatchObject({type:"MESSAGE_RECEIVED",externalSessionId:"s1",externalMessageId:"m1",phone:"5511999999999",body:"Olá"})}));

@@ -1,9 +1,0 @@
-node_modules
-.next
-dist
-.env
-*.log
-# apps/api/prisma/migrations
-
-*.tsbuildinfo
-apps/web/next-env.d.ts
