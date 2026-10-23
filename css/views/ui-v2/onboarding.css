@@ -1,0 +1,1062 @@
+/* Core Onboarding Styling — Light Blue Mineral & Champagne Gold with Normalized Height & Slide Carousel */
+#guidedTourBackdrop {
+  --tour-bg: #131618;
+  --tour-surface: #1a1e21;
+  --tour-soft: #202529;
+  --tour-text: #eceeed;
+  --tour-muted: #8e979d;
+  --tour-line: #2e353b;
+  --tour-accent-blue: #6b9ac4;
+  --tour-accent-blue-soft: rgba(107, 154, 196, 0.12);
+  --tour-accent-gold: #dfbe6a;
+  --tour-accent-gold-soft: rgba(223, 190, 106, 0.14);
+  --tour-accent: #dfbe6a;
+  --tour-accent-soft: rgba(223, 190, 106, 0.14);
+  --tour-input-bg: #202529;
+  --tour-input-border: #343b40;
+  --tour-card-grad: linear-gradient(135deg, rgba(26, 30, 33, 0.98) 0%, rgba(19, 24, 30, 0.98) 100%);
+  background: rgba(8, 10, 11, .74);
+  backdrop-filter: blur(8px);
+}
+
+html[data-theme="light"] #guidedTourBackdrop {
+  --tour-bg: #f8fafc;
+  --tour-surface: #ffffff;
+  --tour-soft: #f1f5f9;
+  --tour-text: #1e293b;
+  --tour-muted: #64748b;
+  --tour-line: #e2e8f0;
+  --tour-accent-blue: #4a728e;
+  --tour-accent-blue-soft: rgba(74, 114, 142, 0.08);
+  --tour-accent-gold: #c5a046;
+  --tour-accent-gold-soft: rgba(197, 160, 70, 0.12);
+  --tour-accent: #c5a046;
+  --tour-accent-soft: rgba(197, 160, 70, 0.12);
+  --tour-input-bg: #ffffff;
+  --tour-input-border: #cbd5e1;
+  --tour-card-grad: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  background: rgba(15, 23, 42, .45);
+}
+
+/* Standardized & Normalized Modal Box */
+#guidedTourBackdrop .guided-tour-modal {
+  width: min(820px, calc(100vw - 32px));
+  height: min(670px, 92vh);
+  max-height: min(92vh, 670px);
+  min-height: 540px;
+  border: 1px solid var(--tour-line);
+  border-radius: 18px;
+  color: var(--tour-text);
+  background: var(--tour-surface);
+  box-shadow: 0 24px 70px -32px rgba(0, 0, 0, .60);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+
+#guidedTourBackdrop .tour-header {
+  flex: 0 0 auto;
+  height: 56px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--tour-line);
+  background: var(--tour-bg);
+}
+
+#guidedTourBackdrop .tour-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--tour-accent-blue);
+}
+#guidedTourBackdrop .tour-brand-dark { display: inline-block; height: 22px; width: auto; }
+#guidedTourBackdrop .tour-brand-light { display: none; height: 22px; width: auto; }
+html[data-theme="light"] #guidedTourBackdrop .tour-brand-dark { display: none; }
+html[data-theme="light"] #guidedTourBackdrop .tour-brand-light { display: inline-block; }
+
+#guidedTourBackdrop .tour-header .icon-button {
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--tour-muted);
+  border-color: transparent;
+}
+#guidedTourBackdrop .tour-header .icon-button:hover {
+  color: var(--tour-text);
+  border-color: var(--tour-line);
+  background: var(--tour-soft);
+  transform: none;
+}
+
+/* Stepper Header — Fixed Height */
+#guidedTourBackdrop .tour-stepper {
+  flex: 0 0 auto;
+  height: 44px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 24px;
+  background: var(--tour-bg);
+  border-bottom: 1px solid var(--tour-line);
+}
+
+#guidedTourBackdrop .tour-step-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--tour-muted);
+  letter-spacing: .02em;
+  transition: all 180ms ease;
+  cursor: pointer;
+}
+#guidedTourBackdrop .tour-step-indicator.active,
+#guidedTourBackdrop:has(.tour-slide.active[data-slide="0"]) .tour-step-indicator[data-step="0"],
+#guidedTourBackdrop:has(.tour-slide.active[data-slide="1"]) .tour-step-indicator[data-step="1"],
+#guidedTourBackdrop:has(.tour-slide.active[data-slide="2"]) .tour-step-indicator[data-step="2"],
+#guidedTourBackdrop:has(.tour-slide.active[data-slide="3"]) .tour-step-indicator[data-step="3"],
+#guidedTourBackdrop:has(.tour-slide.active[data-slide="4"]) .tour-step-indicator[data-step="4"],
+#guidedTourBackdrop:has(.tour-slide.active[data-slide="5"]) .tour-step-indicator[data-step="5"] {
+  color: var(--tour-accent-blue) !important;
+  font-weight: 700;
+}
+
+#guidedTourBackdrop .tour-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 10.5px;
+  font-weight: 700;
+  border: 1px solid var(--tour-line);
+  background: var(--tour-soft);
+  color: var(--tour-muted);
+  transition: all 180ms ease;
+}
+#guidedTourBackdrop .tour-step-indicator.active .tour-step-num,
+#guidedTourBackdrop:has(.tour-slide.active[data-slide="0"]) .tour-step-indicator[data-step="0"] .tour-step-num,
+#guidedTourBackdrop:has(.tour-slide.active[data-slide="1"]) .tour-step-indicator[data-step="1"] .tour-step-num,
+#guidedTourBackdrop:has(.tour-slide.active[data-slide="2"]) .tour-step-indicator[data-step="2"] .tour-step-num,
+#guidedTourBackdrop:has(.tour-slide.active[data-slide="3"]) .tour-step-indicator[data-step="3"] .tour-step-num,
+#guidedTourBackdrop:has(.tour-slide.active[data-slide="4"]) .tour-step-indicator[data-step="4"] .tour-step-num,
+#guidedTourBackdrop:has(.tour-slide.active[data-slide="5"]) .tour-step-indicator[data-step="5"] .tour-step-num {
+  border-color: var(--tour-accent-gold) !important;
+  background: var(--tour-accent-gold) !important;
+  color: #1a1813 !important;
+  box-shadow: 0 2px 8px rgba(212, 175, 55, .32) !important;
+}
+
+#guidedTourBackdrop:has(.tour-slide.active:not([data-slide="0"])) .tour-step-indicator[data-step="0"] {
+  color: var(--tour-muted) !important;
+  font-weight: 600 !important;
+}
+#guidedTourBackdrop:has(.tour-slide.active:not([data-slide="0"])) .tour-step-indicator[data-step="0"] .tour-step-num {
+  border-color: var(--tour-line) !important;
+  background: var(--tour-soft) !important;
+  color: var(--tour-muted) !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 640px) {
+  #guidedTourBackdrop .tour-stepper { padding: 0 12px; justify-content: center; gap: 10px; }
+  #guidedTourBackdrop .tour-step-indicator span:not(.tour-step-num) { display: none; }
+}
+
+/* Fixed Slides Container & Clean Modal Transitions */
+#guidedTourBackdrop .tour-slides-container {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  height: calc(100% - 56px - 44px - 76px) !important;
+  max-height: calc(100% - 56px - 44px - 76px) !important;
+  position: relative !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+#guidedTourBackdrop .tour-slides-track {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#guidedTourBackdrop .tour-slide {
+  display: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  padding: 18px 32px 14px 32px !important;
+  overflow-y: auto !important;
+  opacity: 0;
+  pointer-events: none;
+}
+#guidedTourBackdrop .tour-slide.active {
+  display: block !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  animation: tourFadeInSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes tourFadeInSlide {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero & Subtitle — Azul Claro Mineral */
+#guidedTourBackdrop .tour-slide-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+#guidedTourBackdrop .tour-slide-hero h2 {
+  margin: 0 0 4px;
+  color: var(--tour-text);
+  font: 600 clamp(22px, 2.8vw, 30px)/1.15 "Playfair Display", Georgia, serif;
+}
+#guidedTourBackdrop .tour-slide-hero p {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--tour-accent-blue);
+}
+
+/* Icon Box — Azul Claro Translúcido com Borda Dourada Suave */
+#guidedTourBackdrop .tour-icon-box {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border: 1px solid rgba(212, 175, 55, 0.30);
+  border-radius: 12px;
+  color: var(--tour-accent-gold);
+  background: var(--tour-accent-blue-soft);
+  display: grid;
+  place-items: center;
+  box-shadow: none;
+}
+#guidedTourBackdrop .tour-icon-box svg { filter: none; }
+
+/* Action Buttons — Dourado Claro Champagne Nobre */
+#guidedTourBackdrop .button.gold {
+  color: #1a1813 !important;
+  background: linear-gradient(135deg, #dfbe6a 0%, #d4af37 100%) !important;
+  border: 1px solid #d4af37 !important;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.28);
+  transition: all 180ms ease;
+}
+#guidedTourBackdrop .button.gold:hover {
+  background: linear-gradient(135deg, #e8cb7d 0%, #dfbe6a 100%) !important;
+  border-color: #c5a046 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.38);
+}
+html:not([data-theme="light"]) #guidedTourBackdrop .button.gold {
+  color: #0f1214 !important;
+  background: linear-gradient(135deg, #e5ca78 0%, #d4af37 100%) !important;
+  border-color: #e5ca78 !important;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.32);
+}
+
+#guidedTourBackdrop .button.ghost {
+  color: var(--tour-text);
+  border-color: var(--tour-line);
+  background: transparent;
+}
+#guidedTourBackdrop .button.ghost:hover {
+  background: var(--tour-soft);
+  border-color: var(--tour-muted);
+}
+
+#guidedTourBackdrop .tour-dot.active::before {
+  width: 28px;
+  background: var(--tour-accent-gold);
+}
+
+#guidedTourBackdrop .hidden,
+#guidedTourBackdrop [hidden] {
+  display: none !important;
+}
+
+#guidedTourBackdrop .tour-footer .button,
+#guidedTourBackdrop #tourSkipButton,
+#guidedTourBackdrop #tourPrevButton,
+#guidedTourBackdrop #tourNextButton {
+  min-height: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 13px !important;
+  border-radius: 8px !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+}
+
+/* Fixed Footer Position — Zero Cutoff */
+#guidedTourBackdrop .tour-footer {
+  flex: 0 0 76px !important;
+  height: 76px !important;
+  min-height: 76px !important;
+  max-height: 76px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 28px !important;
+  border-top: 1px solid var(--tour-line) !important;
+  background: var(--tour-bg) !important;
+  margin-top: auto !important;
+  position: relative !important;
+  z-index: 20 !important;
+}
+
+#guidedTourBackdrop .tour-nav-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  height: 44px !important;
+}
+
+#guidedTourBackdrop .tour-dots {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 44px !important;
+}
+
+#guidedTourBackdrop .tour-dot {
+  position: relative;
+  display: grid !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  place-items: center !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+}
+#guidedTourBackdrop .tour-dot::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  content: "";
+  background: var(--tour-line);
+  transition: width 160ms ease, background-color 160ms ease;
+}
+#guidedTourBackdrop .tour-dot:focus-visible,
+#guidedTourBackdrop button:focus-visible {
+  outline: 2px solid var(--tour-accent-gold);
+  outline-offset: 3px;
+}
+
+/* Layout & Media Col */
+#guidedTourBackdrop .onboarding-interactive-layout {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 600px) {
+  #guidedTourBackdrop .onboarding-interactive-layout { grid-template-columns: 1fr; gap: 16px; }
+}
+#guidedTourBackdrop .onboarding-media-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+#guidedTourBackdrop .onboarding-avatar-frame {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid var(--tour-accent-gold);
+  background: var(--tour-soft);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.20);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+#guidedTourBackdrop .onboarding-avatar-frame:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.30);
+}
+#guidedTourBackdrop .onboarding-avatar-img { width: 100%; height: 100%; object-fit: cover; }
+#guidedTourBackdrop .onboarding-avatar-initials {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--tour-accent-gold);
+  letter-spacing: .05em;
+  user-select: none;
+}
+#guidedTourBackdrop .onboarding-logo-frame {
+  width: 100%;
+  min-height: 96px;
+  max-height: 104px;
+  border-radius: 12px;
+  border: 1px dashed var(--tour-line);
+  background: var(--tour-soft);
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  overflow: hidden;
+  transition: border-color 180ms ease;
+}
+#guidedTourBackdrop .onboarding-logo-frame:hover { border-color: var(--tour-accent-gold); }
+#guidedTourBackdrop .onboarding-logo-img { max-width: 100%; max-height: 76px; object-fit: contain; }
+#guidedTourBackdrop .onboarding-logo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--tour-muted);
+  font-size: 11px;
+}
+#guidedTourBackdrop .onboarding-logo-placeholder svg { width: 26px; height: 26px; color: var(--tour-accent-gold); }
+
+/* Form Fields Styling */
+#guidedTourBackdrop .onboarding-fields-col {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+#guidedTourBackdrop .onboarding-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+#guidedTourBackdrop .onboarding-field-row.three-col {
+  grid-template-columns: 1fr 90px;
+}
+@media (max-width: 480px) {
+  #guidedTourBackdrop .onboarding-field-row { grid-template-columns: 1fr; gap: 12px; }
+  #guidedTourBackdrop .onboarding-field-row.three-col { grid-template-columns: 1fr 1fr; }
+}
+#guidedTourBackdrop .onboarding-input-group label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--tour-muted);
+}
+#guidedTourBackdrop .onboarding-input-group input,
+#guidedTourBackdrop .onboarding-input-group select {
+  height: 40px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--tour-input-border);
+  background: var(--tour-input-bg);
+  color: var(--tour-text);
+  font-size: 13.5px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+#guidedTourBackdrop .onboarding-input-group input:focus,
+#guidedTourBackdrop .onboarding-input-group select:focus {
+  border-color: var(--tour-accent-blue);
+  box-shadow: 0 0 0 3px var(--tour-accent-blue-soft);
+}
+#guidedTourBackdrop .onboarding-media-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--tour-line);
+  background: var(--tour-soft);
+  color: var(--tour-text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 180ms ease;
+}
+#guidedTourBackdrop .onboarding-media-btn:hover {
+  border-color: var(--tour-accent-gold);
+  color: var(--tour-accent-gold);
+}
+
+/* Slide 0 Features Grid & Cards — Spacious & Elegant */
+#guidedTourBackdrop .tour-features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 16px 0 14px;
+}
+@media (max-width: 600px) {
+  #guidedTourBackdrop .tour-features-grid { grid-template-columns: 1fr; gap: 12px; }
+}
+#guidedTourBackdrop .tour-feature-card {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--tour-soft);
+  border: 1px solid var(--tour-line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 180ms ease;
+}
+#guidedTourBackdrop .tour-feature-card:hover {
+  border-color: var(--tour-accent-gold);
+  background: color-mix(in srgb, var(--tour-accent-gold) 4%, var(--tour-soft));
+}
+#guidedTourBackdrop .tour-feature-card strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tour-accent-gold);
+  line-height: 1.3;
+}
+#guidedTourBackdrop .tour-feature-card span {
+  font-size: 11.5px;
+  color: var(--tour-muted);
+  line-height: 1.45;
+}
+#guidedTourBackdrop .tour-note {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--tour-accent-blue-soft);
+  border: 1px solid var(--tour-line);
+  color: var(--tour-muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+/* Informative Guidance Card for Input Slides (Slides 1 & 2) */
+#guidedTourBackdrop .onboarding-info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--tour-line);
+  background: var(--tour-soft);
+  margin-top: 10px;
+}
+#guidedTourBackdrop .info-card-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--tour-accent-blue-soft);
+  color: var(--tour-accent-blue);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+#guidedTourBackdrop .info-card-icon svg {
+  width: 18px;
+  height: 18px;
+}
+#guidedTourBackdrop .info-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+#guidedTourBackdrop .info-card-text strong {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tour-text);
+}
+#guidedTourBackdrop .info-card-text span {
+  font-size: 11.5px;
+  color: var(--tour-muted);
+  line-height: 1.45;
+}
+
+/* Theme Selector Cards — Slide 3 */
+#guidedTourBackdrop .onboarding-theme-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 14px 0 16px;
+}
+#guidedTourBackdrop .onboarding-theme-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 2px solid var(--tour-line);
+  background: var(--tour-soft);
+  cursor: pointer;
+  text-align: left;
+  transition: all 180ms ease;
+  min-height: 190px;
+  box-sizing: border-box;
+  gap: 8px;
+}
+#guidedTourBackdrop .onboarding-theme-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--tour-accent-gold);
+}
+#guidedTourBackdrop .onboarding-theme-card.active {
+  border-color: var(--tour-accent-gold);
+  background: var(--tour-accent-gold-soft);
+  box-shadow: 0 8px 24px -6px rgba(212, 175, 55, 0.20);
+}
+#guidedTourBackdrop .onboarding-theme-preview {
+  height: 64px;
+  border-radius: 8px;
+  margin-bottom: 4px;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+#guidedTourBackdrop .onboarding-theme-preview.dark-preview { background: #131618; }
+#guidedTourBackdrop .onboarding-theme-preview.dark-preview .preview-sidebar { width: 28%; background: #1a1e21; border-right: 1px solid #2e353b; }
+#guidedTourBackdrop .onboarding-theme-preview.dark-preview .preview-content { flex: 1; padding: 8px; }
+#guidedTourBackdrop .onboarding-theme-preview.dark-preview .preview-bar { height: 7px; background: #dfbe6a; border-radius: 4px; width: 60%; margin-bottom: 5px; }
+#guidedTourBackdrop .onboarding-theme-preview.dark-preview .preview-line { height: 5px; background: #343b40; border-radius: 3px; width: 90%; }
+#guidedTourBackdrop .onboarding-theme-preview.light-preview { background: #f8fafc; }
+#guidedTourBackdrop .onboarding-theme-preview.light-preview .preview-sidebar { width: 28%; background: #ffffff; border-right: 1px solid #e2e8f0; }
+#guidedTourBackdrop .onboarding-theme-preview.light-preview .preview-content { flex: 1; padding: 8px; }
+#guidedTourBackdrop .onboarding-theme-preview.light-preview .preview-bar { height: 7px; background: #c5a046; border-radius: 4px; width: 60%; margin-bottom: 5px; }
+#guidedTourBackdrop .onboarding-theme-preview.light-preview .preview-line { height: 5px; background: #cbd5e1; border-radius: 3px; width: 90%; }
+#guidedTourBackdrop .onboarding-theme-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+#guidedTourBackdrop .onboarding-theme-title { font-size: 13.5px; font-weight: 700; color: var(--tour-text); }
+#guidedTourBackdrop .theme-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+#guidedTourBackdrop .theme-pill-tag.dark-tag {
+  background: rgba(223, 190, 106, 0.15);
+  color: #dfbe6a;
+  border: 1px solid rgba(223, 190, 106, 0.3);
+}
+#guidedTourBackdrop .theme-pill-tag.light-tag {
+  background: rgba(74, 114, 142, 0.15);
+  color: var(--tour-accent-blue);
+  border: 1px solid rgba(74, 114, 142, 0.3);
+}
+#guidedTourBackdrop .onboarding-theme-desc { font-size: 11.5px; color: var(--tour-muted); line-height: 1.45; margin: 0; }
+
+/* Interactive Certificado Digital A1 — Slide 4 */
+#guidedTourBackdrop .onboarding-a1-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+#guidedTourBackdrop .onboarding-a1-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#guidedTourBackdrop .onboarding-a1-card {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  padding: 12px 18px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid var(--tour-line) !important;
+  background: var(--tour-soft) !important;
+  cursor: pointer !important;
+  transition: all 180ms cubic-bezier(0.2, 0, 0, 1) !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 62px !important;
+}
+#guidedTourBackdrop .onboarding-a1-card:hover {
+  border-color: var(--tour-accent-gold) !important;
+  background: color-mix(in srgb, var(--tour-accent-gold) 5%, var(--tour-soft)) !important;
+}
+#guidedTourBackdrop .onboarding-a1-card.active {
+  border-color: var(--tour-accent-gold) !important;
+  background: var(--tour-accent-gold-soft) !important;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.16) !important;
+}
+#guidedTourBackdrop .a1-card-radio {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  border: 2px solid var(--tour-line) !important;
+  flex: 0 0 20px !important;
+  display: grid !important;
+  place-items: center !important;
+  transition: all 180ms ease !important;
+  box-sizing: border-box !important;
+}
+#guidedTourBackdrop .onboarding-a1-card.active .a1-card-radio {
+  border-color: var(--tour-accent-gold) !important;
+  background: var(--tour-accent-gold) !important;
+  box-shadow: inset 0 0 0 3px var(--tour-surface) !important;
+}
+#guidedTourBackdrop .a1-card-content {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  text-align: left !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+#guidedTourBackdrop .a1-card-title {
+  font-size: 13.5px !important;
+  color: var(--tour-text) !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+#guidedTourBackdrop .a1-card-desc {
+  font-size: 11.5px !important;
+  color: var(--tour-muted) !important;
+  line-height: 1.4 !important;
+}
+
+/* Fixed 120px Aligned Badges on the Right Edge */
+#guidedTourBackdrop .a1-status-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 120px !important;
+  width: 120px !important;
+  min-width: 120px !important;
+  max-width: 120px !important;
+  height: 28px !important;
+  padding: 0 8px !important;
+  border-radius: 999px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+  line-height: 1 !important;
+  transition: all 180ms ease !important;
+}
+#guidedTourBackdrop .a1-status-badge.badge-recommended {
+  background: rgba(223, 190, 106, 0.16) !important;
+  color: #dfbe6a !important;
+  border: 1.5px solid #dfbe6a !important;
+}
+html[data-theme="light"] #guidedTourBackdrop .a1-status-badge.badge-recommended {
+  background: #fef8ee !important;
+  color: #946f19 !important;
+  border-color: #d4af37 !important;
+}
+#guidedTourBackdrop .a1-status-badge.badge-optional {
+  background: rgba(148, 163, 184, 0.12) !important;
+  color: #94a3b8 !important;
+  border: 1.5px solid #475569 !important;
+}
+html[data-theme="light"] #guidedTourBackdrop .a1-status-badge.badge-optional {
+  background: #f1f5f9 !important;
+  color: #64748b !important;
+  border-color: #cbd5e1 !important;
+}
+#guidedTourBackdrop .a1-status-badge.badge-free {
+  background: rgba(107, 154, 196, 0.16) !important;
+  color: #8ec5fc !important;
+  border: 1.5px solid #6b9ac4 !important;
+}
+html[data-theme="light"] #guidedTourBackdrop .a1-status-badge.badge-free {
+  background: #eef6fb !important;
+  color: #2c5979 !important;
+  border-color: #8cb6d8 !important;
+}
+
+#guidedTourBackdrop .onboarding-a1-upload-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--tour-line);
+  background: var(--tour-surface);
+}
+#guidedTourBackdrop .onboarding-a1-dropzone {
+  padding: 14px;
+  border: 1.5px dashed var(--tour-accent-gold);
+  border-radius: 10px;
+  background: var(--tour-accent-gold-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 160ms ease;
+}
+#guidedTourBackdrop .onboarding-a1-dropzone svg {
+  width: 24px;
+  height: 24px;
+  color: var(--tour-accent-gold);
+}
+#guidedTourBackdrop .onboarding-a1-dropzone span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tour-text);
+}
+#guidedTourBackdrop .onboarding-a1-dropzone small {
+  font-size: 10.5px;
+  color: var(--tour-muted);
+}
+#guidedTourBackdrop .onboarding-a1-password-row {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  gap: 10px;
+}
+#guidedTourBackdrop .onboarding-a1-password-row input {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--tour-input-border);
+  background: var(--tour-input-bg);
+  color: var(--tour-text);
+  font-size: 13px;
+  outline: none;
+}
+#guidedTourBackdrop .onboarding-a1-password-row button {
+  height: 40px;
+  min-height: 40px;
+  font-size: 12.5px;
+}
+#guidedTourBackdrop .onboarding-a1-feedback {
+  font-size: 11.5px;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+#guidedTourBackdrop .onboarding-a1-feedback.success { color: #10b981; background: rgba(16, 185, 129, 0.12); }
+#guidedTourBackdrop .onboarding-a1-feedback.error { color: #ef4444; background: rgba(239, 68, 68, 0.12); }
+
+/* De-cramped Guide Box with Generous Margins */
+#guidedTourBackdrop .onboarding-a1-guide-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+@media (max-width: 600px) {
+  #guidedTourBackdrop .onboarding-a1-guide-box { grid-template-columns: 1fr; gap: 10px; }
+}
+#guidedTourBackdrop .a1-guide-item {
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--tour-line);
+  background: var(--tour-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#guidedTourBackdrop .a1-guide-item strong {
+  display: block;
+  font-size: 10.5px;
+  color: var(--tour-accent-blue);
+  margin-bottom: 2px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+#guidedTourBackdrop .a1-guide-item p {
+  margin: 0;
+  font-size: 10.5px;
+  color: var(--tour-muted);
+  line-height: 1.36;
+}
+
+/* Virtual Executive Badge on Slide 5 */
+#guidedTourBackdrop .onboarding-badge-card {
+  margin: 16px auto 18px;
+  max-width: 480px;
+  padding: 22px 26px;
+  border-radius: 16px;
+  border: 1px solid var(--tour-accent-gold);
+  background: var(--tour-card-grad);
+  box-shadow: 0 18px 45px -12px rgba(212, 175, 55, 0.15);
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  animation: tourBadgeFloat 4s ease-in-out infinite;
+}
+#guidedTourBackdrop .onboarding-badge-card::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 220%;
+  height: 220%;
+  background: linear-gradient(60deg, transparent 40%, rgba(212, 175, 55, .08) 50%, transparent 60%);
+  transform: rotate(25deg);
+  animation: tourBadgeShine 6s linear infinite;
+  pointer-events: none;
+}
+#guidedTourBackdrop .badge-avatar-wrap {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2px solid var(--tour-accent-gold);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--tour-soft);
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .15);
+}
+#guidedTourBackdrop .badge-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
+#guidedTourBackdrop .badge-avatar-wrap .badge-initials {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--tour-accent-gold);
+  letter-spacing: .05em;
+  user-select: none;
+}
+#guidedTourBackdrop .badge-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  text-align: left;
+}
+#guidedTourBackdrop .badge-lawyer-name {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--tour-text);
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#guidedTourBackdrop .badge-oab-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--tour-accent-gold);
+  background: var(--tour-accent-gold-soft);
+  border: 1px solid var(--tour-accent-gold);
+  width: fit-content;
+}
+#guidedTourBackdrop .badge-office-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--tour-muted);
+}
+#guidedTourBackdrop .badge-office-logo-mini { width: 20px; height: 20px; object-fit: contain; border-radius: 4px; }
+#guidedTourBackdrop .onboarding-checklist {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--tour-muted);
+  flex-wrap: wrap;
+}
+#guidedTourBackdrop .onboarding-checklist span { display: inline-flex; align-items: center; gap: 6px; }
+#guidedTourBackdrop .onboarding-checklist .check-icon { color: var(--tour-accent-gold); font-weight: 800; }
+
+#guidedTourBackdrop .tour-features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+#guidedTourBackdrop .tour-feature-card {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--tour-line);
+  background: var(--tour-soft);
+  text-align: left;
+}
+#guidedTourBackdrop .tour-feature-card strong {
+  display: block;
+  font-size: 12px;
+  color: var(--tour-text);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+#guidedTourBackdrop .tour-feature-card span {
+  font-size: 11.5px;
+  color: var(--tour-muted);
+  line-height: 1.4;
+}
+#guidedTourBackdrop .tour-note {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--tour-accent-gold-soft);
+  border: 1px solid var(--tour-accent-gold);
+  color: var(--tour-text);
+}
+
+#guidedTourBackdrop .tour-status-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+#guidedTourBackdrop .tour-status-tag.tag-available {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+}
+
+@keyframes tourBadgeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes tourBadgeShine {
+  0% { transform: rotate(25deg) translate(-100%, -100%); }
+  100% { transform: rotate(25deg) translate(100%, 100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #guidedTourBackdrop .tour-slides-track { transition: none !important; }
+  #guidedTourBackdrop .tour-slide { transition: none !important; }
+  #guidedTourBackdrop *, #guidedTourBackdrop *::before, #guidedTourBackdrop *::after { transition-duration: 1ms !important; }
+}

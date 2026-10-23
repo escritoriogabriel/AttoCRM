@@ -1,0 +1,71 @@
+{
+  "name": "atrium",
+  "version": "2.1.1",
+  "description": "ATRIUM 2.1 — gestão jurídica local-first para escritórios brasileiros, com dados cifrados, fluxos supervisionados e integrações judiciais em modo de leitura.",
+  "homepage": "https://github.com/ricarossetto/Atrium-Senda#readme",
+  "author": "Ricardo de Luca Rossetto",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.19.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "setup:keys": "node scripts/setup-keys.mjs",
+    "collector": "node collector/agent.mjs",
+    "build:cloud": "node scripts/build-cloud-frontend.mjs",
+    "test:workspace": "node tests/multi_workspace.mjs && node tests/multi_workspace_restart.mjs",
+    "import:spreadsheet": "node scripts/import-spreadsheet.mjs",
+    "precheck": "node --check lib/documents/document-service.mjs && node --check lib/documents/document-intelligence.mjs && node --check lib/documents/document-metadata.mjs && node --check lib/search-index.mjs && node --check lib/registry/identifiers.mjs && node --check lib/registry/registry-service.mjs && node --check lib/http/registry-routes.mjs && node --check lib/whatsapp/evolution-client.mjs && node --check lib/whatsapp/whatsapp-service.mjs && node --check lib/http/whatsapp-routes.mjs && node --check js/features/whatsapp.js && node --check tests/whatsapp_integration.mjs && node --check js/core/legal-timeline.js && node --check js/core/client-context.js && node --check tests/legal_timeline.mjs && node --check tests/client_context.mjs && node --check tests/ui_v2_client_context.mjs && node --check tests/registry_intelligence.mjs && node --check tests/ui_v2_registry_intelligence.mjs && node --check tests/fresh_install_product_completion.mjs && node --check tests/cross_module_navigation.mjs && node --check tests/ui_v2_motion.mjs && node --check tests/visual_product_completion_motion.mjs && node --check tests/document_storage.mjs && node --check tests/document_intelligence.mjs && node --check tests/document_metadata.mjs && node --check tests/ui_v2_document_storage.mjs && node --check tests/ui_v2_document_intelligence.mjs && node --check tests/ui_v2_document_metadata.mjs && node --check tests/full_text_search.mjs && node --check tests/ui_v2_full_text_search.mjs && node --check tests/visual_ui_v2_full_text_search.mjs",
+    "check": "node scripts/check-syntax.mjs",
+    "check:ui-v2-final": "node --check tests/ui_v2_final_parity.mjs && node --check tests/ui_v2_final_accessibility.mjs && node --check tests/ui_v2_runtime_hygiene.mjs && node --check tests/visual_ui_v2_final_rollout.mjs",
+    "test:ui-v2-final": "node tests/ui_v2_final_parity.mjs && node tests/ui_v2_final_accessibility.mjs && node tests/ui_v2_runtime_hygiene.mjs && node tests/visual_ui_v2_final_rollout.mjs",
+    "test:security": "node tests/security.mjs",
+    "test:importer": "node tests/importer.mjs",
+    "test:rls": "node tests/rls.mjs",
+    "test:collector": "node tests/collector.mjs",
+    "test:eproc": "node tests/eproc_a1_totp_integration.mjs",
+    "test:judicial-discovery": "node tests/judicial_discovery.mjs",
+    "test:managed-judicial": "node tests/managed_judicial_connectivity.mjs && node tests/judicial_integrations_feature.mjs && node tests/ui_v2_judicial_integrations.mjs && node tests/ui_v2_judicial_integrations_accessibility.mjs",
+    "test:spec-contracts": "node tests/spec_contracts.mjs",
+    "test:email": "node tests/email_service.mjs",
+    "test:backup-restore": "node tests/backup_restore.mjs",
+    "test:visual": "node tests/visual_light_foundation.mjs",
+    "test:publications": "node tests/visual_publications_light.mjs",
+    "test:treatment": "node tests/publications_treatment.mjs",
+    "test:features": "node tests/features_validation.mjs && node tests/open_source_features.mjs && node tests/ai-context.mjs",
+    "test:smoke": "node tests/smoke.mjs",
+    "test:whatsapp": "node tests/whatsapp_integration.mjs",
+    "test:shared-components": "node tests/shared_components.mjs",
+    "test:onboarding": "node tests/onboarding_component.mjs",
+    "test:ui-v2": "node tests/ui_v2_mode_contract.mjs && node tests/ui_v2_foundation.mjs && node tests/ui_v2_dashboard.mjs && node tests/ui_v2_accessibility.mjs && node tests/ui_v2_processes.mjs && node tests/ui_v2_processes_accessibility.mjs && node tests/ui_v2_publications.mjs && node tests/ui_v2_publications_accessibility.mjs && node tests/ui_v2_tasks.mjs && node tests/ui_v2_tasks_accessibility.mjs && node tests/ui_v2_agenda.mjs && node tests/ui_v2_agenda_accessibility.mjs && node tests/ui_v2_contacts.mjs && node tests/ui_v2_contacts_accessibility.mjs && node tests/ui_v2_financial.mjs && node tests/ui_v2_financial_accessibility.mjs && node tests/ui_v2_documents.mjs && node tests/ui_v2_documents_accessibility.mjs && node tests/ui_v2_leads.mjs && node tests/ui_v2_leads_accessibility.mjs && node tests/ui_v2_assistant.mjs && node tests/ui_v2_assistant_accessibility.mjs && node tests/ui_v2_importer.mjs && node tests/ui_v2_importer_accessibility.mjs && node tests/ui_v2_audit.mjs && node tests/ui_v2_audit_accessibility.mjs && node tests/ui_v2_links.mjs && node tests/ui_v2_links_accessibility.mjs && node tests/ui_v2_visual_direction.mjs && node tests/visual_ui_v2_dashboard.mjs && node tests/visual_ui_v2_processes.mjs && node tests/visual_ui_v2_publications.mjs && node tests/visual_ui_v2_tasks.mjs && node tests/visual_ui_v2_agenda.mjs && node tests/visual_ui_v2_contacts.mjs && node tests/visual_ui_v2_financial.mjs && node tests/visual_ui_v2_documents.mjs && node tests/visual_ui_v2_leads.mjs && node tests/visual_ui_v2_assistant.mjs && node tests/visual_ui_v2_importer.mjs && node tests/visual_ui_v2_audit.mjs && node tests/visual_ui_v2_links.mjs",
+    "test": "node tests/run-all.mjs"
+  },
+  "keywords": [
+    "advocacia",
+    "direito",
+    "juridico",
+    "kanban",
+    "gestao-juridica",
+    "prazos-processuais",
+    "djen",
+    "datajud",
+    "pje",
+    "timesheet",
+    "white-label",
+    "open-source"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ricarossetto/Atrium-Senda.git"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "nodemailer": "^9.0.5",
+    "playwright": "^1.56.0",
+    "qrcode": "^1.5.4",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  }
+}

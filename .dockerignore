@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+!.env.example
+data
+collector/.profile
+collector/portals.json
+node_modules
+test-results
+playwright-report
+artifacts
+research/vendor
+*.pfx
+*.p12
+*.pem
+*.key

@@ -1,0 +1,783 @@
+/* Presentation classes mirror the legacy inline receiver layout before V2 overrides apply. */
+.email-receivers-empty,
+.email-receiver-item {
+  padding: 10px 14px;
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.email-receivers-empty { text-align: center; }
+.email-receivers-empty p { margin: 0; color: var(--muted); font-size: 12.5px; font-style: italic; }
+.email-receiver-item { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.email-receiver-identity { min-width: 200px; display: flex; flex-direction: column; gap: 2px; }
+.email-receiver-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.email-receiver-heading strong { color: var(--ivory); font-size: 13.5px; }
+.email-receiver-address { color: var(--muted); font: 12.5px/1.4 monospace; }
+.email-receiver-type,
+.email-receiver-status { padding: 2px 8px; font-size: 11px; font-weight: 600; }
+.email-receiver-type,
+.email-receiver-status.muted { color: var(--muted); background: var(--panel); border-color: var(--line); }
+.email-receiver-status.success { color: var(--success); background: rgba(56, 161, 105, .15); border-color: var(--success); }
+.email-receiver-status.danger { color: var(--danger); background: rgba(204, 51, 51, .15); border-color: var(--danger); }
+.email-receiver-actions { display: flex; align-items: center; gap: 6px; }
+.email-receiver-actions .button { padding: 4px 10px; font-size: 12px; }
+.email-receiver-actions .email-receiver-delete { padding-inline: 8px; color: var(--danger); }
+
+html[data-ui="v2"] #view-integrations {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+html[data-ui="v2"] .v2-integrations-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--v2-space-6);
+  margin-bottom: var(--v2-space-6);
+}
+
+html[data-ui="v2"] .v2-integrations-header p {
+  margin: 0 0 var(--v2-space-1);
+  color: var(--v2-color-gold);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .13em;
+}
+
+html[data-ui="v2"] .v2-integrations-header h2 {
+  margin: 0;
+  color: var(--v2-color-foreground);
+  font: 600 clamp(30px, 3vw, 42px)/1.04 var(--v2-font-editorial);
+  letter-spacing: -.03em;
+}
+
+html[data-ui="v2"] .v2-integrations-header small {
+  display: block;
+  max-width: 680px;
+  margin-top: var(--v2-space-2);
+  color: var(--v2-color-muted-foreground);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html[data-ui="v2"] .v2-integrations-safety {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--v2-space-2);
+  padding: 0 var(--v2-space-3);
+  color: var(--v2-color-foreground-secondary);
+  background: var(--v2-color-surface-secondary);
+  border: 1px solid var(--v2-color-border);
+  border-radius: var(--v2-radius-round);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+html[data-ui="v2"] .v2-integrations-safety b { color: var(--v2-color-gold); }
+
+html[data-ui="v2"] #view-integrations .integration-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--v2-space-4);
+}
+
+html[data-ui="v2"] #view-integrations .integration-card {
+  min-width: 0;
+  padding: var(--v2-space-5);
+  color: var(--v2-color-foreground);
+  background: var(--v2-color-surface);
+  border: 1px solid var(--v2-color-border);
+  border-radius: var(--v2-radius-xl);
+  box-shadow: var(--v2-shadow-card);
+}
+
+html[data-ui="v2"] #view-integrations .judicial-integration-card {
+  grid-column: auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: start;
+  background: var(--v2-color-surface);
+  border-color: var(--v2-color-border);
+}
+
+html[data-ui="v2"] #view-integrations .judicial-integration-card .integration-logo {
+  width: 52px;
+  height: 52px;
+  color: var(--v2-color-gold);
+  background: var(--v2-color-gold-soft);
+  border: 1px solid color-mix(in srgb, var(--v2-color-gold) 30%, var(--v2-color-border));
+  border-radius: var(--v2-radius-lg);
+}
+
+html[data-ui="v2"] #view-integrations .integration-copy h3 { color: var(--v2-color-foreground); }
+html[data-ui="v2"] #view-integrations .integration-copy p { color: var(--v2-color-muted-foreground); line-height: 1.55; }
+html[data-ui="v2"] #view-integrations .integration-copy .button { min-height: 44px; }
+
+.interface-preference-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+  padding: 18px 20px;
+}
+
+.interface-preference-copy h3 { margin: 0; }
+.interface-preference-copy p:last-child { max-width: 640px; margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+.interface-preference-card .ui-mode-control { flex: 0 0 auto; }
+
+html[data-ui="v2"] .interface-preference-card {
+  color: var(--v2-color-foreground);
+  background: var(--v2-color-surface-secondary);
+  border-color: var(--v2-color-border);
+  border-radius: var(--v2-radius-lg);
+}
+
+html[data-ui="v2"] .interface-preference-copy p:last-child { color: var(--v2-color-muted-foreground); }
+html[data-ui="v2"] .interface-preference-card .ui-mode-control { min-height: 46px; }
+html[data-ui="v2"] .interface-preference-card .ui-mode-control button { min-height: 38px; padding-inline: var(--v2-space-3); }
+
+html[data-ui="v2"] #judicialSetupBackdrop {
+  justify-content: flex-end;
+  padding: 0;
+  background: color-mix(in srgb, var(--v2-color-background) 72%, transparent);
+  backdrop-filter: blur(5px);
+}
+
+html[data-ui="v2"] #judicialSetupBackdrop .judicial-setup-modal {
+  width: min(980px, calc(100vw - 72px));
+  max-width: none;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  background: var(--v2-color-background);
+  border: 0;
+  border-left: 1px solid var(--v2-color-border);
+  border-radius: 0;
+  animation: judicial-workspace-in 240ms var(--v2-ease-standard) both;
+}
+
+html[data-ui="v2"] #judicialSetupBackdrop .judicial-setup-modal > header {
+  padding: var(--v2-space-5) var(--v2-space-6);
+  background: var(--v2-color-surface-elevated);
+  border-bottom: 1px solid var(--v2-color-border);
+}
+
+html[data-ui="v2"] #judicialSetupTitle { font-family: var(--v2-font-editorial); font-size: clamp(24px, 2.5vw, 32px); }
+html[data-ui="v2"] #judicialSetupClose { min-width: 44px; min-height: 44px; }
+html[data-ui="v2"] .managed-judicial-subtitle { max-width: 680px; margin: var(--v2-space-2) 0 0; color: var(--v2-color-muted-foreground); font-size: 12px; line-height: 1.45; }
+
+html[data-ui="v2"] .judicial-setup-body {
+  min-height: 0;
+  display: grid;
+  gap: var(--v2-space-4);
+  padding: var(--v2-space-5) var(--v2-space-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+html[data-ui="v2"] .setup-status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--v2-space-3);
+}
+
+html[data-ui="v2"] .managed-coverage-overview {
+  display: grid;
+  gap: var(--v2-space-4);
+  padding: var(--v2-space-5);
+  color: var(--v2-color-foreground);
+  background: var(--v2-color-surface-elevated);
+  border: 1px solid var(--v2-color-border-strong);
+  border-radius: var(--v2-radius-xl);
+  box-shadow: var(--v2-shadow-card);
+}
+
+html[data-ui="v2"] .managed-coverage-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--v2-space-4);
+}
+
+html[data-ui="v2"] .managed-coverage-heading h3 { margin: 2px 0 0; font-size: 18px; }
+html[data-ui="v2"] .managed-coverage-heading p:last-child { margin: var(--v2-space-2) 0 0; color: var(--v2-color-muted-foreground); font-size: 12px; }
+
+html[data-ui="v2"] .managed-coverage-list {
+  overflow: hidden;
+  background: var(--v2-color-surface);
+  border: 1px solid var(--v2-color-border);
+  border-radius: var(--v2-radius-lg);
+}
+
+html[data-ui="v2"] .managed-coverage-group + .managed-coverage-group {
+  border-top: 1px solid var(--v2-color-border);
+}
+
+html[data-ui="v2"] .managed-coverage-group > h4 {
+  margin: 0;
+  padding: var(--v2-space-3) var(--v2-space-4);
+  color: var(--v2-color-muted-foreground);
+  background: var(--v2-color-surface-inset);
+  font: 700 10px/1.2 var(--v2-font-sans);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+html[data-ui="v2"] .managed-coverage-row {
+  min-height: 76px;
+  display: grid;
+  grid-template-columns: minmax(190px, 1.1fr) minmax(180px, .9fr) minmax(180px, .9fr);
+  align-items: center;
+  gap: var(--v2-space-4);
+  padding: var(--v2-space-3) var(--v2-space-4);
+  border-bottom: 1px solid var(--v2-color-border-subtle);
+}
+
+html[data-ui="v2"] .managed-coverage-row:last-child { border-bottom: 0; }
+html[data-ui="v2"] .managed-coverage-row[data-managed-state="action_required"],
+html[data-ui="v2"] .managed-coverage-row[data-managed-state="human_action_required"],
+html[data-ui="v2"] .managed-coverage-row[data-managed-state="expired"] { background: color-mix(in srgb, var(--v2-color-warning-soft) 38%, var(--v2-color-surface)); }
+html[data-ui="v2"] .managed-coverage-row[data-managed-state="error"] { background: color-mix(in srgb, var(--v2-color-danger-soft) 24%, var(--v2-color-surface)); }
+
+html[data-ui="v2"] :where(.managed-coverage-identity, .managed-coverage-status, .managed-coverage-next) { min-width: 0; display: grid; gap: 4px; }
+html[data-ui="v2"] .managed-coverage-identity strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+html[data-ui="v2"] :where(.managed-coverage-identity, .managed-coverage-status, .managed-coverage-next) :where(span, small) { color: var(--v2-color-muted-foreground); font-size: 11px; line-height: 1.4; }
+html[data-ui="v2"] .managed-coverage-status .status-chip { width: fit-content; color: var(--v2-color-foreground); }
+
+html[data-ui="v2"] .managed-readonly-notice {
+  margin: 0;
+  padding: var(--v2-space-3) var(--v2-space-4);
+  color: var(--v2-color-foreground-secondary);
+  background: var(--v2-color-primary-soft);
+  border-left: 3px solid var(--v2-color-primary);
+  border-radius: var(--v2-radius-sm);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html[data-ui="v2"] .setup-status-grid article {
+  min-width: 0;
+  min-height: 82px;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--v2-space-3);
+  padding: var(--v2-space-3);
+  color: var(--v2-color-foreground);
+  background: var(--v2-color-surface);
+  border: 1px solid var(--v2-color-border);
+  border-radius: var(--v2-radius-lg);
+}
+
+html[data-ui="v2"] .setup-status-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--v2-color-muted-foreground);
+  background: var(--v2-color-surface-secondary);
+  border: 1px solid var(--v2-color-border);
+  border-radius: var(--v2-radius-round);
+}
+
+html[data-ui="v2"] .setup-status-icon.ok { color: var(--v2-color-success); background: var(--v2-color-success-soft); border-color: var(--v2-color-success); }
+html[data-ui="v2"] .setup-status-grid small { color: var(--v2-color-muted-foreground); font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+html[data-ui="v2"] .setup-status-grid strong { display: block; margin-top: 3px; color: var(--v2-color-foreground); font-size: 11px; line-height: 1.35; }
+
+html[data-ui="v2"] #judicialSetupBackdrop .setup-section {
+  padding: var(--v2-space-5);
+  color: var(--v2-color-foreground);
+  background: var(--v2-color-surface);
+  border: 1px solid var(--v2-color-border);
+  border-radius: var(--v2-radius-xl);
+  box-shadow: var(--v2-shadow-subtle);
+}
+
+html[data-ui="v2"] #judicialSetupBackdrop :where(.file-picker, .portal-qr-upload, .totp-qr-dropzone) {
+  color: var(--v2-color-foreground-secondary);
+  background: var(--v2-color-surface-inset) !important;
+  border-color: var(--v2-color-border) !important;
+}
+html[data-ui="v2"] #judicialSetupBackdrop :where(.file-picker, .portal-qr-upload, .totp-qr-dropzone):hover {
+  background: var(--v2-color-surface-hover) !important;
+  border-color: var(--v2-color-primary) !important;
+}
+
+html[data-ui="v2"] #judicialSetupBackdrop .setup-section-heading { gap: var(--v2-space-4); }
+html[data-ui="v2"] #judicialSetupBackdrop .setup-section-heading h3 { color: var(--v2-color-foreground); font-size: 17px; }
+html[data-ui="v2"] #judicialSetupBackdrop .setup-section-heading p:not(.eyebrow) { color: var(--v2-color-muted-foreground); line-height: 1.5; }
+html[data-ui="v2"] #judicialSetupBackdrop .eyebrow { color: var(--v2-color-gold); }
+
+html[data-ui="v2"] #a1ActiveCard {
+  margin-bottom: var(--v2-space-4) !important;
+  padding: var(--v2-space-4) !important;
+  background: var(--v2-color-surface-secondary) !important;
+  border-color: var(--v2-color-border) !important;
+  border-radius: var(--v2-radius-lg) !important;
+}
+
+html[data-ui="v2"] #a1HolderName { color: var(--v2-color-foreground) !important; font-size: 16px !important; }
+html[data-ui="v2"] #a1DocAndIssuer { color: var(--v2-color-muted-foreground) !important; }
+html[data-ui="v2"] #a1SandboxChecklist { color: var(--v2-color-foreground-secondary); background: var(--v2-color-surface-inset) !important; border-color: var(--v2-color-border-subtle) !important; }
+
+html[data-ui="v2"] #judicialSetupBackdrop :where(.setup-form-row, .totp-form) label { color: var(--v2-color-foreground-secondary); }
+html[data-ui="v2"] #judicialSetupBackdrop :where(input, select) {
+  min-height: 44px;
+  color: var(--v2-color-foreground);
+  background: var(--v2-color-surface-inset);
+  border-color: var(--v2-color-border);
+  border-radius: var(--v2-radius-md);
+}
+html[data-ui="v2"] #judicialSetupBackdrop :where(.setup-form-row, .totp-actions) .button { min-height: 44px; }
+html[data-ui="v2"] #judicialSetupBackdrop .file-picker small { min-height: 44px; }
+html[data-ui="v2"] #judicialSetupBackdrop .file-picker small {
+  color: var(--v2-color-foreground-secondary) !important;
+  background: var(--v2-color-surface-secondary) !important;
+  border-color: var(--v2-color-border) !important;
+}
+html[data-ui="v2"] #judicialSetupBackdrop .file-picker:is(:hover, :focus-within) small {
+  color: var(--v2-color-foreground) !important;
+  background: var(--v2-color-surface-hover) !important;
+  border-color: var(--v2-color-primary) !important;
+}
+html[data-ui="v2"] #judicialSetupBackdrop .file-picker.has-file small {
+  color: var(--v2-color-foreground) !important;
+  background: var(--v2-color-primary-soft) !important;
+  border-style: solid;
+}
+html[data-ui="v2"] #judicialSetupBackdrop .file-picker input[type="file"] {
+  pointer-events: auto;
+}
+
+html[data-ui="v2"] .portal-auth-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--v2-space-5);
+  align-items: center;
+  padding: var(--v2-space-5);
+  color: var(--v2-color-foreground-secondary);
+  background: var(--v2-color-surface-secondary);
+  border: 1px solid var(--v2-color-border);
+  border-radius: var(--v2-radius-xl);
+}
+
+html[data-ui="v2"] .portal-auth-guide h3 {
+  margin: 2px 0 10px;
+  color: var(--v2-color-foreground);
+  font-size: 17px;
+}
+
+html[data-ui="v2"] .portal-auth-guide ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  margin: 0 0 12px;
+  padding-left: 20px;
+  line-height: 1.45;
+}
+
+html[data-ui="v2"] .portal-auth-guide p:last-child { margin: 0; line-height: 1.5; }
+html[data-ui="v2"] .portal-auth-guide > .button { min-width: 188px; min-height: 44px; }
+
+@media (max-width: 1100px) {
+  html[data-ui="v2"] #judicialSetupBackdrop .judicial-setup-modal { width: min(820px, calc(100vw - 32px)); }
+  html[data-ui="v2"] #judicialSetupBackdrop .judicial-setup-modal > header,
+  html[data-ui="v2"] .judicial-setup-body { padding-inline: var(--v2-space-4); }
+  html[data-ui="v2"] .portal-auth-guide { grid-template-columns: 1fr; align-items: stretch; }
+  html[data-ui="v2"] .portal-auth-guide ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-ui="v2"] .assisted-session-action { width: 100%; }
+  html[data-ui="v2"] .managed-coverage-row { grid-template-columns: 1fr; gap: var(--v2-space-2); }
+}
+
+@media (max-width: 760px) {
+  html[data-ui="v2"] .portal-auth-guide { grid-template-columns: 1fr; }
+  html[data-ui="v2"] .portal-auth-guide ol { grid-template-columns: 1fr; }
+  html[data-ui="v2"] .portal-auth-guide > .button { width: 100%; }
+}
+
+html[data-ui="v2"] .portal-coverage-group {
+  overflow: hidden;
+  background: var(--v2-color-surface-secondary);
+  border: 1px solid var(--v2-color-border);
+  border-radius: var(--v2-radius-lg);
+}
+
+html[data-ui="v2"] .portal-coverage-group > header { color: var(--v2-color-foreground); background: var(--v2-color-surface-inset); border-color: var(--v2-color-border); }
+html[data-ui="v2"] .portal-coverage-group > header span { color: var(--v2-color-muted-foreground); }
+html[data-ui="v2"] .portal-coverage-row { min-height: 70px; color: var(--v2-color-foreground); border-color: var(--v2-color-border-subtle); }
+html[data-ui="v2"] .portal-coverage-row:hover { background: var(--v2-color-surface-hover); }
+html[data-ui="v2"] .portal-coverage-row small { color: var(--v2-color-muted-foreground); }
+html[data-ui="v2"] .portal-coverage-row.experimental { background: color-mix(in srgb, var(--v2-color-warning-soft) 42%, transparent); }
+html[data-ui="v2"] .portal-coverage-row input { min-width: 20px; min-height: 20px; }
+html[data-ui="v2"] .portal-coverage-row .button { min-height: 40px; }
+html[data-ui="v2"] .portal-row-actions { display: flex; justify-content: flex-end; gap: var(--v2-space-2); }
+
+html[data-ui="v2"] #judicialSetupBackdrop .setup-warning {
+  color: var(--v2-color-foreground-secondary);
+  background: var(--v2-color-primary-soft);
+  border-color: color-mix(in srgb, var(--v2-color-primary) 28%, var(--v2-color-border));
+}
+
+html[data-ui="v2"] .judicial-setup-footer {
+  gap: var(--v2-space-5);
+  padding: var(--v2-space-4) var(--v2-space-6);
+  background: var(--v2-color-surface-elevated);
+  border-top: 1px solid var(--v2-color-border);
+}
+
+html[data-ui="v2"] .judicial-setup-footer strong { color: var(--v2-color-foreground); }
+html[data-ui="v2"] .judicial-setup-footer span { color: var(--v2-color-muted-foreground); }
+html[data-ui="v2"] #syncJudicialNowButton { min-height: 46px; }
+
+html[data-ui="v2"] #view-integrations .connection-integration-card {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--v2-color-surface-secondary) 48%, var(--v2-color-surface));
+  border-color: color-mix(in srgb, var(--v2-color-primary) 20%, var(--v2-color-border));
+}
+
+html[data-ui="v2"] #view-integrations .connection-integration-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: color-mix(in srgb, var(--v2-color-primary) 56%, transparent);
+}
+
+html[data-ui="v2"] #view-integrations .connection-integration-card .integration-logo {
+  color: var(--v2-color-primary);
+  background: var(--v2-color-primary-soft);
+  border: 1px solid color-mix(in srgb, var(--v2-color-primary) 28%, var(--v2-color-border));
+  border-radius: var(--v2-radius-lg);
+}
+
+html[data-ui="v2"] #view-integrations .inpi-integration-card {
+  border-color: color-mix(in srgb, var(--v2-color-gold, #c69f53) 25%, var(--v2-color-border));
+}
+
+html[data-ui="v2"] #view-integrations .inpi-integration-card::before {
+  background: var(--v2-color-gold, #c69f53);
+}
+
+html[data-ui="v2"] #view-integrations .inpi-integration-card .integration-logo {
+  color: var(--v2-color-gold, #c69f53);
+  background: rgba(198, 159, 83, 0.12);
+  border: 1px solid rgba(198, 159, 83, 0.28);
+}
+
+html[data-ui="v2"] #view-integrations .email-integration-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--v2-space-5);
+}
+
+html[data-ui="v2"] #view-integrations .email-integration-card .integration-logo {
+  width: 52px;
+  height: 52px;
+}
+
+html[data-ui="v2"] #view-integrations .email-integration-actions {
+  margin: var(--v2-space-4) 0 0 !important;
+}
+
+html[data-ui="v2"] #view-integrations .v2-connection-primary {
+  color: var(--v2-action-primary-text) !important;
+  background: var(--v2-action-primary-bg);
+  border-color: var(--v2-action-primary-border);
+  box-shadow: var(--v2-action-primary-shadow);
+  backdrop-filter: blur(8px) saturate(.94);
+  -webkit-backdrop-filter: blur(8px) saturate(.94);
+  text-shadow: none;
+  transform: none;
+  font-weight: 800;
+}
+
+html[data-ui="v2"] #view-integrations .v2-connection-primary:hover,
+html[data-ui="v2"] #view-integrations .v2-connection-primary:active {
+  color: var(--v2-action-primary-text) !important;
+  background: var(--v2-action-primary-hover);
+  border-color: var(--v2-action-primary-border);
+  transform: none;
+}
+
+html[data-ui="v2"] #emailReceiversSection {
+  margin-top: var(--v2-space-5) !important;
+  padding-top: var(--v2-space-4) !important;
+  border-top-color: var(--v2-color-border) !important;
+}
+
+html[data-ui="v2"] .smtp-first-use-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--v2-space-3) var(--v2-space-4);
+  padding: var(--v2-space-4);
+  color: var(--v2-color-foreground-secondary);
+  background: var(--v2-color-primary-subtle);
+  border: 1px solid var(--v2-color-primary);
+  border-radius: var(--v2-radius-lg);
+}
+html[data-ui="v2"] .smtp-first-use-guide.hidden { display: none; }
+html[data-ui="v2"] .smtp-first-use-guide h4 { margin: 2px 0 0; color: var(--v2-color-foreground); font: 650 17px/22px var(--v2-font-editorial); }
+html[data-ui="v2"] .smtp-first-use-guide ol { grid-column: 1 / -1; margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.55; }
+html[data-ui="v2"] .smtp-first-use-guide .button { align-self: start; font-weight: 800; }
+
+html[data-ui="v2"] .assisted-session-action { width: min(260px, 100%); display: grid; gap: var(--v2-space-2); }
+html[data-ui="v2"] .assisted-session-action .button { width: 100%; }
+html[data-ui="v2"] .assisted-session-feedback { margin: 0; color: var(--v2-color-foreground-secondary); font-size: 11px; line-height: 1.45; }
+html[data-ui="v2"] .assisted-session-feedback.working { color: var(--v2-color-primary); }
+html[data-ui="v2"] .assisted-session-feedback.success { color: var(--v2-color-success); }
+html[data-ui="v2"] .assisted-session-feedback.warning { color: var(--v2-color-warning); }
+
+html[data-ui="v2"] .email-receivers-heading { margin-bottom: var(--v2-space-3) !important; }
+html[data-ui="v2"] .email-receivers-heading h4 { color: var(--v2-color-foreground) !important; font-size: 14px !important; }
+html[data-ui="v2"] .email-receivers-heading p { color: var(--v2-color-muted-foreground) !important; }
+html[data-ui="v2"] #emailReceiversCount { color: var(--v2-color-muted-foreground) !important; background: var(--v2-color-surface-inset) !important; border-color: var(--v2-color-border) !important; }
+
+html[data-ui="v2"] .email-receivers-list {
+  display: grid !important;
+  gap: var(--v2-space-2) !important;
+  margin-top: var(--v2-space-3) !important;
+}
+
+html[data-ui="v2"] .email-receivers-empty,
+html[data-ui="v2"] .email-receiver-item {
+  min-width: 0;
+  padding: var(--v2-space-3) var(--v2-space-4);
+  color: var(--v2-color-foreground);
+  background: var(--v2-color-surface-inset);
+  border: 1px solid var(--v2-color-border);
+  border-radius: var(--v2-radius-lg);
+}
+
+html[data-ui="v2"] .email-receivers-empty { text-align: center; }
+html[data-ui="v2"] .email-receivers-empty p { margin: 0; color: var(--v2-color-muted-foreground); font-size: 12px; }
+
+html[data-ui="v2"] .email-receiver-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--v2-space-4);
+}
+
+html[data-ui="v2"] .email-receiver-identity { min-width: 0; display: grid; gap: 5px; }
+html[data-ui="v2"] .email-receiver-heading { display: flex; align-items: center; flex-wrap: wrap; gap: var(--v2-space-2); }
+html[data-ui="v2"] .email-receiver-heading strong { color: var(--v2-color-foreground); font-size: 13px; }
+html[data-ui="v2"] .email-receiver-address { overflow-wrap: anywhere; color: var(--v2-color-muted-foreground); font: 500 12px/1.4 var(--v2-font-sans); font-variant-numeric: tabular-nums; }
+html[data-ui="v2"] .email-receiver-type,
+html[data-ui="v2"] .email-receiver-status { padding: 3px 8px; font-size: 9px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+html[data-ui="v2"] .email-receiver-type { color: var(--v2-color-muted-foreground); background: var(--v2-color-surface-secondary); border-color: var(--v2-color-border); }
+html[data-ui="v2"] .email-receiver-status.success { color: var(--v2-color-success); background: var(--v2-color-success-soft); border-color: color-mix(in srgb, var(--v2-color-success) 45%, var(--v2-color-border)); }
+html[data-ui="v2"] .email-receiver-status.danger { color: var(--v2-color-danger); background: var(--v2-color-danger-soft); border-color: color-mix(in srgb, var(--v2-color-danger) 45%, var(--v2-color-border)); }
+html[data-ui="v2"] .email-receiver-status.muted { color: var(--v2-color-muted-foreground); background: var(--v2-color-surface-secondary); border-color: var(--v2-color-border); }
+html[data-ui="v2"] .email-receiver-actions { flex: 0 0 auto; display: flex; align-items: center; gap: var(--v2-space-2); }
+html[data-ui="v2"] .email-receiver-actions .button { min-height: 40px; padding: 0 var(--v2-space-3); font-size: 11px; }
+html[data-ui="v2"] .email-receiver-actions .email-receiver-delete { min-width: 40px; padding: 0; color: var(--v2-color-danger); }
+
+html[data-ui="v2"] body > .connection-backdrop {
+  justify-content: flex-end;
+  padding: 0;
+  background: color-mix(in srgb, var(--v2-color-background) 72%, transparent);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+html[data-ui="v2"] body > .connection-backdrop .connection-sheet {
+  width: min(760px, calc(100vw - 72px)) !important;
+  max-width: none !important;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  color: var(--v2-color-foreground);
+  background: var(--v2-color-background);
+  border: 0;
+  border-left: 1px solid var(--v2-color-border);
+  border-radius: 0;
+  box-shadow: var(--v2-shadow-overlay);
+  animation: connection-sheet-in 240ms var(--v2-ease-standard) both;
+}
+
+html[data-ui="v2"] body > .connection-backdrop .connection-sheet.compact { width: min(600px, calc(100vw - 72px)) !important; }
+
+html[data-ui="v2"] body > .connection-backdrop .connection-sheet > header {
+  padding: var(--v2-space-5) var(--v2-space-6);
+  background: var(--v2-color-surface-elevated);
+  border-bottom: 1px solid var(--v2-color-border);
+}
+
+html[data-ui="v2"] body > .connection-backdrop .connection-sheet > header h2,
+html[data-ui="v2"] body > .connection-backdrop .connection-sheet > header h3 {
+  margin: 0;
+  color: var(--v2-color-foreground);
+  font: 600 clamp(23px, 2.4vw, 31px)/1.08 var(--v2-font-editorial);
+  letter-spacing: -.02em;
+}
+
+html[data-ui="v2"] body > .connection-backdrop .connection-sheet > header .eyebrow { color: var(--v2-color-gold); }
+html[data-ui="v2"] body > .connection-backdrop .connection-sheet > header .icon-button { min-width: 44px; min-height: 44px; }
+
+html[data-ui="v2"] body > .connection-backdrop .connection-sheet > form {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+html[data-ui="v2"] body > .connection-backdrop .connection-sheet .modal-body { color: var(--v2-color-foreground-secondary); }
+
+html[data-ui="v2"] body > .connection-backdrop .connection-sheet .modal-body {
+  min-height: 0;
+  padding: var(--v2-space-5) var(--v2-space-6) !important;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+html[data-ui="v2"] .connection-sheet-description {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--v2-color-muted-foreground);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+html[data-ui="v2"] .connection-form-section {
+  grid-column: 1 / -1;
+  margin: var(--v2-space-2) 0 0;
+  padding-bottom: var(--v2-space-2);
+  color: var(--v2-color-gold);
+  border-bottom: 1px solid var(--v2-color-border-subtle);
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+html[data-ui="v2"] body > .connection-backdrop .connection-sheet label { color: var(--v2-color-foreground-secondary); }
+html[data-ui="v2"] body > .connection-backdrop .connection-sheet label > span { color: var(--v2-color-foreground-secondary) !important; }
+html[data-ui="v2"] body > .connection-backdrop .connection-sheet :where(input:not([type="checkbox"]):not([type="radio"]), select) {
+  min-height: 44px;
+  color: var(--v2-color-foreground) !important;
+  background: var(--v2-color-surface-inset) !important;
+  border-color: var(--v2-color-border) !important;
+  border-radius: var(--v2-radius-md) !important;
+}
+html[data-ui="v2"] body > .connection-backdrop .connection-sheet :where(input[type="checkbox"], input[type="radio"]) { min-width: 20px; min-height: 20px; }
+html[data-ui="v2"] body > .connection-backdrop .connection-sheet small { color: var(--v2-color-muted-foreground) !important; }
+
+html[data-ui="v2"] body > .connection-backdrop .connection-sheet .modal-footer,
+html[data-ui="v2"] body > #calendarConfigBackdrop .connection-sheet footer {
+  gap: var(--v2-space-3) !important;
+  padding: var(--v2-space-4) var(--v2-space-6) !important;
+  background: var(--v2-color-surface-elevated);
+  border-top: 1px solid var(--v2-color-border) !important;
+}
+
+html[data-ui="v2"] body > .connection-backdrop .connection-sheet .modal-footer .button,
+html[data-ui="v2"] body > #calendarConfigBackdrop .connection-sheet footer .button { min-height: 44px; }
+
+html[data-ui="v2"] .connection-professional-warning {
+  margin: var(--v2-space-3) 0;
+  padding: var(--v2-space-3);
+  color: var(--v2-color-foreground-secondary);
+  background: var(--v2-color-primary-soft);
+  border: 1px solid color-mix(in srgb, var(--v2-color-primary) 28%, var(--v2-color-border));
+  border-radius: var(--v2-radius-md);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+html[data-ui="v2"] #calendarConfigStatus {
+  margin: var(--v2-space-3) 0;
+  padding: var(--v2-space-3);
+  border-radius: var(--v2-radius-md);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@keyframes connection-sheet-in {
+  from { opacity: .78; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes judicial-workspace-in {
+  from { opacity: .76; transform: translateX(28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 760px) {
+  html[data-ui="v2"] .v2-integrations-header { align-items: stretch; flex-direction: column; }
+  html[data-ui="v2"] .v2-integrations-safety { align-self: flex-start; }
+  html[data-ui="v2"] #view-integrations .integration-grid { grid-template-columns: minmax(0, 1fr); }
+  html[data-ui="v2"] #view-integrations .judicial-integration-card { grid-column: auto; min-height: 0; grid-template-columns: 56px minmax(0, 1fr); padding: var(--v2-space-4); }
+  html[data-ui="v2"] #view-integrations .judicial-integration-card .integration-logo { width: 52px; height: 52px; }
+  html[data-ui="v2"] #view-integrations .integration-copy .button { width: 100%; justify-content: center; }
+  html[data-ui="v2"] #view-integrations .email-integration-card { grid-column: auto; grid-template-columns: minmax(0, 1fr); gap: var(--v2-space-3); }
+  html[data-ui="v2"] #view-integrations .email-integration-card .integration-logo { width: 52px; height: 52px; }
+  html[data-ui="v2"] #view-integrations .email-integration-actions { display: grid !important; grid-template-columns: minmax(0, 1fr); }
+  html[data-ui="v2"] .email-receiver-item { align-items: stretch; flex-direction: column; padding: var(--v2-space-4); }
+  html[data-ui="v2"] .email-receiver-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-ui="v2"] .email-receiver-actions .button { min-height: 44px; }
+  html[data-ui="v2"] .email-receiver-actions .email-receiver-delete { width: 100%; }
+  .interface-preference-card { align-items: stretch; flex-direction: column; }
+  .interface-preference-card .ui-mode-control { width: 100%; }
+  .interface-preference-card .ui-mode-control button { flex: 1; min-height: 44px !important; }
+
+  html[data-ui="v2"] #judicialSetupBackdrop .judicial-setup-modal { width: 100vw; border: 0; }
+  html[data-ui="v2"] #judicialSetupBackdrop .judicial-setup-modal > header,
+  html[data-ui="v2"] .judicial-setup-body,
+  html[data-ui="v2"] .judicial-setup-footer { padding-inline: var(--v2-space-4); }
+  html[data-ui="v2"] .setup-status-grid { grid-template-columns: minmax(0, 1fr); }
+  html[data-ui="v2"] .managed-coverage-overview { padding: var(--v2-space-4); }
+  html[data-ui="v2"] .managed-coverage-heading { align-items: stretch; flex-direction: column; }
+  html[data-ui="v2"] .managed-coverage-row { min-height: 0; grid-template-columns: minmax(0, 1fr); gap: var(--v2-space-3); padding: var(--v2-space-4); }
+  html[data-ui="v2"] .managed-coverage-identity strong { white-space: normal; }
+  html[data-ui="v2"] #judicialSetupBackdrop .setup-section { padding: var(--v2-space-4); }
+  html[data-ui="v2"] #a1ActiveCard > div:first-child { align-items: stretch !important; flex-direction: column; gap: var(--v2-space-3); }
+  html[data-ui="v2"] #a1ActiveCard > div:first-child > div:last-child { display: grid !important; grid-template-columns: minmax(0, 1fr); }
+  html[data-ui="v2"] #a1ActiveCard .button { min-height: 44px; }
+  html[data-ui="v2"] #a1SandboxChecklist { grid-template-columns: minmax(0, 1fr) !important; }
+  html[data-ui="v2"] .assisted-session-action .button { min-height: 44px; }
+  html[data-ui="v2"] .portal-coverage-row {
+    min-height: 150px;
+    grid-template-columns: 28px minmax(0, 1fr);
+    grid-template-areas: "check identity" "method method" "action action";
+    gap: var(--v2-space-2) var(--v2-space-3);
+    padding: var(--v2-space-4);
+  }
+  html[data-ui="v2"] .portal-coverage-row > input { grid-area: check; }
+  html[data-ui="v2"] .portal-coverage-row > span:nth-of-type(1) { grid-area: identity; }
+  html[data-ui="v2"] .portal-coverage-row .portal-method { grid-area: method; }
+  html[data-ui="v2"] .portal-row-actions { grid-area: action; display: grid; grid-template-columns: minmax(0, 1fr); }
+  html[data-ui="v2"] .portal-coverage-row .portal-qr-button,
+  html[data-ui="v2"] .portal-row-actions .button { width: 100%; min-height: 44px; justify-content: center; }
+  html[data-ui="v2"] .setup-heading-actions { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); }
+  html[data-ui="v2"] .setup-heading-actions .button { min-height: 44px; }
+  html[data-ui="v2"] .judicial-setup-footer { align-items: stretch; flex-direction: column; }
+  html[data-ui="v2"] #syncJudicialNowButton { width: 100%; justify-content: center; }
+
+  html[data-ui="v2"] body > .connection-backdrop .connection-sheet,
+  html[data-ui="v2"] body > .connection-backdrop .connection-sheet.compact { width: 100vw !important; border: 0; }
+  html[data-ui="v2"] body > .connection-backdrop .connection-sheet > header,
+  html[data-ui="v2"] body > .connection-backdrop .connection-sheet .modal-body { padding-inline: var(--v2-space-4) !important; }
+  html[data-ui="v2"] body > .connection-backdrop .connection-sheet .modal-footer,
+  html[data-ui="v2"] body > #calendarConfigBackdrop .connection-sheet footer { display: grid !important; grid-template-columns: minmax(0, 1fr); padding-inline: var(--v2-space-4) !important; }
+  html[data-ui="v2"] body > .connection-backdrop .connection-sheet .modal-footer .button,
+  html[data-ui="v2"] body > #calendarConfigBackdrop .connection-sheet footer .button { width: 100%; min-height: 44px; justify-content: center; }
+  html[data-ui="v2"] #emailConfigBackdrop .form-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  html[data-ui="v2"] #emailConfigBackdrop .form-grid > * { grid-column: 1 / -1 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-ui="v2"] #judicialSetupBackdrop .judicial-setup-modal { animation: none !important; transition-duration: .001ms !important; }
+  html[data-ui="v2"] body > .connection-backdrop .connection-sheet { animation: none !important; transition-duration: .001ms !important; }
+}
