@@ -13,14 +13,16 @@ import {
   createWhatsappService,
   isWithinBusinessHours,
   defaultBotSettings,
+  resolveWhatsappMode,
   WEBHOOK_SECRET_HEADER,
   BOT_REPLY_COOLDOWN_MS
 } from '../lib/whatsapp/whatsapp-service.mjs';
 import { createWhatsappHttpHandler } from '../lib/http/whatsapp-routes.mjs';
+import { createBaileysSession, LOCAL_INSTANCE_STATE_VALUES } from '../lib/whatsapp/baileys-session.mjs';
 import { applySafeDefaults } from '../lib/state-migrations.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — INTEGRAÇÃO WHATSAPP (EVOLUTION API, INBOX, BOT)');
+console.log('  ATRIUM — INTEGRAÇÃO WHATSAPP (LOCAL, EVOLUTION, INBOX, BOT)');
 console.log('===============================================================\n');
 
 // ------------------------------------------------------------------
@@ -98,7 +100,7 @@ console.log('  ✓ Política de horário de atendimento');
 // Harness do serviço: estado em memória + cliente Evolution falso
 // ------------------------------------------------------------------
 
-function createHarness({ secrets: initialSecrets, nowValue = new Date('2026-10-22T10:00:00') } = {}) {
+function createHarness({ secrets: initialSecrets, nowValue = new Date('2026-10-22T10:00:00'), client: clientOverride, localClient: localClientOverride } = {}) {
   let state = {
     contacts: [{ id: 'contact-1', name: 'Cliente Teste' }],
     processes: [{ id: 'proc-1', number: '0000000-00.2026.8.21.0000' }],
@@ -115,12 +117,21 @@ function createHarness({ secrets: initialSecrets, nowValue = new Date('2026-10-2
     ...initialSecrets
   };
   const sent = [];
-  const client = {
+  const client = clientOverride || {
     sendText: async args => { sent.push(args); return { key: { id: `FAKE-${sent.length}` } }; },
     createInstance: async ({ name }) => ({ instanceName: name, status: 'created', token: 'inst-token', qrDataUrl: 'data:image/png;base64,QRNOVO' }),
     fetchQr: async () => 'data:image/png;base64,QRATUAL',
     connectionState: async () => 'open',
     configureWebhook: async () => ({}),
+    logout: async () => ({})
+  };
+  const localClient = localClientOverride || {
+    mode: 'local',
+    createInstance: async ({ name }) => ({ instanceName: name || 'atrium-local', status: 'connecting', token: '', qrDataUrl: 'data:image/png;base64,QRLOCAL' }),
+    fetchQr: async () => 'data:image/png;base64,QRLOCAL',
+    connectionState: async () => 'connecting',
+    configureWebhook: async () => ({}),
+    sendText: async () => { throw Object.assign(new Error('Sessão local não conectada.'), { statusCode: 502 }); },
     logout: async () => ({})
   };
   let currentNow = nowValue;
@@ -129,12 +140,13 @@ function createHarness({ secrets: initialSecrets, nowValue = new Date('2026-10-2
     mutateState: async mutator => { state = await mutator(state); return state; },
     readSecrets: async () => ({ ...secrets }),
     saveSecrets: async next => { secrets = { ...secrets, ...next }; },
-    buildClient: () => client,
+    buildClient: secrets => (String(secrets?.mode || '') === 'local' || (!secrets?.mode && !(secrets?.apiBaseUrl && secrets?.apiKey))) ? localClient : client,
     now: () => currentNow
   });
   return {
     service,
     client,
+    localClient,
     sent,
     secrets: () => ({ ...secrets }),
     getState: () => state,
@@ -278,8 +290,12 @@ const incomingPayload = (text, { id = 'WAMSG-1', number = '5551999998888', pushN
 
 {
   const harness = createHarness();
-  const unconfigured = createHarness({ secrets: { apiBaseUrl: '', apiKey: '' } });
-  await assert.rejects(() => unconfigured.service.connect(), error => error.statusCode === 400, 'sem URL/chave deve falhar');
+  // Instalação nova sem URL/chave pareia por QR no modo local, sem servidor externo.
+  const freshConnect = await createHarness({ secrets: { apiBaseUrl: '', apiKey: '' } }).service.connect({});
+  assert.equal(freshConnect.ok, true);
+  // Modo Evolution explícito sem URL/chave continua falhando fechado.
+  const missingEvolution = createHarness({ secrets: { mode: 'evolution', apiBaseUrl: '', apiKey: '' } });
+  await assert.rejects(() => missingEvolution.service.connect(), error => error.statusCode === 400, 'modo Evolution sem URL/chave deve falhar');
 
   const connected = await harness.service.connect({ publicUrl: 'http://127.0.0.1:4173' });
   assert.equal(connected.qrDataUrl, 'data:image/png;base64,QRNOVO');
@@ -457,7 +473,141 @@ const incomingPayload = (text, { id = 'WAMSG-1', number = '5551999998888', pushN
 }
 
 // ------------------------------------------------------------------
-// 8. Guards de código-fonte (convenções da casa)
+// 8. Sessão local (Baileys embutido): QR, eventos e ciclo de vida
+// ------------------------------------------------------------------
+
+{
+  function createFakeBaileys() {
+    const handlers = new Map();
+    const socket = {
+      ev: { on: (type, handler) => handlers.set(type, handler) },
+      removeAllListeners: () => handlers.clear(),
+      logout: async () => { socket.loggedOut = true; },
+      sendMessage: async (jid, content) => { socket.sent.push({ jid, content }); return { key: { id: `LOC-${socket.sent.length}` } }; },
+      sent: [],
+      loggedOut: false,
+      fire: (type, payload) => handlers.get(type)?.(payload)
+    };
+    const module = {
+      default: options => {
+        socket.options = options;
+        // O Baileys real emite o QR pouco depois da criação do socket.
+        queueMicrotask(() => socket.fire('connection.update', { qr: '2@teste,qr-fake' }));
+        return socket;
+      },
+      useMultiFileAuthState: async () => ({ state: { creds: {} }, saveCreds: async () => {} }),
+      DisconnectReason: { loggedOut: 401, restartRequired: 515 },
+      Browsers: { ubuntu: browser => ['Ubuntu', browser, '1.0'] },
+      socket
+    };
+    return module;
+  }
+
+  assert.deepEqual(LOCAL_INSTANCE_STATE_VALUES, ['open', 'connecting', 'close']);
+  assert.equal(resolveWhatsappMode({}), 'local', 'instalação nova pareia por QR sem servidor externo');
+  assert.equal(resolveWhatsappMode({ apiBaseUrl: 'http://evo', apiKey: 'k' }), 'evolution');
+  assert.equal(resolveWhatsappMode({ mode: 'local', apiBaseUrl: 'http://evo', apiKey: 'k' }), 'local', 'modo explícito prevalece');
+
+  // Sessão real com módulo Baileys falso: QR, eventos normalizados, envio e logout.
+  const events = [];
+  const fake = createFakeBaileys();
+  const session = createBaileysSession({
+    authDir: '/tmp/atrium-test-whatsapp-auth-1',
+    onEvent: payload => events.push(payload),
+    loadBaileys: async () => fake,
+    reconnectBaseMs: 5
+  });
+
+  const created = await session.createInstance({ name: 'atrium-local' });
+  assert.equal(created.instanceName, 'atrium-local');
+  assert.equal(created.token, '');
+  assert.match(created.qrDataUrl, /^data:image\/png;base64,/);
+  assert.equal(await session.connectionState(), 'connecting');
+
+  fake.socket.fire('connection.update', { connection: 'open' });
+  assert.equal(await session.connectionState(), 'open');
+  assert.ok(events.some(item => item.event === 'connection.update' && item.instance === 'local' && item.data.state === 'open'));
+
+  // Mensagens 'notify' viram eventos no formato do webhook canônico; 'append' (histórico) não.
+  fake.socket.fire('messages.upsert', { type: 'notify', messages: [{ key: { remoteJid: '5551999998888@s.whatsapp.net', fromMe: false, id: 'L1' }, message: { conversation: 'ola' } }] });
+  const upsert = events.find(item => item.event === 'messages.upsert');
+  assert.ok(upsert, 'mensagens notify devem emitir messages.upsert');
+  assert.equal(upsert.data.length, 1);
+  fake.socket.fire('messages.upsert', { type: 'append', messages: [{ key: { id: 'H1' }, message: { conversation: 'historico' } }] });
+  assert.equal(events.filter(item => item.event === 'messages.upsert').length, 1, 'histórico não pode virar mensagem nova');
+
+  // Status numérico do Baileys é normalizado para o texto canônico.
+  fake.socket.fire('messages.update', [{ key: { id: 'L1', fromMe: true }, update: { status: 3 } }]);
+  const update = events.find(item => item.event === 'messages.update');
+  assert.equal(update.data[0].update.status, 'read');
+
+  // Envio usa o jid normalizado.
+  const sentResult = await session.sendText({ number: '(51) 99999-8888', text: 'resposta' });
+  assert.equal(fake.socket.sent[0].jid, '5551999998888@s.whatsapp.net');
+  assert.equal(sentResult.key.id, 'LOC-1');
+
+  // Sessão desconectada recusa envio com 502 estável.
+  const offlineSession = createBaileysSession({ authDir: '/tmp/atrium-test-whatsapp-auth-off', loadBaileys: async () => createFakeBaileys(), reconnectBaseMs: 5 });
+  await assert.rejects(() => offlineSession.sendText({ number: '5551999998888', text: 'oi' }), error => error.statusCode === 502);
+
+  // Logout encerra, emite close e descarta as credenciais locais.
+  await session.logout();
+  assert.equal(await session.connectionState(), 'close');
+  assert.equal(fake.socket.loggedOut, true);
+
+  // Integração do serviço no modo local: sem URL/chave, QR e eventos no pipeline canônico.
+  const fake2 = createFakeBaileys();
+  let serviceRef = null;
+  const localSession = createBaileysSession({
+    authDir: '/tmp/atrium-test-whatsapp-auth-2',
+    onEvent: payload => { serviceRef?.handleWebhook(payload).catch(() => {}); },
+    loadBaileys: async () => fake2,
+    reconnectBaseMs: 5
+  });
+  const harness = createHarness({ secrets: { apiBaseUrl: '', apiKey: '', mode: 'local' }, localClient: localSession });
+  serviceRef = harness.service;
+
+  const localStatus = await harness.service.status();
+  assert.equal(localStatus.configured, true, 'modo local não depende de URL/chave');
+  assert.equal(localStatus.mode, 'local');
+
+  const connected = await harness.service.connect({});
+  assert.match(connected.qrDataUrl, /^data:image\/png;base64,/);
+  assert.equal(harness.getState().whatsappSettings.instanceStatus, 'connecting');
+  assert.equal((await harness.service.status()).qrAvailable, true);
+
+  // Conexão aberta chega pelo socket e reflete no estado canônico.
+  fake2.socket.fire('connection.update', { connection: 'open' });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(harness.getState().whatsappSettings.instanceStatus, 'open');
+  assert.equal(harness.getState().whatsappSettings.qrcodeDataUrl, '');
+
+  // Mensagem recebida pelo socket grava conversa; envio local é registrado.
+  fake2.socket.fire('messages.upsert', { type: 'notify', messages: [{ key: { remoteJid: '5551999998888@s.whatsapp.net', fromMe: false, id: 'L2' }, message: { conversation: 'pelo socket local' } }] });
+  await new Promise(resolve => setImmediate(resolve));
+  const conversationId = harness.getState().whatsappConversations[0].id;
+  await harness.service.sendMessage({ conversationId, text: 'resposta local', actor: 'advogada.teste' });
+  assert.equal(fake2.socket.sent[0].jid, '5551999998888@s.whatsapp.net');
+  const outLocal = harness.getState().whatsappMessages.filter(m => m.direction === 'out').at(-1);
+  assert.equal(outLocal.text, 'resposta local');
+  assert.equal(outLocal.by, 'advogada.teste');
+
+  // Troca para o modo Evolution encerra a sessão local e limpa a instância.
+  await harness.service.configure({ mode: 'evolution', apiBaseUrl: 'http://evolution.test', apiKey: 'global-key' });
+  assert.equal(fake2.socket.loggedOut, true, 'troca de modo deve encerrar a sessão local');
+  assert.equal(harness.secrets().mode, 'evolution');
+  assert.equal(harness.getState().whatsappSettings.instanceStatus, 'close');
+
+  // configure sem modo explícito preserva o modo atual.
+  await harness.service.configure({ mode: '', apiBaseUrl: 'http://evolution.test', apiKey: '' });
+  assert.equal(harness.secrets().mode, 'evolution');
+  assert.equal(harness.secrets().apiKey, 'global-key', 'chave vazia preserva a chave existente');
+
+  console.log('  ✓ Sessão local (Baileys): QR, eventos normalizados, pipeline canônico e troca de modo');
+}
+
+// ------------------------------------------------------------------
+// 9. Guards de código-fonte (convenções da casa)
 // ------------------------------------------------------------------
 
 {
@@ -465,6 +615,7 @@ const incomingPayload = (text, { id = 'WAMSG-1', number = '5551999998888', pushN
   for (const forbidden of ['console.log', 'XMLHttpRequest', 'WebSocket', "from '../portal.js'", 'fetch(']) {
     assert.equal(featureSource.includes(forbidden), false, `whatsapp.js não pode conter ${forbidden}`);
   }
+  assert.ok(featureSource.includes('whatsappModeSelect'), 'configuração deve expor o modo de conexão');
   assert.match(featureSource, /^import \{ Store \} from '\.\.\/core\/store\.js';/m);
   assert.ok(featureSource.includes('secureFetch'), 'feature deve usar secureFetch injetado');
   // Apresentação nunca recarrega nem salva o estado inteiro do Store: a
@@ -498,7 +649,12 @@ const incomingPayload = (text, { id = 'WAMSG-1', number = '5551999998888', pushN
   assert.ok(routesSource.includes("'/api/whatsapp/inbox'"), 'rota do inbox deve estar registrada');
   assert.ok(routesSource.includes('(read|close|bot|link)'), 'ações de conversa devem incluir vínculo');
   assert.ok(!/apikey\s*[:=]\s*['"][^'"]+['"]/.test(routesSource), 'rotas não podem conter chave de API literal');
-  console.log('  ✓ Guards de código-fonte: frontend, servidor, rotas e navegação');
+
+  const baileysSource = fs.readFileSync(new URL('../lib/whatsapp/baileys-session.mjs', import.meta.url), 'utf8');
+  assert.ok(baileysSource.includes("import('@whiskeysockets/baileys')"), 'Baileys deve ser importado de forma lazy no módulo da sessão');
+  assert.ok(baileysSource.includes('syncFullHistory: false'), 'histórico completo não pode ser sincronizado por padrão');
+  assert.ok(!baileysSource.includes("level: 'info'"), 'logger do Baileys não pode vazar conversas em log');
+  console.log('  ✓ Guards de código-fonte: frontend, servidor, rotas, navegação e sessão local');
 }
 
 console.log('\n===============================================================');

@@ -4352,27 +4352,36 @@
     </section>
   </div>
 
-  <!-- Modais do WhatsApp (Evolution API, bot e vínculos) -->
+  <!-- Modais do WhatsApp (conexão local/Evolution, bot e vínculos) -->
   <div class="modal-backdrop connection-backdrop hidden" id="whatsappConfigBackdrop">
     <section class="modal card connection-sheet" role="dialog" aria-modal="true" aria-labelledby="whatsappConfigTitle" aria-describedby="whatsappConfigDescription" style="max-width:520px; width:92%;">
       <header class="modal-header">
         <div>
-          <p class="eyebrow">WhatsApp · Evolution API</p>
-          <h3 id="whatsappConfigTitle">Configuração da Evolution API</h3>
+          <p class="eyebrow">WhatsApp · Conexão</p>
+          <h3 id="whatsappConfigTitle">Configuração da conexão</h3>
         </div>
         <button class="icon-button" id="whatsappConfigClose" type="button" aria-label="Fechar modal"><svg class="atrium-icon" aria-hidden="true" focusable="false"><use href="assets/icons/atrium-ui-icons.svg#atrium-icon-close"></use></svg></button>
       </header>
       <form id="whatsappConfigForm">
         <div class="modal-body" style="display:flex; flex-direction:column; gap:12px; padding:20px;">
-          <p class="connection-sheet-description" id="whatsappConfigDescription">Informe a URL do seu servidor Evolution API e a chave global (apikey). A chave fica cifrada no cofre local e não volta a ser exibida.</p>
+          <p class="connection-sheet-description" id="whatsappConfigDescription">No modo local, o pareamento por QR Code acontece dentro do próprio ATRIUM, sem servidor externo. No modo Evolution, informe a URL do seu servidor e a chave global (apikey); a chave fica cifrada no cofre local e não volta a ser exibida.</p>
           <label style="display:flex; flex-direction:column; gap:4px;">
-            <span style="font-size:12px; font-weight:600;">URL da Evolution API *</span>
-            <input id="whatsappUrlInput" type="url" placeholder="http://127.0.0.1:8080" autocomplete="off">
+            <span style="font-size:12px; font-weight:600;">Modo de conexão</span>
+            <select id="whatsappModeSelect">
+              <option value="local">Local — QR Code pelo próprio ATRIUM (sem servidor externo)</option>
+              <option value="evolution">Evolution API — servidor próprio (URL + chave)</option>
+            </select>
           </label>
-          <label style="display:flex; flex-direction:column; gap:4px;">
-            <span style="font-size:12px; font-weight:600;">Chave global (apikey)</span>
-            <input id="whatsappKeyInput" type="password" placeholder="Cole a chave global do .env da Evolution" autocomplete="new-password">
-          </label>
+          <div id="whatsappEvolutionFields" style="display:flex; flex-direction:column; gap:12px;">
+            <label style="display:flex; flex-direction:column; gap:4px;">
+              <span style="font-size:12px; font-weight:600;">URL da Evolution API *</span>
+              <input id="whatsappUrlInput" type="url" placeholder="http://127.0.0.1:8080" autocomplete="off">
+            </label>
+            <label style="display:flex; flex-direction:column; gap:4px;">
+              <span style="font-size:12px; font-weight:600;">Chave global (apikey)</span>
+              <input id="whatsappKeyInput" type="password" placeholder="Cole a chave global do .env da Evolution" autocomplete="new-password">
+            </label>
+          </div>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:8px; padding:0 20px 20px;">
           <button class="button ghost" id="whatsappConfigCancel" type="button">Cancelar</button>

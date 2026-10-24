@@ -1,14 +1,14 @@
-# Integração WhatsApp (Evolution API)
+# Integração WhatsApp (conexão local + Evolution API)
 
 Status: **CURRENT**
 
 ## Purpose
 
-Definir o contrato da caixa de entrada de WhatsApp do escritório: conversas e mensagens persistidas no estado canônico pelo backend, vínculo com Contatos e Processos existentes, bot de triagem supervisionado e conexão ao WhatsApp por servidor próprio Evolution API em modo Baileys.
+Definir o contrato da caixa de entrada de WhatsApp do escritório: conversas e mensagens persistidas no estado canônico pelo backend, vínculo com Contatos e Processos existentes, bot de triagem supervisionado e conexão ao WhatsApp em um de dois modos: **local** (Baileys embutido no ATRIUM, pareamento por QR sem servidor externo) ou **evolution** (servidor próprio Evolution API em modo Baileys).
 
 ## Canonical authority
 
-`lib/whatsapp/whatsapp-service.mjs`, `lib/whatsapp/evolution-client.mjs`, `lib/http/whatsapp-routes.mjs`, `js/features/whatsapp.js` e `tests/whatsapp_integration.mjs`.
+`lib/whatsapp/whatsapp-service.mjs`, `lib/whatsapp/evolution-client.mjs`, `lib/whatsapp/baileys-session.mjs`, `lib/http/whatsapp-routes.mjs`, `js/features/whatsapp.js` e `tests/whatsapp_integration.mjs`.
 
 ## Invariants
 
@@ -20,15 +20,17 @@ Definir o contrato da caixa de entrada de WhatsApp do escritório: conversas e m
 - Duplicidade de mensagem do WhatsApp é deduplicada por `waMessageId` + direção; mensagens de grupos (`@g.us`, `@lid`, `@broadcast`) são ignoradas.
 - O bot de triagem responde somente quando habilitado, com a conversa não pausada e respeitando o cooldown (`BOT_REPLY_COOLDOWN_MS`) da última resposta do bot; resposta de membro da equipe pausa o bot da conversa até reativação explícita.
 - Fora do horário de atendimento configurado (seg–sáb) o bot envia a mensagem de ausência; dentro do horário, a saudação. Ambas são textos configurados pelo administrador.
-- A conexão usa exclusivamente modo Baileys (`WHATSAPP-BAILEYS`) via servidor Evolution API próprio; QR e instância são gerenciados por rotas administrativas com CSRF.
-- Configuração e segredos (URL, chave global, token da instância, segredo de webhook) ficam cifrados em arquivo privado próprio, nunca no estado exposto ao frontend nem em log.
+- A conexão usa exclusivamente Baileys em modo não-oficial, em um de dois modos resolvidos por `resolveWhatsappMode(secrets)`: `local` (sessão embutida no ATRIUM, `whatsapp-auth/` por escritório) ou `evolution` (servidor próprio, `WHATSAPP-BAILEYS`); sem modo explícito, URL+ chave definem `evolution` e instalação nova resolve para `local`. QR e instância são gerenciados por rotas administrativas com CSRF.
+- No modo local os eventos do socket (conexão, mensagens, status de entrega) são normalizados ao formato do webhook canônico e passam pelo mesmo pipeline de `handleWebhook` (dedup, grupos ignorados, bot); não existe webhook HTTP neste modo e o envio depende de sessão `open` (502 quando desconectada).
+- Troca de modo encerra a sessão local ativa (logout + descarte de credenciais) antes de persistir; a troca para `evolution` não deixa um segundo transporte rodando.
+- Configuração e segredos (modo, URL, chave global, token da instância, segredo de webhook) ficam cifrados em arquivo privado próprio, nunca no estado exposto ao frontend nem em log; as credenciais da sessão local (`whatsapp-auth/`) ficam sob `data/`, fora do static serving.
 
 ## Allowed operations
 
-- Receber eventos da Evolution API por webhook autenticado por segredo e refleti-los no estado canônico.
+- Receber eventos da Evolution API por webhook autenticado por segredo (modo `evolution`) ou do socket local (modo `local`) e refleti-los no estado canônico pelo mesmo pipeline.
 - Enviar mensagens de texto manualmente pela caixa de entrada com sessão + CSRF, com `actor` derivado da sessão.
 - Vincular/desvincular conversa a Contato e Processo por `POST /api/whatsapp/conversations/:id/link` (sessão + CSRF), com validação e resolução dos IDs no backend; a caixa de entrada lê a fatia por `GET /api/whatsapp/inbox`.
-- Configurar URL/chave da Evolution, conectar/desconectar instância, ler QR e administrar o bot (admin + CSRF).
+- Escolher o modo de conexão e, no modo Evolution, configurar URL/chave; conectar/desconectar instância, ler QR e administrar o bot (admin + CSRF).
 - Pausar/reativar o bot e fechar/reabrir conversas por ação explícita.
 
 ## Forbidden operations
@@ -43,7 +45,8 @@ Definir o contrato da caixa de entrada de WhatsApp do escritório: conversas e m
 
 - `state.whatsappConversations[]`: `id`, `jid`, `number`, `name`, `contactId`, `contactName`, `processId`, `status` (`open`/`closed`), `unread`, `lastMessageAt`, `lastMessagePreview`, `lastOutgoingBy`, `botRepliedAt`, `botPaused`, `createdAt`.
 - `state.whatsappMessages[]`: `id`, `conversationId`, `waMessageId`, `direction` (`in`/`out`), `text`, `status` (`pending`/`sent`/`delivered`/`read`/`played`/`received`), `at`, `by`.
-- `state.whatsappSettings`: `instanceName`, `instanceStatus` (`open`/`connecting`/`close`), `qrcodeDataUrl`, `bot { enabled, greeting, awayMessage, businessHours { start, end } }`.
+- `state.whatsappSettings`: `instanceName`, `instanceStatus` (`open`/`connecting`/`close`), `qrcodeDataUrl`, `bot { enabled, greeting, awayMessage, businessHours { start, end } }`. O status é comum aos dois modos; no modo local ele é alimentado pelos eventos do socket.
+- Segredos do WhatsApp (arquivo cifrado próprio): `mode`, `apiBaseUrl`, `apiKey`, `instanceName`, `instanceToken`, `webhookSecret`.
 - O limite de 5000 mensagens retidas é aplicado no webhook; remoção antecipada acontece apenas nesse corte.
 
 ## Security boundary
@@ -53,14 +56,15 @@ Somente `admin`/`master_admin` podem configurar a integração, conectar/descone
 ## Failure semantics
 
 - Evolution inacessível ou recusando: `EvolutionApiError` com statusCode 502 e mensagem `{ message }` estável; nenhuma escrita falsa de sucesso.
-- Não configurado: 400 `WhatsApp não configurado...`; conversa inexistente: 404; vínculo com contato ou processo inexistente: 400; webhook com segredo errado: 401.
+- Modo Evolution sem URL/chave: 400 `WhatsApp não configurado...` (o modo local não depende de configuração); conversa inexistente: 404; vínculo com contato ou processo inexistente: 400; webhook com segredo errado: 401.
+- Sessão local desconectada ao enviar: 502 estável `WhatsApp local não está conectado...`; logout do aparelho (sessão invalidada) descarta credenciais locais e volta a `close` para novo pareamento por QR; quedas de conexão agendam reconexão com backoff e cap.
 - Falha no envio do bot é engolido apenas no caminho automático (a conversa não é afetada); envio humano propaga o erro à UI via toast.
-- Falha ao configurar webhook durante a conexão não impede o pareamento por QR (melhor esforço registrado em contrato).
+- Falha ao configurar webhook durante a conexão não impede o pareamento por QR (melhor esforço registrado em contrato); no modo local o webhook HTTP não existe e os eventos chegam pelo próprio socket.
 
 ## Persistence semantics
 
-Escritas passam por `mutateRuntime` (mesma fila e cifragem do estado do produto), preservando `revision` e serialização de writes; `applySafeDefaults` garante as coleções em instalações antigas sem migração destrutiva. Mensagens são imutáveis após gravação, exceto atualização de `status` de entrega vinda do webhook.
+Escritas passam por `mutateRuntime` (mesma fila e cifragem do estado do produto), preservando `revision` e serialização de writes; `applySafeDefaults` garante as coleções em instalações antigas sem migração destrutiva. Mensagens são imutáveis após gravação, exceto atualização de `status` de entrega vinda do webhook. As credenciais da sessão local (Baileys) ficam em `whatsapp-auth/` dentro do diretório de dados do escritório, com escrita e remoção pelo próprio módulo da sessão; o token de sessão local não é persistido como segredo (`token: ''`).
 
 ## Relevant tests
 
-`tests/whatsapp_integration.mjs` (cliente, serviço, bot, rotas, defaults e guards), registrado em `tests/run-all.mjs`, além de `tests/spec_contracts.mjs` e `tests/state_migrations.mjs`.
+`tests/whatsapp_integration.mjs` (cliente, serviço, bot, rotas, defaults, sessão local Baileys com módulo falso e guards), registrado em `tests/run-all.mjs`, além de `tests/spec_contracts.mjs` e `tests/state_migrations.mjs`.

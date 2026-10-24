@@ -109,6 +109,7 @@ export function createWhatsappFeature({
       byId('whatsappConfigClose')?.addEventListener('click', () => this.closeModal('whatsappConfigBackdrop'));
       byId('whatsappConfigCancel')?.addEventListener('click', () => this.closeModal('whatsappConfigBackdrop'));
       byId('whatsappConfigForm')?.addEventListener('submit', event => this.submitConfig(event));
+      byId('whatsappModeSelect')?.addEventListener('change', () => this.toggleEvolutionFields());
 
       byId('whatsappBotClose')?.addEventListener('click', () => this.closeModal('whatsappBotBackdrop'));
       byId('whatsappBotCancel')?.addEventListener('click', () => this.closeModal('whatsappBotBackdrop'));
@@ -294,12 +295,20 @@ export function createWhatsappFeature({
 
     openConfigModal() {
       if (!isAdmin()) return;
+      const modeSelect = byId('whatsappModeSelect');
       const urlInput = byId('whatsappUrlInput');
       const keyInput = byId('whatsappKeyInput');
+      if (modeSelect) modeSelect.value = String(statusCache?.mode || 'local');
       if (urlInput) urlInput.value = String(statusCache?.apiBaseUrl || '');
       if (keyInput) keyInput.value = '';
-      if (urlInput && statusCache?.configured) urlInput.placeholder = 'Configurado — mantenha para preservar a URL atual';
+      if (urlInput && statusCache?.configured && statusCache?.mode !== 'local') urlInput.placeholder = 'Configurado — mantenha para preservar a URL atual';
+      this.toggleEvolutionFields();
       this.openModal('whatsappConfigBackdrop');
+    },
+
+    toggleEvolutionFields() {
+      const mode = String(byId('whatsappModeSelect')?.value || 'local');
+      byId('whatsappEvolutionFields')?.classList.toggle('hidden', mode !== 'evolution');
     },
 
     async submitConfig(event) {
@@ -308,6 +317,7 @@ export function createWhatsappFeature({
         const result = await api('/api/whatsapp/config', {
           method: 'POST',
           body: {
+            mode: String(byId('whatsappModeSelect')?.value || 'local'),
             apiBaseUrl: String(byId('whatsappUrlInput')?.value || '').trim(),
             apiKey: String(byId('whatsappKeyInput')?.value || '').trim()
           }
@@ -315,15 +325,24 @@ export function createWhatsappFeature({
         await this.refreshStatus();
         this.closeModal('whatsappConfigBackdrop');
         this.renderStatus();
-        showToast(result?.configured ? 'Evolution API configurada.' : 'Configuração salva.', 'success');
+        showToast(result?.message || (result?.configured ? 'Conexão configurada.' : 'Configuração salva.'), 'success');
       } catch (error) {
         showToast(error.message, 'error');
       }
     },
 
+    syncQrFromSettings() {
+      const img = byId('whatsappQrImage');
+      const dataUrl = String(settings().qrcodeDataUrl || '');
+      if (!img || !dataUrl || statusCache?.instanceStatus === 'open') return;
+      if (img.src !== dataUrl) img.src = dataUrl;
+      img.classList.remove('hidden');
+    },
+
     openConnectModal() {
       this.openModal('whatsappQrBackdrop');
       this.renderConnect();
+      this.syncQrFromSettings();
       if (!statusCache?.instanceName) {
         this.connect();
       } else if (statusCache?.instanceStatus !== 'open') {
@@ -377,7 +396,7 @@ export function createWhatsappFeature({
           ? 'WhatsApp conectado. As mensagens já aparecem na caixa de entrada.'
           : state === 'connecting'
             ? 'Aguardando o pareamento: leia o QR Code com o WhatsApp do escritório (Aparelhos conectados → Conectar aparelho).'
-            : 'Configure a Evolution API e clique em Conectar.';
+            : (statusCache?.mode === 'evolution' ? 'Configure a Evolution API e clique em Conectar.' : 'Clique em Conectar para gerar o QR Code.');
       }
       const img = byId('whatsappQrImage');
       if (img) {
@@ -398,6 +417,7 @@ export function createWhatsappFeature({
         }
         await this.refreshStatus();
         this.renderConnect();
+        this.syncQrFromSettings();
         if (statusCache?.instanceStatus === 'open') {
           showToast('WhatsApp conectado.', 'success');
           this.closeConnectModal();

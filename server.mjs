@@ -35,7 +35,8 @@ import { createRegistryHttpHandler } from './lib/http/registry-routes.mjs';
 import { InpiService } from './lib/inpi/inpi-service.mjs';
 import { createInpiHttpHandler } from './lib/http/inpi-routes.mjs';
 import { createEvolutionClient } from './lib/whatsapp/evolution-client.mjs';
-import { createWhatsappService } from './lib/whatsapp/whatsapp-service.mjs';
+import { createBaileysSession } from './lib/whatsapp/baileys-session.mjs';
+import { createWhatsappService, resolveWhatsappMode } from './lib/whatsapp/whatsapp-service.mjs';
 import { createWhatsappHttpHandler } from './lib/http/whatsapp-routes.mjs';
 import { TjrsSidecarClient } from './lib/judicial/tjrs-sidecar-client.mjs';
 import { refreshMonitoredTjrsProcesses } from './lib/judicial/tjrs-monitoring.mjs';
@@ -273,12 +274,29 @@ const handleInpiRequest = createInpiHttpHandler({
   readJson,
   json
 });
+const whatsappLocalSessions = new Map();
+function whatsappLocalSessionForCurrentWorkspace() {
+  const workspaceId = currentWorkspaceId();
+  if (!whatsappLocalSessions.has(workspaceId)) {
+    whatsappLocalSessions.set(workspaceId, createBaileysSession({
+      authDir: path.join(workspaceDataDirectory(workspaceId), 'whatsapp-auth'),
+      onEvent: payload => {
+        // Eventos do socket local passam pelo mesmo pipeline do webhook
+        // canônico (dedup, grupos ignorados, bot de triagem).
+        workspaceRequestContext.run({ workspaceId }, () => whatsappService.handleWebhook(payload)).catch(() => {});
+      }
+    }));
+  }
+  return whatsappLocalSessions.get(workspaceId);
+}
 const whatsappService = createWhatsappService({
   readState: readAppState,
   mutateState: mutateRuntime,
   readSecrets: readWhatsappSecrets,
   saveSecrets: saveWhatsappSecrets,
-  buildClient: secrets => createEvolutionClient({ baseUrl: secrets.apiBaseUrl, apiKey: secrets.apiKey })
+  buildClient: secrets => resolveWhatsappMode(secrets) === 'local'
+    ? whatsappLocalSessionForCurrentWorkspace()
+    : createEvolutionClient({ baseUrl: secrets.apiBaseUrl, apiKey: secrets.apiKey })
 });
 const handleWhatsappRequest = createWhatsappHttpHandler({
   service: whatsappService,
@@ -875,6 +893,7 @@ async function readWhatsappSecrets() {
     const envelope = JSON.parse(await readFile(whatsappSecretsFile(), 'utf8'));
     const parsed = JSON.parse(security.decrypt(envelope.encrypted)) || {};
     return {
+      mode: String(parsed.mode || ''),
       apiBaseUrl: String(parsed.apiBaseUrl || ''),
       apiKey: String(parsed.apiKey || ''),
       instanceName: String(parsed.instanceName || ''),
@@ -882,13 +901,14 @@ async function readWhatsappSecrets() {
       webhookSecret: String(parsed.webhookSecret || '')
     };
   } catch {
-    return { apiBaseUrl: '', apiKey: '', instanceName: '', instanceToken: '', webhookSecret: '' };
+    return { mode: '', apiBaseUrl: '', apiKey: '', instanceName: '', instanceToken: '', webhookSecret: '' };
   }
 }
 
 async function saveWhatsappSecrets(next = {}) {
   const current = await readWhatsappSecrets();
   const merged = {
+    mode: String(next.mode ?? current.mode ?? ''),
     apiBaseUrl: String(next.apiBaseUrl ?? current.apiBaseUrl ?? ''),
     apiKey: String(next.apiKey ?? current.apiKey ?? ''),
     instanceName: String(next.instanceName ?? current.instanceName ?? ''),
