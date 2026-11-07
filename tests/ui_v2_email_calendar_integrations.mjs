@@ -17,7 +17,7 @@ const [emailSource, calendarSource, presenterSource, portalSource] = await Promi
 ]);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 EMAIL + EXTERNAL CALENDAR INTEGRATIONS');
+console.log('  AttoCRM — UI V2 EMAIL + EXTERNAL CALENDAR INTEGRATIONS');
 console.log('===============================================================\n');
 
 assert.equal((portalSource.match(/createEmailIntegrationFeature\s*\(/g) || []).length, 1);

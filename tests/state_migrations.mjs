@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * ATRIUM — State Migrations & Hygiene Test Suite
+ * AttoCRM — State Migrations & Hygiene Test Suite
  *
  * Tests:
  *  1. Deterministic migration v1 → v7 with strict record count preservation
@@ -70,7 +70,7 @@ async function testAsync(name, fn) {
 }
 
 console.log('\n═══════════════════════════════════════════');
-console.log('  ATRIUM STATE MIGRATIONS TEST SUITE');
+console.log('  AttoCRM STATE MIGRATIONS TEST SUITE');
 console.log('═══════════════════════════════════════════\n');
 
 // Load fixtures

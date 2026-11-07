@@ -11,7 +11,7 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const ARTIFACTS_DIR = path.join(ROOT, 'artifacts', 'light-foundation');
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — TESTE VISUAL: FUNDAÇÃO LIGHT, ILHAS DARK E CONTRASTE');
+console.log('  AttoCRM — TESTE VISUAL: FUNDAÇÃO LIGHT, ILHAS DARK E CONTRASTE');
 console.log('===============================================================\n');
 
 await mkdir(ARTIFACTS_DIR, { recursive: true });

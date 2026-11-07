@@ -10,7 +10,7 @@ import { isoDate } from '../js/core/store.js';
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — SUÍTE DE TESTES: WORKFLOW DE TRATAMENTO DE PUBLICAÇÕES');
+console.log('  AttoCRM — SUÍTE DE TESTES: WORKFLOW DE TRATAMENTO DE PUBLICAÇÕES');
 console.log('===============================================================\n');
 
 let passed = 0;

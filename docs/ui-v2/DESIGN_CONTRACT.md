@@ -1,4 +1,4 @@
-# ATRIUM UI V2 — Design Contract
+# AttoCRM UI V2 — Design Contract
 
 Status: approved direction, not yet implemented
 
@@ -8,7 +8,7 @@ Design direction: **Organic Editorial / Jurídico Natural**
 
 ## 1. Contract statement
 
-ATRIUM V2 is a presentation system for the existing product. It is not a rewrite, a second application, or a second state model.
+AttoCRM V2 is a presentation system for the existing product. It is not a rewrite, a second application, or a second state model.
 
 The target experience is a contemporary legal office organized with the calm of paper, dark wood, and stone, translated into a precise digital workspace. It must communicate serenity, trust, organization, accuracy, humanity, restrained sophistication, and low visual fatigue.
 
@@ -28,7 +28,7 @@ UI V2 may read the same values and invoke the same existing callbacks. It may no
 | Contract | Authoritative implementation | V2 rule |
 |---|---|---|
 | Store and canonical state | `js/core/store.js:170-356` | One imported Store instance. No V2 Store, mirror, cache, or state copy with independent persistence. |
-| Revision and conflict 409 | Store persistence pipeline and `ATRIUM_STORE_PERSISTENCE_ERROR_EVENT`/conflict event (`js/core/store.js:18-20`, `js/portal.js:1342-1346`) | V2 displays the authoritative result. It cannot auto-merge, suppress, or relabel a conflict as success. |
+| Revision and conflict 409 | Store persistence pipeline and `AttoCRM_STORE_PERSISTENCE_ERROR_EVENT`/conflict event (`js/core/store.js:18-20`, `js/portal.js:1342-1346`) | V2 displays the authoritative result. It cannot auto-merge, suppress, or relabel a conflict as success. |
 | Schema/data versions | `CURRENT_SCHEMA_VERSION = 9`, `CURRENT_DATA_VERSION = 9` (`lib/state-migrations.mjs:3-4`) | UI mode never changes, migrates, or writes schema/data versions. |
 | Persistence | Store `save()`/`flush()` (`js/core/store.js:300-331`) and server state endpoints | No additional save/flush caused by theme, UI mode, layout, tour, sidebar, or density preference. |
 | Auth/session/RBAC | `js/auth.js`, `lib/security.mjs`, protected server routes | Same login, CSRF, session, trusted device, role checks, and reauthentication. V2 cannot hide a denial and cannot create a client-side permission assumption. |
@@ -272,7 +272,7 @@ No feature may invent a higher layer without documenting the interaction with Di
 
 ## 7. Layout contract
 
-ATRIUM is desktop-first in this order: 1440, 1280, 1024, then tablet/mobile. Desktop-first does not mean mobile is optional.
+AttoCRM is desktop-first in this order: 1440, 1280, 1024, then tablet/mobile. Desktop-first does not mean mobile is optional.
 
 ### 7.1 Shell
 

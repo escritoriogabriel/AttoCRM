@@ -5,7 +5,7 @@ O eproc é um dos sistemas de processo eletrônico mais eficientes do judiciári
 
 ---
 
-## 🏛️ Estratégia de Conexão no ATRIUM
+## 🏛️ Estratégia de Conexão no AttoCRM
 
 1. **Acesso com Certificado Digital A1**:
    - O Atrium utiliza o `ClientCertMtlsAuthAdapter` com o certificado ICP-Brasil modernizado via sandbox local.

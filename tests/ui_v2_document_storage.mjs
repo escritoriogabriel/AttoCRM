@@ -14,7 +14,7 @@ const [featureSource, serviceSource, providerSource, serverSource, migrationSour
 ]);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 DOCUMENT STORAGE');
+console.log('  AttoCRM — UI V2 DOCUMENT STORAGE');
 console.log('===============================================================\n');
 
 assert.match(featureSource, /secureFetch\('\/api\/documents'/);

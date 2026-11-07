@@ -18,7 +18,7 @@ const [featureSource, presenterSource, portalSource, indexSource] = await Promis
 ]);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 SPREADSHEET IMPORTER');
+console.log('  AttoCRM — UI V2 SPREADSHEET IMPORTER');
 console.log('===============================================================\n');
 
 assert.equal((portalSource.match(/createImporterFeature\s*\(/g) || []).length, 1);
@@ -44,7 +44,7 @@ try {
   const { page, pageErrors } = await prepareUiV2Page(context, session.server.baseUrl, { theme: 'light', probe: true });
   await prepareUiV2ImporterFixture(page);
 
-  assert.equal(await page.locator('.importer-v2-header h2').textContent(), 'Importar dados para o ATRIUM');
+  assert.equal(await page.locator('.importer-v2-header h2').textContent(), 'Importar dados para o AttoCRM');
   assert.equal(await page.locator('.importer-template-card').count(), 3);
   assert.equal(await page.locator('.importer-steps [data-importer-step]').count(), 4);
   assert.equal(await page.locator('[data-importer-step="select"]').getAttribute('aria-current'), 'step');

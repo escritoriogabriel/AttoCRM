@@ -1,4 +1,4 @@
-// Dataset padrão de configurações do escritório no ATRIUM
+// Dataset padrão de configurações do escritório no AttoCRM
 (function (root, factory) {
   const data = factory();
   if (typeof module === 'object' && module.exports) {

@@ -6,7 +6,7 @@ import { TASK_COLUMNS, createTasksFeature } from '../js/features/tasks.js';
 import { postJson, startTestServer } from './helpers.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — CARACTERIZAÇÃO DA FEATURE DE TAREFAS / KANBAN');
+console.log('  AttoCRM — CARACTERIZAÇÃO DA FEATURE DE TAREFAS / KANBAN');
 console.log('===============================================================\n');
 
 const tasksSource = fs.readFileSync(new URL('../js/features/tasks.js', import.meta.url), 'utf8');

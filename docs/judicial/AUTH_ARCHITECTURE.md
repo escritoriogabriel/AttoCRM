@@ -1,5 +1,5 @@
 # ARQUITETURA DE INTEGRAÇÃO E AUTENTICAÇÃO JUDICIAL
-## ATRIUM — Sistema Integrado de Autenticação e Coleta
+## AttoCRM — Sistema Integrado de Autenticação e Coleta
 
 Este documento estabelece as diretrizes arquiteturais, separação de responsabilidades e padrões de segurança para a integração com tribunais e sistemas judiciais (eproc, PJe, Projudi, Esaj, DJEN e DataJud).
 

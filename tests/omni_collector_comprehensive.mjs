@@ -1,5 +1,5 @@
 /**
- * ATRIUM Sovereign Omni-Collector — Comprehensive Multi-Tier Test Suite
+ * AttoCRM Sovereign Omni-Collector — Comprehensive Multi-Tier Test Suite
  *
  * Verifies:
  * - Tier 1: Contracts, CNJ validation & court resolution
@@ -52,7 +52,7 @@ import { OmniCollectorHub } from '../lib/judicial/omni/hub.mjs';
 import { createOmniHttpHandler } from '../lib/judicial/omni/http-routes.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM × SOVEREIGN OMNI-COLLECTOR — TEST HARNESS');
+console.log('  AttoCRM × SOVEREIGN OMNI-COLLECTOR — TEST HARNESS');
 console.log('===============================================================\n');
 
 // -------------------------------------------------------------

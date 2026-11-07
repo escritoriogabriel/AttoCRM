@@ -1,4 +1,4 @@
-# ATRIUM UI V2 — Migration Plan
+# AttoCRM UI V2 — Migration Plan
 
 Status: Gate 3 plan; implementation has not started
 

@@ -7,7 +7,7 @@ import { isoDate } from '../js/core/store.js';
 import { postJson, startTestServer } from './helpers.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — CARACTERIZAÇÃO DA FEATURE DE CONTATOS');
+console.log('  AttoCRM — CARACTERIZAÇÃO DA FEATURE DE CONTATOS');
 console.log('===============================================================\n');
 
 const contactsSource = fs.readFileSync(new URL('../js/features/contacts.js', import.meta.url), 'utf8');

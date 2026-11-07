@@ -1,4 +1,4 @@
-# ATRIUM — Guardrails para agentes de programação
+# AttoCRM — Guardrails para agentes de programação
 
 Este arquivo define regras permanentes para qualquer agente que trabalhe neste repositório.
 Ele é um conjunto de guardrails de desenvolvimento, não documentação completa do produto.
@@ -6,12 +6,12 @@ Em caso de conflito entre uma tarefa e estas regras, pare e peça orientação e
 
 ## 1. Produto e identidade
 
-- O nome atual do produto é **ATRIUM**.
+- O nome atual do produto é **AttoCRM**.
 - Não introduza novo branding com `Atrium Senda`, `JurisFlow` ou `KellerCentral`.
 - Referências legadas existentes podem ser aliases ou contratos de compatibilidade.
 - Não remova branding ou aliases legados sem auditar consumidores em HTML, JavaScript e testes.
 - Não faça substituição global de nomes por conveniência.
-- Use nomenclatura própria e neutra do ATRIUM. Não introduza nomes, marcas, terminologia proprietária, classes, funções, fixtures ou textos com referências desnecessárias a softwares jurídicos concorrentes.
+- Use nomenclatura própria e neutra do AttoCRM. Não introduza nomes, marcas, terminologia proprietária, classes, funções, fixtures ou textos com referências desnecessárias a softwares jurídicos concorrentes.
 - Integrações oficiais e tecnologias externas podem ser nomeadas quando tecnicamente necessário.
 - Identificadores concorrenciais legados só podem permanecer em uma camada mínima de compatibilidade, nunca na UI ou em novo estado persistido.
 - Não reescreva o histórico Git para remover referências antigas.
@@ -163,7 +163,7 @@ Preserve a distinção entre read/unread, `treatmentStatus` e ciência judicial 
 
 Os estados atuais de tratamento são `untreated`, `in_review`, `treated` e `discarded`.
 
-Publicação tratada no ATRIUM não significa ciência judicial.
+Publicação tratada no AttoCRM não significa ciência judicial.
 Não automatize ciência nem use texto de interface que confunda esses conceitos.
 O backend deve ser a autoridade das transições de tratamento.
 

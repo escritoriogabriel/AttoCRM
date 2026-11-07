@@ -1,4 +1,4 @@
-# ATRIUM — Especificações canônicas do produto
+# AttoCRM — Especificações canônicas do produto
 
 Status: **CURRENT**
 

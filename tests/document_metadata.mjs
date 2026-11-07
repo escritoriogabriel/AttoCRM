@@ -4,7 +4,7 @@ import { generateTotp } from '../lib/security.mjs';
 import { runStateMigrations } from '../lib/state-migrations.mjs';
 import { postJson, startTestServer } from './helpers.mjs';
 
-console.log('\nATRIUM — METADADOS DOCUMENTAIS SUPERVISIONADOS');
+console.log('\nAttoCRM — METADADOS DOCUMENTAIS SUPERVISIONADOS');
 
 assert.deepEqual(normalizeStrings(' urgente, Contrato,URGENTE,  ', { maxItems: 12, maxLength: 40 }), ['urgente', 'Contrato']);
 const documents = [

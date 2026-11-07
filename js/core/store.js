@@ -16,7 +16,7 @@ const EXTERNAL_CALENDAR_DEFAULT_SOURCE = Object.freeze({
 });
 
 export const STORE_PERSISTENCE_CONFLICT_EVENT = 'atrium:store-persistence-conflict';
-export const ATRIUM_STORE_PERSISTENCE_ERROR_EVENT = 'atrium:store-persistence-error';
+export const AttoCRM_STORE_PERSISTENCE_ERROR_EVENT = 'atrium:store-persistence-error';
 export const STORE_PERSISTENCE_ERROR_MESSAGE = 'Não foi possível salvar: o servidor não confirmou a gravação.';
 
 export const isoDate = (offset = 0, baseDate = new Date()) => {
@@ -93,7 +93,7 @@ export const sampleState = {
     { id: 'agenda-demo-2', title: 'Prazo fatal para recurso', date: isoDate(4), time: '17:00', source: 'Demonstração', client: 'Processo de demonstração', process: '5000000-00.2026.4.04.0000' }
   ],
   audit: [
-    { id: 'audit-initial', at: new Date().toISOString(), action: 'ATRIUM inicializado', detail: 'Ambiente pronto para uso com registros de demonstração.', actor: 'Sistema' }
+    { id: 'audit-initial', at: new Date().toISOString(), action: 'AttoCRM inicializado', detail: 'Ambiente pronto para uso com registros de demonstração.', actor: 'Sistema' }
   ],
   settings: {
     officeName: 'Meu Escritório',
@@ -213,7 +213,7 @@ export const Store = {
       return;
     }
 
-    if (!persisted && this.stateStatus === 'NEW_INSTALL' && !globalThis.ATRIUM_CONFIG?.apiBaseUrl) {
+    if (!persisted && this.stateStatus === 'NEW_INSTALL' && !globalThis.AttoCRM_CONFIG?.apiBaseUrl) {
       let legacyData = null;
       try { legacyData = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch { /* legado corrompido — ignorar */ }
       if (legacyData && typeof legacyData === 'object' && (legacyData.version === 1 || Array.isArray(legacyData.processes))) {
@@ -409,7 +409,7 @@ export const Store = {
     } catch (error) {
       const detail = error?.persistenceDetail || persistenceFailureDetail(null, '');
       if (typeof globalThis.dispatchEvent === 'function' && typeof globalThis.CustomEvent === 'function') {
-        globalThis.dispatchEvent(new CustomEvent(ATRIUM_STORE_PERSISTENCE_ERROR_EVENT, {
+        globalThis.dispatchEvent(new CustomEvent(AttoCRM_STORE_PERSISTENCE_ERROR_EVENT, {
           detail: Object.freeze(detail)
         }));
       }

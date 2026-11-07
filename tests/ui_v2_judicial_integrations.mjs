@@ -13,7 +13,7 @@ const [featureSource, presenterSource, portalSource] = await Promise.all([
 ]);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 JUDICIAL CONNECTIONS WORKSPACE');
+console.log('  AttoCRM — UI V2 JUDICIAL CONNECTIONS WORKSPACE');
 console.log('===============================================================\n');
 
 assert.equal((portalSource.match(/createJudicialIntegrationsFeature\s*\(/g) || []).length, 1);

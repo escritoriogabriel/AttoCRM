@@ -1,4 +1,4 @@
-# ATRIUM — Plano-mestre de desenvolvimento
+# AttoCRM — Plano-mestre de desenvolvimento
 
 ## Modo atual: UI V2 MIGRATION COMPLETE / TECHNICAL BASELINE
 

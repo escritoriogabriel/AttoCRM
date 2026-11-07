@@ -2,7 +2,7 @@
 
 ## Decisão tecnológica
 
-O ATRIUM mantém o JSON cifrado como Store canônico. SQLite/FTS5 não foi introduzido porque o runtime atual não possui driver SQLite e adicionar banco/dependência apenas para um índice derivado aumentaria migração, backup e superfície de falha sem benefício proporcional neste gate.
+O AttoCRM mantém o JSON cifrado como Store canônico. SQLite/FTS5 não foi introduzido porque o runtime atual não possui driver SQLite e adicionar banco/dependência apenas para um índice derivado aumentaria migração, backup e superfície de falha sem benefício proporcional neste gate.
 
 `SearchIndex` é uma abstração local em memória. Ela recebe o estado canônico já descriptografado no servidor e lê somente blobs OCR cifrados referenciados. O snapshot possui versão, revision de origem, data de geração e entradas derivadas; nunca é salvo como plaintext.
 

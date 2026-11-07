@@ -11,7 +11,7 @@ import {
 } from '../lib/documents/document-storage-provider.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — DOCUMENT STORAGE PROVIDER CONTRACT');
+console.log('  AttoCRM — DOCUMENT STORAGE PROVIDER CONTRACT');
 console.log('===============================================================\n');
 
 assert.deepEqual(DOCUMENT_STORAGE_PROVIDER_METHODS, ['put', 'get', 'exists', 'delete', 'metadata', 'health']);

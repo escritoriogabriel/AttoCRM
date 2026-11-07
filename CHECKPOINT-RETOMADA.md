@@ -1,4 +1,4 @@
-# ATRIUM — checkpoint de retomada, 09/09/2026
+# AttoCRM — checkpoint de retomada, 09/09/2026
 
 ## Pedido atual e prioridade
 
@@ -47,12 +47,12 @@ Esta auditoria não alterou código funcional, não resetou dados, não trocou b
 
 Use o texto abaixo como primeira mensagem em outra instância do Codex:
 
-> Continue o ATRIUM no repositório `C:\Users\Ricardo PC\.codex\.chatgpt-projects\g-p-6a82f704d32881919c2abfb7ef8f806a\juris-flow`, partindo do checkpoint remoto `fec343b` em `v2.1-dev`. Leia `AGENTS.md` e `CHECKPOINT-RETOMADA.md`, confira `git status` e não descarte alterações locais. O lote implementado separa o primeiro acesso em duas telas, inicia Publicações em "Não tratadas", preserva a janela de dois dias, elimina fontes repetidas, corrige o rodapé do inspetor e esclarece a exportação JSON. Os testes dirigidos e visuais já passaram. Não execute nem acompanhe `pnpm test` por iniciativa própria: o usuário rodará a suíte completa e enviará o resultado. Depois de receber `EXIT_CODE=0`, promova o commit validado para `main`, conforme a autorização já dada. Preserve `data/`, `.env`, cofres e a porta 4188. Mantenha o servidor do ATRIUM na porta 4173.
+> Continue o AttoCRM no repositório `C:\Users\Ricardo PC\.codex\.chatgpt-projects\g-p-6a82f704d32881919c2abfb7ef8f806a\juris-flow`, partindo do checkpoint remoto `fec343b` em `v2.1-dev`. Leia `AGENTS.md` e `CHECKPOINT-RETOMADA.md`, confira `git status` e não descarte alterações locais. O lote implementado separa o primeiro acesso em duas telas, inicia Publicações em "Não tratadas", preserva a janela de dois dias, elimina fontes repetidas, corrige o rodapé do inspetor e esclarece a exportação JSON. Os testes dirigidos e visuais já passaram. Não execute nem acompanhe `pnpm test` por iniciativa própria: o usuário rodará a suíte completa e enviará o resultado. Depois de receber `EXIT_CODE=0`, promova o commit validado para `main`, conforme a autorização já dada. Preserve `data/`, `.env`, cofres e a porta 4188. Mantenha o servidor do AttoCRM na porta 4173.
 
 Estado no momento deste registro:
 
 - branch `v2.1-dev`, HEAD base `1673fe4`;
-- servidor ATRIUM em `127.0.0.1:4173`, PID 9016;
+- servidor AttoCRM em `127.0.0.1:4173`, PID 9016;
 - `pnpm check` passou;
 - testes dirigidos aprovados: `security`, `collector`, `legal_timeline`, `publications_feature`, `processes_feature`, `ui_v2_auth_shell` (154/154), `ui_v2_processes`, `ui_v2_publications`, acessibilidade de Processos/Publicações e Visual QA de Processos (235/235);
 - a suíte completa foi interrompida a pedido do usuário para economizar créditos;

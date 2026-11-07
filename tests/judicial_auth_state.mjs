@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { authStateRequiresHumanAction, classifyJudicialAuthState, findAuthenticatedJudicialPage, JUDICIAL_AUTH_STATES } from '../collector/auth-state.mjs';
 
-console.log('\nATRIUM — ESTADOS DE AUTENTICAÇÃO JUDICIAL');
+console.log('\nAttoCRM — ESTADOS DE AUTENTICAÇÃO JUDICIAL');
 
 const classify = value => classifyJudicialAuthState({ strategy: 'eproc', ...value });
 

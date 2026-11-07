@@ -170,7 +170,7 @@ index a8acfe8..6ca1cfb 100644
 +    { name: 'publicationResponsible', label: 'Responsável pelas publicações', full: true },
 +    { name: 'leaderLawyer', label: 'Advogado coordenador da área', type: 'select', options: [{ value: '', label: 'A definir' }, { value: 'Advogado Titular', label: 'Advogado Titular' }, { value: 'Sócio Responsável', label: 'Sócio Responsável' }, { value: 'Controladoria Jurídica', label: 'Controladoria Jurídica' }] },
 +    { name: 'autoAssign', label: 'Distribuição automática de publicações', type: 'select', options: [{ value: 'sim', label: 'Sim — vincular publicações da área ao responsável' }, { value: 'nao', label: 'Não — passar por triagem manual' }] },
-+    { name: 'color', label: 'Cor identificadora da área', type: 'select', options: [{ value: 'gold', label: 'Dourado ATRIUM' }, { value: 'blue', label: 'Azul Petróleo' }, { value: 'emerald', label: 'Verde Esmeralda' }, { value: 'burgundy', label: 'Bordô / Vinho' }, { value: 'indigo', label: 'Índigo Profundo' }] },
++    { name: 'color', label: 'Cor identificadora da área', type: 'select', options: [{ value: 'gold', label: 'Dourado AttoCRM' }, { value: 'blue', label: 'Azul Petróleo' }, { value: 'emerald', label: 'Verde Esmeralda' }, { value: 'burgundy', label: 'Bordô / Vinho' }, { value: 'indigo', label: 'Índigo Profundo' }] },
 +    { name: 'description', label: 'Diretrizes e escopo da área', type: 'textarea', full: true, placeholder: 'Descreva a abrangência jurídica e regras desta especialidade…' }
 +  ],
 +  actionTypes: [
@@ -257,7 +257,7 @@ index a8acfe8..6ca1cfb 100644
 +    return {
 +      type: 'gemini',
 +      badge: 'Google Gemini Flash IA',
-+      description: 'Configure sua Gemini API Key gratuita e ative a assistência jurídica inteligente do ATRIUM.',
++      description: 'Configure sua Gemini API Key gratuita e ative a assistência jurídica inteligente do AttoCRM.',
 +      actionLabel: 'Configurar Chave da IA'
 +    };
 +  }

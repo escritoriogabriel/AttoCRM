@@ -4,7 +4,7 @@ import { ClientCertMtlsAuthAdapter, AUTH_STRATEGIES } from '../lib/judicial/auth
 import { generateTotp } from '../lib/security.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — TESTE DE INTEGRAÇÃO: EPROC TJRS (A1 mTLS + TOTP 2FA)');
+console.log('  AttoCRM — TESTE DE INTEGRAÇÃO: EPROC TJRS (A1 mTLS + TOTP 2FA)');
 console.log('===============================================================\n');
 
 // 1. Validação do catálogo de portais e origens de autenticação mTLS

@@ -22,7 +22,7 @@ import { createBaileysSession, LOCAL_INSTANCE_STATE_VALUES } from '../lib/whatsa
 import { applySafeDefaults } from '../lib/state-migrations.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — INTEGRAÇÃO WHATSAPP (LOCAL, EVOLUTION, INBOX, BOT)');
+console.log('  AttoCRM — INTEGRAÇÃO WHATSAPP (LOCAL, EVOLUTION, INBOX, BOT)');
 console.log('===============================================================\n');
 
 // ------------------------------------------------------------------

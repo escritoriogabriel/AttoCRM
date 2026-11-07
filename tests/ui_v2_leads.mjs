@@ -12,7 +12,7 @@ const [featureSource, presenterSource, portalSource] = await Promise.all([
 ]);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 LEGAL INTAKE / LEADS WORKSPACE');
+console.log('  AttoCRM — UI V2 LEGAL INTAKE / LEADS WORKSPACE');
 console.log('===============================================================\n');
 
 assert.equal((portalSource.match(/createLeadsFeature\s*\(/g) || []).length, 1, 'Deve existir uma única Leads Feature.');

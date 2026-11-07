@@ -11,7 +11,7 @@ import {
 import { postJson, startTestServer } from './helpers.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — API EVOLUTION FOUNDATION');
+console.log('  AttoCRM — API EVOLUTION FOUNDATION');
 console.log('===============================================================\n');
 
 assert.equal(API_CONTRACT_VERSION, '2026-09-01');
@@ -21,7 +21,7 @@ assert.deepEqual(apiContractHeaders(), {
   'X-Atrium-API-Stability': 'internal'
 });
 assert.deepEqual(buildApiMetadata({ applicationVersion: '2.0.0' }), {
-  product: 'ATRIUM',
+  product: 'AttoCRM',
   applicationVersion: '2.0.0',
   contractVersion: '2026-09-01',
   stability: 'internal',
@@ -68,7 +68,7 @@ try {
   response = await fetch(`${server.baseUrl}/api/system/api-metadata`, { headers: { Cookie: cookie } });
   const metadata = await response.json();
   assert.equal(response.status, 200);
-  assert.equal(metadata.product, 'ATRIUM');
+  assert.equal(metadata.product, 'AttoCRM');
   assert.equal(metadata.contractVersion, API_CONTRACT_VERSION);
   assert.equal(metadata.stability, 'internal');
   assert.equal(metadata.publicApi, false);

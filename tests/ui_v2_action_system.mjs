@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { prepareUiV2Page, startUiV2Session } from './ui_v2_helpers.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 THEME-AWARE ACTION SYSTEM & LAYOUT CONTROL');
+console.log('  AttoCRM — UI V2 THEME-AWARE ACTION SYSTEM & LAYOUT CONTROL');
 console.log('===============================================================\n');
 
 const CTA_IDS = ['btnDashboardNewTask', 'newTaskButton', 'newTermButton', 'certificateGuideButton', 'newProcessButton', 'newContactButton', 'newLeadButton', 'newFinancialEntryButton', 'btnOpenDocGenModal', 'newIntimationButton', 'btnNewPrompt'];

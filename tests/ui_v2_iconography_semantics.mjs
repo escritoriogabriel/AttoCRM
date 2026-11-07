@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ATRIUM_ICON_NAMES, iconHref, iconSvg } from '../js/views/ui-v2/icons.js';
+import { AttoCRM_ICON_NAMES, iconHref, iconSvg } from '../js/views/ui-v2/icons.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 ICONOGRAPHY SEMANTICS');
+console.log('  AttoCRM — UI V2 ICONOGRAPHY SEMANTICS');
 console.log('===============================================================\n');
 
 const canonicalMapping = Object.freeze({
@@ -31,7 +31,7 @@ assert.match(index, /id="view-audit"/, 'A view canônica de auditoria deve perma
 assert.match(fs.readFileSync(path.join(ROOT, 'js/views/ui-v2/configuration-presenter.js'), 'utf8'), /dataset\.viewLink\s*=\s*'audit'/, 'Auditoria deve ser alcançável por Configurações > Sistema.');
 
 for (const icon of Object.values(canonicalMapping)) {
-  assert.ok(ATRIUM_ICON_NAMES.includes(icon), `${icon} deve estar no registro do helper.`);
+  assert.ok(AttoCRM_ICON_NAMES.includes(icon), `${icon} deve estar no registro do helper.`);
   assert.equal(iconHref(icon), `assets/icons/atrium-ui-icons.svg#atrium-icon-${icon}`);
 }
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { buildClientContext } from '../js/core/client-context.js';
 
-console.log('\nATRIUM — CONTEXTO JURÍDICO DERIVADO DO CONTATO');
+console.log('\nAttoCRM — CONTEXTO JURÍDICO DERIVADO DO CONTATO');
 
 const state = {
   contacts: [

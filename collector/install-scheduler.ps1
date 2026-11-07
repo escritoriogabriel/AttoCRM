@@ -1,5 +1,5 @@
 param(
-  [string]$TaskName = 'ATRIUM - Cobertura judicial gerenciada',
+  [string]$TaskName = 'AttoCRM - Cobertura judicial gerenciada',
   [int]$CadenceMinutes = 30
 )
 

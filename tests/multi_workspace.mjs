@@ -4,9 +4,9 @@ import { postJson, startTestServer } from './helpers.mjs';
 const frontendOrigin = 'https://app.atrium.example.test';
 const server = await startTestServer({
   env: {
-    ATRIUM_FRONTEND_ORIGINS: frontendOrigin,
+    AttoCRM_FRONTEND_ORIGINS: frontendOrigin,
     JURISFLOW_CLOUD_MODE: 'true',
-    ATRIUM_PUBLIC_SIGNUP: 'true'
+    AttoCRM_PUBLIC_SIGNUP: 'true'
   }
 });
 const password = 'Senha-Multi-2026!';
@@ -111,17 +111,17 @@ try {
 
   response = await postJson(`${server.baseUrl}/api/ingest`, { events: [{ id: 'event-a' }] }, {
     Authorization: `Bearer ${firstPairing.token}`,
-    'X-ATRIUM-Workspace-ID': first.user.workspaceId
+    'X-AttoCRM-Workspace-ID': first.user.workspaceId
   });
   assert(response.ok, 'Coletor do primeiro escritório foi recusado.');
   response = await postJson(`${server.baseUrl}/api/ingest`, { events: [{ id: 'event-cross' }] }, {
     Authorization: `Bearer ${firstPairing.token}`,
-    'X-ATRIUM-Workspace-ID': second.user.workspaceId
+    'X-AttoCRM-Workspace-ID': second.user.workspaceId
   });
   assert(response.status === 401, 'Token de um escritório foi aceito para outro escritório.');
   response = await postJson(`${server.baseUrl}/api/ingest`, { events: [{ id: 'event-b' }] }, {
     Authorization: `Bearer ${secondPairing.token}`,
-    'X-ATRIUM-Workspace-ID': second.user.workspaceId
+    'X-AttoCRM-Workspace-ID': second.user.workspaceId
   });
   assert(response.ok, 'Coletor do segundo escritório foi recusado.');
 
@@ -142,7 +142,7 @@ try {
   });
   assert(response.ok, 'Revogação do coletor falhou.');
   response = await postJson(`${server.baseUrl}/api/ingest`, {}, {
-    Authorization: `Bearer ${firstPairing.token}`, 'X-ATRIUM-Workspace-ID': first.user.workspaceId
+    Authorization: `Bearer ${firstPairing.token}`, 'X-AttoCRM-Workspace-ID': first.user.workspaceId
   });
   assert(response.status === 401, 'Token revogado ainda pode ingerir dados.');
 

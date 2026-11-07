@@ -73,7 +73,7 @@ async function assertNoUnexpectedOverlays(page, allowed = []) {
 }
 
 console.log('===============================================================');
-console.log('  ATRIUM — VISUAL QA & MULTI-VIEWPORT HARDENING MATRIX');
+console.log('  AttoCRM — VISUAL QA & MULTI-VIEWPORT HARDENING MATRIX');
 console.log('===============================================================\n');
 
 const server = await startTestServer();
@@ -163,10 +163,10 @@ try {
     // Assert de Textos e Ausência de Branding Obsoleto
     const tourTextContent = await page.textContent('#guidedTourBackdrop');
     assert.ok(!tourTextContent.includes('Atrium Senda'), 'Não deve existir "Atrium Senda" no tour.');
-    assert.ok(!tourTextContent.includes('ATRIUM SENDA'), 'Não deve existir "ATRIUM SENDA" no tour.');
+    assert.ok(!tourTextContent.includes('AttoCRM SENDA'), 'Não deve existir "AttoCRM SENDA" no tour.');
     assert.ok(!tourTextContent.includes('Senda (o fluxo'), 'Não deve existir explicação etimológica Senda no tour.');
     assert.ok(tourTextContent.includes('Bem-vindo ao Atrium'), 'Tour deve conter "Bem-vindo ao Atrium".');
-    assert.ok(tourTextContent.includes('ATRIUM') || tourTextContent.includes('Atrium'), 'Tour deve conter a marca Atrium.');
+    assert.ok(tourTextContent.includes('AttoCRM') || tourTextContent.includes('Atrium'), 'Tour deve conter a marca Atrium.');
     assert.ok(tourTextContent.includes('ciência judicial'), 'Tour deve conter ressalva sobre ciência judicial.');
 
     // Capturar cada um dos 6 slides

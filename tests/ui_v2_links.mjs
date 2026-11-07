@@ -31,7 +31,7 @@ const STATIC_LINK_INVENTORY = Object.freeze([
 ]);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 LINKS & LEGAL RESOURCES');
+console.log('  AttoCRM — UI V2 LINKS & LEGAL RESOURCES');
 console.log('===============================================================\n');
 
 assert.equal((portalSource.match(/createLinksFeature\s*\(/g) || []).length, 1, 'A feature de Links deve ter uma única instância.');

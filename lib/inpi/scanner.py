@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-INPI RPI Scanner for ATRIUM Sidesystem
+INPI RPI Scanner for AttoCRM Sidesystem
 Adapted from PAINEL-INPI by Ricardo de Luca Rossetto.
 Scans Seção V - Marcas of the Brazilian INPI RPI publication for monitored lawyers/attorneys.
 """
@@ -607,7 +607,7 @@ def run(args: argparse.Namespace) -> int:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Varredura RPI / INPI para o ATRIUM.")
+    parser = argparse.ArgumentParser(description="Varredura RPI / INPI para o AttoCRM.")
     parser.add_argument("--limit", type=int, default=1, help="Quantidade de revistas recentes a processar (padrao: 1 para semanal).")
     parser.add_argument("--source", default=BASE_RPI_URL, help="URL do indice da RPI.")
     parser.add_argument("--config", default="", help="Caminho do arquivo config.json opcional.")

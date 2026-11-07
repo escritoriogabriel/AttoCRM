@@ -1,4 +1,4 @@
-# ATRIUM — Product Maturity Baseline
+# AttoCRM — Product Maturity Baseline
 
 Status: **CURRENT** em 2026-09-01 para o HEAD aprovado da branch `ui-v2`.
 

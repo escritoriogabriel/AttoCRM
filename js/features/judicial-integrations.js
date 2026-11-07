@@ -333,7 +333,7 @@ export function createJudicialIntegrationsFeature({
       if (button) button.disabled = true;
       try {
         await feature.request('/api/integrations/judicial/connect', { portalIds });
-        feature.setAssistedSessionFeedback('A janela do tribunal foi aberta. Conclua o login; o ATRIUM reconhecerá a autenticação e atualizará os dados automaticamente.', 'working');
+        feature.setAssistedSessionFeedback('A janela do tribunal foi aberta. Conclua o login; o AttoCRM reconhecerá a autenticação e atualizará os dados automaticamente.', 'working');
         showToast('Sessão assistida aberta. Conclua pessoalmente as etapas exigidas pelo portal.', 'success');
         await feature.refreshStatus();
         windowRef.clearTimeout(assistedSessionCheckTimer);

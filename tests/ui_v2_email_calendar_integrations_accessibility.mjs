@@ -6,7 +6,7 @@ import {
 } from './ui_v2_helpers.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 EMAIL + CALENDAR ACCESSIBILITY');
+console.log('  AttoCRM — UI V2 EMAIL + CALENDAR ACCESSIBILITY');
 console.log('===============================================================\n');
 
 const session = await startUiV2Session();

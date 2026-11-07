@@ -15,7 +15,7 @@ assert.match(cssSource, /@media \(max-width: 560px\)/);
 assert.doesNotMatch(cssSource, /translateY\s*\(|linear-gradient|radial-gradient|animation:\s*[^;]*(?:infinite|linear)/);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 IMPORTER ACCESSIBILITY');
+console.log('  AttoCRM — UI V2 IMPORTER ACCESSIBILITY');
 console.log('===============================================================\n');
 
 const session = await startUiV2Session();

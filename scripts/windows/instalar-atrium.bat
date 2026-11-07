@@ -1,11 +1,11 @@
 @echo off
 setlocal
 chcp 65001 >nul
-title ATRIUM 2.1 DEV — Instalador e Preparador Completo
+title AttoCRM 2.1 DEV — Instalador e Preparador Completo
 
 cls
 echo ===============================================================
-echo   ATRIUM 2.1 DEV — INSTALAÇÃO COMPLETA DO SISTEMA
+echo   AttoCRM 2.1 DEV — INSTALAÇÃO COMPLETA DO SISTEMA
 echo ===============================================================
 echo.
 echo Este assistente irá preparar todo o ambiente do escritório:
@@ -18,17 +18,17 @@ echo.
 echo Aguarde, isso pode levar alguns instantes...
 echo.
 
-call "%~dp0..\..\ATRIUM.bat" --install-only
+call "%~dp0..\..\AttoCRM.bat" --install-only
 set "INSTALL_STATUS=%ERRORLEVEL%"
 
 echo.
 if "%INSTALL_STATUS%"=="0" (
     echo ===============================================================
-    echo   [SUCESSO] ATRIUM E OMNI-COLLECTOR INSTALADOS COM SUCESSO!
+    echo   [SUCESSO] AttoCRM E OMNI-COLLECTOR INSTALADOS COM SUCESSO!
     echo ===============================================================
     echo.
     echo Tudo pronto para trabalhar. Para abrir o sistema:
-    echo   - Dê um duplo clique no arquivo: ATRIUM.bat na raiz do projeto
+    echo   - Dê um duplo clique no arquivo: AttoCRM.bat na raiz do projeto
     echo.
     echo O servidor será iniciado e seu navegador abrirá em:
     echo   http://127.0.0.1:4173

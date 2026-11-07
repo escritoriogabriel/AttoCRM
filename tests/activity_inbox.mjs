@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { acknowledgeActivity, buildActivityInbox } from '../js/core/activity-inbox.js';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — ACTIVITY INBOX DERIVADA');
+console.log('  AttoCRM — ACTIVITY INBOX DERIVADA');
 console.log('===============================================================\n');
 
 const state = {

@@ -217,7 +217,7 @@ const failureServer = await startTestServer({
     NODE_ENV: 'test',
     AUTH_ENCRYPTION_KEY: failureContext.encryptionKey,
     AUTH_SESSION_SECRET: failureContext.sessionSecret,
-    ATRIUM_TEST_FAIL_AI_SECRET_SAVE: 'true'
+    AttoCRM_TEST_FAIL_AI_SECRET_SAVE: 'true'
   }
 });
 try {

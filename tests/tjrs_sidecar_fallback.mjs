@@ -3,7 +3,7 @@ import { createTjrsSidecarHttpHandler } from '../lib/http/tjrs-sidecar-routes.mj
 import { TjrsSidecarError } from '../lib/judicial/tjrs-sidecar-client.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — TESTE DE FALLBACK DO SIDECAR TJRS & CADERNO PDF');
+console.log('  AttoCRM — TESTE DE FALLBACK DO SIDECAR TJRS & CADERNO PDF');
 console.log('===============================================================\n');
 
 const CNJ = '50012345620268210001';

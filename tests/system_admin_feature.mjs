@@ -87,7 +87,7 @@ const secureFetch = async (url, options = {}) => {
 };
 
 const diagnostic = {
-  app: { name: 'ATRIUM Sintético', version: '2.0.0', uptimeSeconds: 600, nodeVersion: '24.0.0', platform: 'synthetic', arch: 'x64', cloudMode: false },
+  app: { name: 'AttoCRM Sintético', version: '2.0.0', uptimeSeconds: 600, nodeVersion: '24.0.0', platform: 'synthetic', arch: 'x64', cloudMode: false },
   storage: { type: 'Estado Cifrado Sintético', records: { contacts: 2, processes: 3, tasks: 4, intimations: 5 }, sizeBytes: 2048 },
   security: { encryption: 'AES-256-GCM', twoFactor: 'TOTP RFC 6238', totalUsers: 2 },
   integrations: {

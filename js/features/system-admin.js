@@ -298,7 +298,7 @@ export function createSystemAdminFeature({
           <header class="configuration-system-header">
             <div>
               <p class="eyebrow">Proteção e recuperação</p>
-              <h4 id="backupV2Title">Cópias de segurança do ATRIUM</h4>
+              <h4 id="backupV2Title">Cópias de segurança do AttoCRM</h4>
               <p>Exporte um snapshot cifrado ou restaure um arquivo somente após confirmação humana.</p>
             </div>
           </header>

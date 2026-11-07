@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const bat = await readFile(new URL('../ATRIUM.bat', import.meta.url));
+const bat = await readFile(new URL('../AttoCRM.bat', import.meta.url));
 const wrapper = await readFile(new URL('../scripts/windows/iniciar-atrium.bat', import.meta.url));
 const installer = await readFile(new URL('../install.ps1', import.meta.url));
 const bootstrap = await readFile(new URL('../scripts/windows/atrium-bootstrap.ps1', import.meta.url));
@@ -14,19 +14,19 @@ const serverLauncherText = serverLauncher.toString('utf8').replace(/^\uFEFF/, ''
 
 const hasOnlyCrLf = buffer => !buffer.toString('binary').replaceAll('\r\n', '').includes('\n');
 for (const [name, source] of [
-  ['ATRIUM.bat', bat], ['scripts/windows/iniciar-atrium.bat', wrapper], ['install.ps1', installer],
+  ['AttoCRM.bat', bat], ['scripts/windows/iniciar-atrium.bat', wrapper], ['install.ps1', installer],
   ['atrium-bootstrap.ps1', bootstrap], ['atrium-server.ps1', serverLauncher]
 ]) {
   assert.ok(source.includes(Buffer.from('\r\n')), `${name} deve usar CRLF.`);
   assert.equal(hasOnlyCrLf(source), true, `${name} não pode misturar LF e CRLF.`);
 }
-assert.equal(bat.subarray(0, 3).equals(Buffer.from([0xef, 0xbb, 0xbf])), false, 'ATRIUM.bat não deve usar BOM.');
+assert.equal(bat.subarray(0, 3).equals(Buffer.from([0xef, 0xbb, 0xbf])), false, 'AttoCRM.bat não deve usar BOM.');
 for (const [name, source] of [['install.ps1', installer], ['atrium-bootstrap.ps1', bootstrap], ['atrium-server.ps1', serverLauncher]]) {
   assert.ok(source.subarray(0, 3).equals(Buffer.from([0xef, 0xbb, 0xbf])), `${name}: PowerShell 5 requer BOM UTF-8 para os textos em português.`);
 }
 
 assert.match(batText, /-NoLogo -NoProfile -ExecutionPolicy Bypass -File/i);
-assert.match(wrapperText, /call "%~dp0\.\.\\\.\.\\ATRIUM\.bat" %\*/i);
+assert.match(wrapperText, /call "%~dp0\.\.\\\.\.\\AttoCRM\.bat" %\*/i);
 assert.match(bootstrapText, /\[switch\]\$Doctor/);
 assert.match(bootstrapText, /\[switch\]\$InstallOnly/);
 assert.match(bootstrapText, /Assert-RequiredFiles/);
@@ -55,7 +55,7 @@ assert.doesNotMatch(installerText, /\$PSScriptRoot|\bexit\b/i, 'O instalador dev
 assert.match(installerText, /New-Object -ComObject WScript\.Shell/);
 assert.match(installerText, /GetFolderPath\('Desktop'\)/);
 assert.match(installerText, /GetFolderPath\('Programs'\)/);
-assert.match(installerText, /\.TargetPath\s*=\s*Join-Path \$ResolvedInstallDirectory 'ATRIUM\.bat'/);
+assert.match(installerText, /\.TargetPath\s*=\s*Join-Path \$ResolvedInstallDirectory 'AttoCRM\.bat'/);
 assert.match(installerText, /\.WorkingDirectory\s*=\s*\$ResolvedInstallDirectory/);
 assert.match(installerText, /\.IconLocation\s*=.*powershell\.exe,0/);
 const installOnlyIndex = installerText.indexOf('-InstallOnly');

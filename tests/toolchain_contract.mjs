@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 console.log('\n=== CONTRATO CANÔNICO DE TOOLCHAIN ===\n');
 
 const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
-const launcher = await readFile(new URL('../ATRIUM.bat', import.meta.url), 'utf8');
+const launcher = await readFile(new URL('../AttoCRM.bat', import.meta.url), 'utf8');
 const legacyWrapper = await readFile(new URL('../scripts/windows/iniciar-atrium.bat', import.meta.url), 'utf8');
 const bootstrap = await readFile(new URL('../scripts/windows/atrium-bootstrap.ps1', import.meta.url), 'utf8');
 const serverLauncher = await readFile(new URL('../scripts/windows/atrium-server.ps1', import.meta.url), 'utf8');
@@ -25,9 +25,9 @@ assert.match(launcher, /pushd "%~dp0"/i);
 assert.match(launcher, /--doctor/i);
 assert.match(launcher, /--install-only/i);
 assert.match(launcher, /scripts\\windows\\atrium-bootstrap\.ps1/i);
-assert.match(launcher, /if not "%ATRIUM_EXIT%"=="0"/i);
+assert.match(launcher, /if not "%AttoCRM_EXIT%"=="0"/i);
 assert.match(launcher, /\bpause\b/i);
-assert.match(legacyWrapper, /call "%~dp0\.\.\\\.\.\\ATRIUM\.bat" %\*/i);
+assert.match(legacyWrapper, /call "%~dp0\.\.\\\.\.\\AttoCRM\.bat" %\*/i);
 
 assert.match(attributes, /^\*\.bat text eol=crlf$/m);
 assert.match(attributes, /^\*\.cmd text eol=crlf$/m);
@@ -66,4 +66,4 @@ for (const source of [launcher, legacyWrapper, bootstrap, serverLauncher, instal
   assert.doesNotMatch(source, /collector[\\/](?:agent|start)|pnpm\s+collector/i, 'O inicializador não pode ativar o coletor judicial automaticamente.');
 }
 
-console.log('✓ ATRIUM.bat usa Node 24 + Corepack/pnpm 11.19.0, lockfile congelado, Chromium idempotente e start único sem coletor.');
+console.log('✓ AttoCRM.bat usa Node 24 + Corepack/pnpm 11.19.0, lockfile congelado, Chromium idempotente e start único sem coletor.');

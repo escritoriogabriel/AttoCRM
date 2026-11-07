@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { applyClientReconciliation, isKnownClientName, normalizeProcessNumber } from '../js/core/client-reconciliation.js';
 
-console.log('\nATRIUM — RECONCILIAÇÃO GLOBAL DE CLIENTES');
+console.log('\nAttoCRM — RECONCILIAÇÃO GLOBAL DE CLIENTES');
 
 assert.equal(normalizeProcessNumber('5001234-56.2026.8.21.0001'), '50012345620268210001');
 assert.equal(isKnownClientName('Cliente ainda não vinculado'), false);

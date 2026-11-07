@@ -5,7 +5,7 @@ O Processo Judicial Eletrônico (PJe) e a Plataforma Digital do Poder Judiciári
 
 ---
 
-## 🏛️ Estratégias de Autenticação PJe no ATRIUM
+## 🏛️ Estratégias de Autenticação PJe no AttoCRM
 
 1. **PJeOffice Pro Local (`PjeOfficeAuthAdapter`)**:
    - Comunicação através de socket de loopback seguro em `http://127.0.0.1:8800/pjeOffice/`.

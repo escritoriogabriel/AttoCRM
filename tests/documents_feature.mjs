@@ -12,7 +12,7 @@ import {
 import { postJson, startTestServer } from './helpers.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — FEATURE DOCUMENTOS E GERADOR DE MINUTAS');
+console.log('  AttoCRM — FEATURE DOCUMENTOS E GERADOR DE MINUTAS');
 console.log('===============================================================\n');
 
 const EXPECTED_TYPES = [

@@ -1,4 +1,4 @@
-# ATRIUM 2.1.0 — Stable Release 2
+# AttoCRM 2.1.0 — Stable Release 2
 
 Esta versão reúne a revisão de interface e dos fluxos de trabalho do escritório.
 

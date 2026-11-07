@@ -2,7 +2,7 @@ import './fixtures/omni-network.mjs';
 import assert from 'node:assert/strict';
 import { prepareUiV2Page, startUiV2Session, switchUiV2View } from './ui_v2_helpers.mjs';
 
-console.log('\nATRIUM — NAVEGAÇÃO CANÔNICA ENTRE MÓDULOS');
+console.log('\nAttoCRM — NAVEGAÇÃO CANÔNICA ENTRE MÓDULOS');
 const session = await startUiV2Session();
 try {
   const context = await session.createContext({ viewport: { width: 1440, height: 900 } });
@@ -41,7 +41,7 @@ try {
       assert.equal(await page.locator('#view-contacts.active').count(), 1);
       assert.equal(await page.locator('#linkedPublicationReader article').textContent(), 'Conteúdo sintético sem prazo inferido.');
       assert.equal(await page.locator('#linkedPublicationReader').evaluate(el => el.scrollWidth <= el.clientWidth), true);
-      if (process.env.ATRIUM_CONTEXTUAL_SCREENSHOTS) await page.screenshot({ path: `artifacts/layout-review/contextual-${theme}-${width}.png` });
+      if (process.env.AttoCRM_CONTEXTUAL_SCREENSHOTS) await page.screenshot({ path: `artifacts/layout-review/contextual-${theme}-${width}.png` });
       await page.keyboard.press('Escape');
       await page.locator('#linkedPublicationReader').waitFor({ state: 'detached' });
       assert.equal(await page.locator('#linkedPublicationReader').count(), 0);

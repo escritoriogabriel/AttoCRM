@@ -1,4 +1,4 @@
-# ATRIUM — Checklist técnico do Beta e da migração UI V2
+# AttoCRM — Checklist técnico do Beta e da migração UI V2
 
 ## Gate de integridade e segurança
 

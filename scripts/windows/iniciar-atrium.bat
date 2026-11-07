@@ -1,15 +1,15 @@
 @echo off
 setlocal
 chcp 65001 >nul
-title ATRIUM 2.1 DEV — Escritório Integrado
+title AttoCRM 2.1 DEV — Escritório Integrado
 
 cls
 echo ===============================================================
-echo   ATRIUM 2.1 DEV — INICIALIZANDO ESCRITÓRIO INTEGRADO
+echo   AttoCRM 2.1 DEV — INICIALIZANDO ESCRITÓRIO INTEGRADO
 echo ===============================================================
 echo.
 echo Verificando integridade do ambiente e iniciando servidores locais...
 echo.
 
-call "%~dp0..\..\ATRIUM.bat" %*
+call "%~dp0..\..\AttoCRM.bat" %*
 exit /b %ERRORLEVEL%

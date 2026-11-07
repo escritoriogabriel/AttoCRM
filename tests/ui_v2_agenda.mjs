@@ -14,7 +14,7 @@ const [featureSource, presenterSource, portalSource, modalSource] = await Promis
 ]);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 AGENDA INTEGRADA');
+console.log('  AttoCRM — UI V2 AGENDA INTEGRADA');
 console.log('===============================================================\n');
 
 assert.match(featureSource, /createAgendaPresenter/);

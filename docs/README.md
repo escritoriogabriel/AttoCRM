@@ -1,4 +1,4 @@
-# Documentação do ATRIUM
+# Documentação do AttoCRM
 
 Use esta página como índice quando receber o projeto pelo GitHub.
 

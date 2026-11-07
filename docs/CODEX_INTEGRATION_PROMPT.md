@@ -1,5 +1,5 @@
 # PROMPT E GUIA MESTRE DE INTEGRAÇÃO PARA O OPENAI CODEX / AGENTE
-> **Missão**: Integrar ao sistema principal ATRIUM 2.1.1 (Commit `449be7f`) todas as funcionalidades desenvolvidas e validadas no laboratório `consulta tjrs atrium / TESTE INTEGRAÇÃO ATRIUM`, preservando 100% da integridade visual e estabilidade do sistema com máximo reaproveitamento e mínimo gasto de créditos.
+> **Missão**: Integrar ao sistema principal AttoCRM 2.1.1 (Commit `449be7f`) todas as funcionalidades desenvolvidas e validadas no laboratório `consulta tjrs atrium / TESTE INTEGRAÇÃO AttoCRM`, preservando 100% da integridade visual e estabilidade do sistema com máximo reaproveitamento e mínimo gasto de créditos.
 >
 > **Status de Validação Local**: Aprovado com 100% dos testes passando (`stable_release_contract`, `ui_v2_processes`, `ui_v2_tasks`, `ui_v2_documents`, `ui_v2_iconography`, `decision_html_and_access_key`, `configuration_feature`, `ui_v2_configuration_admin`, `configuration_persistence`, `smoke`).
 > **Servidor Local Rodando**: Porta 4188 (`http://127.0.0.1:4188`).
@@ -16,7 +16,7 @@
      - `atrium-2.1.1-configuration.patch` (Patch cirúrgico focado exclusivamente no Menu Configurações).
    - O Codex pode aplicar via:
      ```bash
-     git apply "c:\projetos IA\consulta tjrs atrium\TESTE INTEGRAÇÃO ATRIUM\atrium-2.1.1-safe-features.patch"
+     git apply "c:\projetos IA\consulta tjrs atrium\TESTE INTEGRAÇÃO AttoCRM\atrium-2.1.1-safe-features.patch"
      ```
      ou mesclar os arquivos listados na seção 2.
 3. **Pureza Arquitetural V2**:
@@ -30,7 +30,7 @@
 
 ## 2. MAPA DE ARQUIVOS E AÇÕES DE INTEGRAÇÃO
 
-| Arquivo de Origem (`TESTE INTEGRAÇÃO ATRIUM/`) | Arquivo de Destino no Sistema | Modo de Integração |
+| Arquivo de Origem (`TESTE INTEGRAÇÃO AttoCRM/`) | Arquivo de Destino no Sistema | Modo de Integração |
 |---|---|---|
 | `js/features/configuration.js` | `js/features/configuration.js` | **Substituir / Mesclar**: Transforma campos superficiais em parâmetros administrativos ricos (SLA, prioridade, checklist, canais de alerta, triggers de automação) e conecta atalhos para os modais de credenciais reais |
 | `css/views/ui-v2/configuration.css` | `css/views/ui-v2/configuration.css` | **Anexar ao final**: Adiciona estilos para `.configuration-status-pill`, `.configuration-action-btn` e `.configuration-modal-callout` |
@@ -116,7 +116,7 @@ node tests/ui_v2_documents.mjs
 # 7. Validação de Iconografia (garantia de zero emojis ilegais no V2)
 node tests/ui_v2_iconography.mjs
 
-# 8. Smoke Test Completo E2E do ATRIUM
+# 8. Smoke Test Completo E2E do AttoCRM
 node tests/smoke.mjs
 ```
 *Critério de Sucesso: Todos os 8 testes acima devem reportar código de saída 0.*
@@ -126,7 +126,7 @@ node tests/smoke.mjs
 ## 5. PROMPT PRONTO PARA COPIAR E COLAR NO CODEX
 
 ```text
-Olá, Codex! O menu "Configurações" do ATRIUM foi aprimorado no laboratório para ser 100% funcional e operacional, e as funcionalidades seguras de UI (Tarefas → Processo, Gaveta de Documentos e Isolamento do Acervo) já foram testadas e validadas sobre a versão 2.1.1 (commit 449be7f).
+Olá, Codex! O menu "Configurações" do AttoCRM foi aprimorado no laboratório para ser 100% funcional e operacional, e as funcionalidades seguras de UI (Tarefas → Processo, Gaveta de Documentos e Isolamento do Acervo) já foram testadas e validadas sobre a versão 2.1.1 (commit 449be7f).
 
 Siga rigorosamente as instruções do arquivo docs/CODEX_INTEGRATION_PROMPT.md.
 

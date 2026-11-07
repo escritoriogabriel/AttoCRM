@@ -15,7 +15,7 @@ const storageFor = value => ({ getItem: () => value });
 const throwingStorage = { getItem() { throw new Error('Storage indisponível'); } };
 
 for (const storage of [storageFor(null), storageFor('v2'), storageFor('classic'), throwingStorage]) {
-  assert.equal(resolveUiMode(storage), 'v2', 'ATRIUM 2.0 deve resolver sempre para a interface V2.');
+  assert.equal(resolveUiMode(storage), 'v2', 'AttoCRM 2.0 deve resolver sempre para a interface V2.');
   assert.equal(resolvePrepaint(storage), 'v2', 'O prepaint deve impedir qualquer flash ou retorno ao Classic.');
 }
 assert.doesNotMatch(indexSource, /id="uiModeControl"|data-ui-mode=/, 'A versão estável não pode expor seletor ou rota DOM para o Classic.');

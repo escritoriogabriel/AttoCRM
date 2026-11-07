@@ -12,7 +12,7 @@ import {
 import { postJson, startTestServer } from './helpers.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — DOCUMENT MATURITY CORE');
+console.log('  AttoCRM — DOCUMENT MATURITY CORE');
 console.log('===============================================================\n');
 
 assert.deepEqual(DOCUMENT_NAMING_PLACEHOLDERS, ['processo', 'cliente', 'tipo', 'data', 'tribunal', 'oab']);

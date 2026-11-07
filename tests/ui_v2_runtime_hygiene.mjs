@@ -9,7 +9,7 @@ import {
 } from './ui_v2_helpers.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 RUNTIME HYGIENE');
+console.log('  AttoCRM — UI V2 RUNTIME HYGIENE');
 console.log('===============================================================\n');
 
 const session = await startUiV2Session();

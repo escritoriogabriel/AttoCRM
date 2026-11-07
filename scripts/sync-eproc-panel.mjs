@@ -139,7 +139,7 @@ console.log(`-> Intimações pendentes identificadas: ${extracted.pending.length
 console.log(`-> Audiências identificadas: ${extracted.hearings.length}`);
 console.log(`-> Processos únicos identificados: ${extracted.processesCount}`);
 
-console.log('\n[2/4] Carregando e decifrando base de dados canônica do ATRIUM...');
+console.log('\n[2/4] Carregando e decifrando base de dados canônica do AttoCRM...');
 const sec = new SecurityManager({
   dataDirectory: DATA_DIR,
   sessionSecret: process.env.AUTH_SESSION_SECRET,

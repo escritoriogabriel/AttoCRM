@@ -20,7 +20,7 @@ Não anexe nem envie:
 
 São especialmente sensíveis: autenticação e sessão, RBAC/ownership, CSRF, persistência cifrada, backup/restore, documentos privados, segredos de integração, sessão judicial, egress externo e prevenção de vazamento estático.
 
-O ATRIUM depende de Node.js, navegador/Playwright e serviços externos. Vulnerabilidades nesses componentes devem ser verificadas contra as versões efetivamente usadas antes do reporte.
+O AttoCRM depende de Node.js, navegador/Playwright e serviços externos. Vulnerabilidades nesses componentes devem ser verificadas contra as versões efetivamente usadas antes do reporte.
 
 ## Operação segura
 

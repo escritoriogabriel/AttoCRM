@@ -11,7 +11,7 @@ const [tokens, motion, index] = await Promise.all([
   readFile(path.join(ROOT, 'index.html'), 'utf8')
 ]);
 
-console.log('\nATRIUM — MOTION SYSTEM MINERAL EDITORIAL');
+console.log('\nAttoCRM — MOTION SYSTEM MINERAL EDITORIAL');
 
 for (const [token, value] of [['instant', '100ms'], ['fast', '150ms'], ['base', '200ms'], ['slow', '280ms'], ['max', '340ms']]) {
   assert.match(tokens, new RegExp(`--v2-duration-${token}:\\s*${value}`));

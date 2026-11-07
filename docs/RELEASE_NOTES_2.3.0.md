@@ -1,4 +1,4 @@
-# Notas de Lançamento — ATRIUM v2.3.0 (Cloud & Desktop)
+# Notas de Lançamento — AttoCRM v2.3.0 (Cloud & Desktop)
 
 **Data de Lançamento:** 10 de Setembro de 2026  
 **Ambiente Oficial de Produção:** [https://atrium.adv.br](https://atrium.adv.br)  
@@ -9,7 +9,7 @@
 
 ## Destaques da Versão 2.3.0
 
-A versão **2.3.0** consolida o ATRIUM como a plataforma definitiva de gestão jurídica moderna, soberana e inteligente para escritórios de advocacia no Brasil. Esta versão traz uma experiência de integração de ponta a ponta, desde a arquitetura híbrida de produção em nuvem (Cloudflare Pages + Oracle Cloud Always Free) até o novo fluxo de Onboarding Show interativo e refinamentos visuais de alta precisão na interface.
+A versão **2.3.0** consolida o AttoCRM como a plataforma definitiva de gestão jurídica moderna, soberana e inteligente para escritórios de advocacia no Brasil. Esta versão traz uma experiência de integração de ponta a ponta, desde a arquitetura híbrida de produção em nuvem (Cloudflare Pages + Oracle Cloud Always Free) até o novo fluxo de Onboarding Show interativo e refinamentos visuais de alta precisão na interface.
 
 ---
 
@@ -66,7 +66,7 @@ A versão **2.3.0** consolida o ATRIUM como a plataforma definitiva de gestão j
 
 ### Ambiente Local (Windows)
 1. Baixe o código da versão `v2.3.0` ou clone o repositório.
-2. Execute `ATRIUM.bat` para verificação automática de dependências e inicialização em `http://127.0.0.1:4173`.
+2. Execute `AttoCRM.bat` para verificação automática de dependências e inicialização em `http://127.0.0.1:4173`.
 
 ### Ambiente Nuvem / VPS (Linux)
 ```bash

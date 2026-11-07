@@ -6,7 +6,7 @@ import { createProcessesFeature } from '../js/features/processes.js';
 import { postJson, startTestServer } from './helpers.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — CARACTERIZAÇÃO DA FEATURE DE PROCESSOS');
+console.log('  AttoCRM — CARACTERIZAÇÃO DA FEATURE DE PROCESSOS');
 console.log('===============================================================\n');
 
 const processesSource = fs.readFileSync(new URL('../js/features/processes.js', import.meta.url), 'utf8');

@@ -1,4 +1,4 @@
-# Notas de Lançamento — ATRIUM v2.4.0 (Cloud & Desktop)
+# Notas de Lançamento — AttoCRM v2.4.0 (Cloud & Desktop)
 
 **Data de Lançamento:** 10 de Setembro de 2026  
 **Ambiente Oficial de Produção:** [https://atrium.adv.br](https://atrium.adv.br)  
@@ -36,7 +36,7 @@ A versão **2.4.0** introduz o redesenho e a calibração ergonômica completa d
 ---
 
 ### 3. Dossiê de Auditoria Arquitetural Codex
-- Disponibilização do prompt técnico mestre `docs/CODEX_AUDIT_PROMPT.md`, cobrindo os 6 pilares de governança, segurança e soberania do ATRIUM para auditorias contínuas no OpenAI Codex.
+- Disponibilização do prompt técnico mestre `docs/CODEX_AUDIT_PROMPT.md`, cobrindo os 6 pilares de governança, segurança e soberania do AttoCRM para auditorias contínuas no OpenAI Codex.
 
 ---
 

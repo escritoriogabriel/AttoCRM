@@ -2,7 +2,7 @@
 param(
     [string]$ReleaseTag = 'v2.1.1',
     [string]$SourceRef = '',
-    [string]$InstallDirectory = (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'ATRIUM')
+    [string]$InstallDirectory = (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'AttoCRM')
 )
 
 Set-StrictMode -Version Latest
@@ -43,7 +43,7 @@ function Resolve-OfficialArchive {
 }
 
 function Assert-DownloadedPackage([string]$SourceDirectory, [AllowNull()][string]$ExpectedVersion) {
-    foreach ($relativePath in @('ATRIUM.bat', 'package.json', 'pnpm-lock.yaml', 'server.mjs', 'index.html', 'scripts\windows\atrium-bootstrap.ps1', 'scripts\windows\atrium-server.ps1')) {
+    foreach ($relativePath in @('AttoCRM.bat', 'package.json', 'pnpm-lock.yaml', 'server.mjs', 'index.html', 'scripts\windows\atrium-bootstrap.ps1', 'scripts\windows\atrium-server.ps1')) {
         if (-not (Test-Path -LiteralPath (Join-Path $SourceDirectory $relativePath))) {
             Stop-Install "O pacote oficial está incompleto: $relativePath não foi encontrado."
         }
@@ -54,7 +54,7 @@ function Assert-DownloadedPackage([string]$SourceDirectory, [AllowNull()][string
         Stop-Install 'O package.json do pacote oficial é inválido.'
     }
     if ($package.name -ne 'atrium' -or $package.version -notmatch '^\d+\.\d+\.\d+$') {
-        Stop-Install 'O pacote baixado não foi reconhecido como uma distribuição do ATRIUM.'
+        Stop-Install 'O pacote baixado não foi reconhecido como uma distribuição do AttoCRM.'
     }
     if ($ExpectedVersion -and $package.version -ne $ExpectedVersion) {
         Stop-Install "A versão do pacote ($($package.version)) não corresponde à tag solicitada ($ExpectedVersion)."
@@ -64,9 +64,9 @@ function Assert-DownloadedPackage([string]$SourceDirectory, [AllowNull()][string
 function New-AtriumShortcut([string]$ShortcutPath) {
     $shell = New-Object -ComObject WScript.Shell
     $shortcut = $shell.CreateShortcut($ShortcutPath)
-    $shortcut.TargetPath = Join-Path $ResolvedInstallDirectory 'ATRIUM.bat'
+    $shortcut.TargetPath = Join-Path $ResolvedInstallDirectory 'AttoCRM.bat'
     $shortcut.WorkingDirectory = $ResolvedInstallDirectory
-    $shortcut.Description = 'ATRIUM — Escritório Integrado'
+    $shortcut.Description = 'AttoCRM — Escritório Integrado'
     $shortcut.WindowStyle = 1
     $shortcut.IconLocation = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe,0"
     $shortcut.Save()
@@ -78,9 +78,9 @@ function Install-AtriumShortcuts {
     if ([string]::IsNullOrWhiteSpace($desktopDirectory) -or [string]::IsNullOrWhiteSpace($startMenuDirectory)) {
         Stop-Install 'O Windows não informou os diretórios da Área de Trabalho e do Menu Iniciar.'
     }
-    New-AtriumShortcut (Join-Path $desktopDirectory 'ATRIUM.lnk')
-    New-AtriumShortcut (Join-Path $startMenuDirectory 'ATRIUM.lnk')
-    Write-Host '[OK] Atalhos ATRIUM criados na Área de Trabalho e no Menu Iniciar.' -ForegroundColor Green
+    New-AtriumShortcut (Join-Path $desktopDirectory 'AttoCRM.lnk')
+    New-AtriumShortcut (Join-Path $startMenuDirectory 'AttoCRM.lnk')
+    Write-Host '[OK] Atalhos AttoCRM criados na Área de Trabalho e no Menu Iniciar.' -ForegroundColor Green
     Write-Host '[INFO] Como o pacote não inclui um .ico oficial, os atalhos usam o ícone nativo do Windows PowerShell.' -ForegroundColor DarkGray
 }
 
@@ -99,7 +99,7 @@ if (Test-Path -LiteralPath $ResolvedInstallDirectory) {
 New-Item -ItemType Directory -Path $TemporaryDirectory -Force | Out-Null
 try {
     $archivePath = Join-Path $TemporaryDirectory 'atrium.zip'
-    Write-Host "Baixando ATRIUM ($($source.Label)) do repositório oficial..." -ForegroundColor DarkYellow
+    Write-Host "Baixando AttoCRM ($($source.Label)) do repositório oficial..." -ForegroundColor DarkYellow
     Invoke-WebRequest -Uri $source.Url -OutFile $archivePath -UseBasicParsing
     if (-not (Test-Path -LiteralPath $archivePath) -or (Get-Item -LiteralPath $archivePath).Length -lt 1024) {
         Stop-Install 'O download do pacote oficial está vazio ou incompleto.'
@@ -107,9 +107,9 @@ try {
     Expand-Archive -LiteralPath $archivePath -DestinationPath $TemporaryDirectory -Force
 
     $sourceDirectory = Get-ChildItem -LiteralPath $TemporaryDirectory -Directory |
-        Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'ATRIUM.bat') } |
+        Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'AttoCRM.bat') } |
         Select-Object -First 1
-    if (-not $sourceDirectory) { Stop-Install 'O pacote baixado não contém uma distribuição válida do ATRIUM.' }
+    if (-not $sourceDirectory) { Stop-Install 'O pacote baixado não contém uma distribuição válida do AttoCRM.' }
     Assert-DownloadedPackage $sourceDirectory.FullName $source.ExpectedVersion
 
     New-Item -ItemType Directory -Path $ResolvedInstallDirectory -Force | Out-Null
@@ -121,18 +121,18 @@ try {
     $bootstrap = Join-Path $ResolvedInstallDirectory 'scripts\windows\atrium-bootstrap.ps1'
     if (-not (Test-Path -LiteralPath $bootstrap)) { Stop-Install 'O inicializador do Windows não foi encontrado no pacote instalado.' }
 
-    Write-Host 'Arquivos validados. Preparando dependências do ATRIUM...' -ForegroundColor Green
+    Write-Host 'Arquivos validados. Preparando dependências do AttoCRM...' -ForegroundColor Green
     & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $bootstrap -InstallOnly
-    if ($LASTEXITCODE -ne 0) { Stop-Install "A preparação do ATRIUM falhou com o código $LASTEXITCODE." }
+    if ($LASTEXITCODE -ne 0) { Stop-Install "A preparação do AttoCRM falhou com o código $LASTEXITCODE." }
 
     Install-AtriumShortcuts
 
-    Write-Host 'Iniciando o ATRIUM e aguardando o servidor ficar saudável...' -ForegroundColor DarkYellow
+    Write-Host 'Iniciando o AttoCRM e aguardando o servidor ficar saudável...' -ForegroundColor DarkYellow
     & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $bootstrap
-    if ($LASTEXITCODE -ne 0) { Stop-Install "O ATRIUM não iniciou corretamente (código $LASTEXITCODE)." }
+    if ($LASTEXITCODE -ne 0) { Stop-Install "O AttoCRM não iniciou corretamente (código $LASTEXITCODE)." }
 
     Write-Host ''
-    Write-Host 'ATRIUM instalado com sucesso. O navegador foi aberto automaticamente.' -ForegroundColor Green
+    Write-Host 'AttoCRM instalado com sucesso. O navegador foi aberto automaticamente.' -ForegroundColor Green
 } finally {
     if (Test-Path -LiteralPath $TemporaryDirectory) {
         Remove-Item -LiteralPath $TemporaryDirectory -Recurse -Force -ErrorAction SilentlyContinue

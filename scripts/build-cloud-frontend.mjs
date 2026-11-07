@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const output = path.join(root, 'dist');
-const apiBaseUrl = validateApiBaseUrl(process.env.ATRIUM_API_BASE_URL);
+const apiBaseUrl = validateApiBaseUrl(process.env.AttoCRM_API_BASE_URL);
 
 if (path.dirname(output) !== root || path.basename(output) !== 'dist') throw new Error('Diretório de saída inválido.');
 await rm(output, { recursive: true, force: true });
@@ -14,7 +14,7 @@ for (const entry of ['index.html', 'css', 'js', 'assets']) {
 }
 
 await writeFile(path.join(output, 'js', 'runtime-config.js'),
-  `globalThis.ATRIUM_CONFIG = Object.freeze(${JSON.stringify({ apiBaseUrl })});\n`, 'utf8');
+  `globalThis.AttoCRM_CONFIG = Object.freeze(${JSON.stringify({ apiBaseUrl })});\n`, 'utf8');
 await writeFile(path.join(output, '_headers'), buildHeaders(apiBaseUrl), 'utf8');
 
 const html = await readFile(path.join(output, 'index.html'), 'utf8');
@@ -23,10 +23,10 @@ console.log(`Frontend cloud gerado em ${output} para API ${apiBaseUrl}`);
 
 function validateApiBaseUrl(value) {
   const raw = String(value || '').trim().replace(/\/$/, '');
-  if (!raw) throw new Error('Defina ATRIUM_API_BASE_URL com a origem HTTPS do backend.');
+  if (!raw) throw new Error('Defina AttoCRM_API_BASE_URL com a origem HTTPS do backend.');
   const parsed = new URL(raw);
   if (parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.pathname !== '/' || parsed.search || parsed.hash) {
-    throw new Error('ATRIUM_API_BASE_URL deve ser apenas uma origem HTTPS, sem caminho, credenciais ou parâmetros.');
+    throw new Error('AttoCRM_API_BASE_URL deve ser apenas uma origem HTTPS, sem caminho, credenciais ou parâmetros.');
   }
   return parsed.origin;
 }

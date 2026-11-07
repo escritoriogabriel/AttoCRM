@@ -133,7 +133,7 @@ export function acknowledgeActivity(state, item) {
 }
 
 function activity(value) {
-  return Object.freeze({ ...value, origin: value.origin || 'ATRIUM', context: value.context || 'Sem contexto adicional', date: value.date || '', acknowledgeable: Boolean(value.acknowledgeable), signature: String(value.signature || '') });
+  return Object.freeze({ ...value, origin: value.origin || 'AttoCRM', context: value.context || 'Sem contexto adicional', date: value.date || '', acknowledgeable: Boolean(value.acknowledgeable), signature: String(value.signature || '') });
 }
 function linkedProcess(record, byId, byNumber) {
   if (record?.processId && byId.has(String(record.processId))) return byId.get(String(record.processId));

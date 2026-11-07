@@ -16,7 +16,7 @@ assert.match(cssSource, /@media \(prefers-reduced-motion: reduce\)/);
 assert.doesNotMatch(cssSource, /translateY\s*\(|linear-gradient|radial-gradient|animation:\s*[^;]*(?:infinite|linear)|backdrop-filter/);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 AUDIT ACCESSIBILITY');
+console.log('  AttoCRM — UI V2 AUDIT ACCESSIBILITY');
 console.log('===============================================================\n');
 
 const session = await startUiV2Session();

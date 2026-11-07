@@ -1,20 +1,20 @@
-# ATRIUM — Dossiê Técnico e Prompt de Auditoria de Segurança para OpenAI Codex
+# AttoCRM — Dossiê Técnico e Prompt de Auditoria de Segurança para OpenAI Codex
 
 > **Instrução de Uso**: Copie todo o conteúdo do bloco abaixo e envie como prompt inicial para o **OpenAI Codex** (ou agente auditor LLM). Este documento contém todo o contexto factual, histórico de desenvolvimento, arquitetura e diretrizes de conformidade para que o modelo audite o repositório em busca de vazamentos de dados, brechas de segurança e falhas de isolamento.
 
 ---
 
 ```markdown
-# PROMPT DE AUDITORIA DE SEGURANÇA E PRIVACIDADE — SISTEMA ATRIUM
+# PROMPT DE AUDITORIA DE SEGURANÇA E PRIVACIDADE — SISTEMA AttoCRM
 
-Você está atuando como **Lead Security Auditor & Privacy Compliance Officer** para o projeto **ATRIUM (Escritório Integrado)**.
+Você está atuando como **Lead Security Auditor & Privacy Compliance Officer** para o projeto **AttoCRM (Escritório Integrado)**.
 Sua missão é realizar uma auditoria minuciosa, estrita e independente em todo o código-fonte, configurações e histórico do repositório para garantir que **NENHUM DADO REAL, PII (Informações Pessoais Identificáveis), SEGREDO JUDICIAL OU CHAVE PRIVADA** tenha sido exposto ou possa vazar.
 
 ---
 
-## 1. Contexto do Projeto ATRIUM
+## 1. Contexto do Projeto AttoCRM
 
-O **ATRIUM** é uma plataforma jurídica brasileira *local-first* e aberta, projetada para escritórios de advocacia. O sistema opera em arquitetura híbrida:
+O **AttoCRM** é uma plataforma jurídica brasileira *local-first* e aberta, projetada para escritórios de advocacia. O sistema opera em arquitetura híbrida:
 - **Frontend SPA**: Hospedado no **Cloudflare Pages** (`atrium.adv.br`), servido via CDN global, consumindo APIs por proxy reverso HTTPS.
 - **Backend Central**: Executado em uma VPS **Oracle Cloud Always Free** (`api.atrium.adv.br`, Ubuntu 22.04 LTS, Node.js 24) protegido por proxy reverso **Caddy** com HTTPS/TLS automático.
 - **Módulos Centrais**:
@@ -52,7 +52,7 @@ Execute uma análise detalhada sobre o repositório cobrindo os seguintes 6 pila
   c) Listar documentos ou tarefas pertencentes a outro workspace.
 
 ### Pilar 4: Segurança contra Injeção e Execução Indevida
-- **Injeção de Comandos (Command Injection)**: Inspecione [lib/documents/document-intelligence.mjs](file:///c:/projetos%20IA/consulta%20tjrs%20atrium/TESTE%20INTEGRAÇÃO%20ATRIUM/lib/documents/document-intelligence.mjs) e chamadas a `execFile` ou `spawn`. Confirme que caminhos de executáveis passam pela sanitização rigorosa de `safeExecutable` e que argumentos do usuário nunca são concatenados em shell (`shell: false`).
+- **Injeção de Comandos (Command Injection)**: Inspecione [lib/documents/document-intelligence.mjs](file:///c:/projetos%20IA/consulta%20tjrs%20atrium/TESTE%20INTEGRAÇÃO%20AttoCRM/lib/documents/document-intelligence.mjs) e chamadas a `execFile` ou `spawn`. Confirme que caminhos de executáveis passam pela sanitização rigorosa de `safeExecutable` e que argumentos do usuário nunca são concatenados em shell (`shell: false`).
 - **XSS & Template Injection**: Verifique se dados renderizados dinamicamente nas tabelas e no inspector (`processes-presenter.js`, `portal.js`, etc.) utilizam a função sanitizadora `escapeHtml()`.
 - **Prevenção de CSRF**: Verifique a validação do cabeçalho `X-CSRF-Token` em todas as rotas mutantes (`POST`, `PUT`, `DELETE`).
 
@@ -86,7 +86,7 @@ Execute ou simule as seguintes checagens no repositório:
 4. **Auditoria do `.gitignore`**:
    `cat .gitignore`
 5. **Verificação de Isolamento de Workspaces**:
-   Inspecione `TESTE INTEGRAÇÃO ATRIUM/server.mjs` nas rotas `/api/state`, `/api/documents` e `/api/integrations/judicial/save-certificate`.
+   Inspecione `TESTE INTEGRAÇÃO AttoCRM/server.mjs` nas rotas `/api/state`, `/api/documents` e `/api/integrations/judicial/save-certificate`.
 
 ---
 

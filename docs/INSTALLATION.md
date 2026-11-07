@@ -1,6 +1,6 @@
-# Instalação do ATRIUM 2.1.1
+# Instalação do AttoCRM 2.1.1
 
-Este guia atende tanto quem deseja apenas abrir o ATRIUM no Windows quanto quem administra uma instalação manual. Leia também o [manual do usuário](USER_MANUAL.md) e o [modelo de segurança](../.github/SECURITY.md).
+Este guia atende tanto quem deseja apenas abrir o AttoCRM no Windows quanto quem administra uma instalação manual. Leia também o [manual do usuário](USER_MANUAL.md) e o [modelo de segurança](../.github/SECURITY.md).
 
 ## 1. Requisitos do sistema
 
@@ -10,13 +10,13 @@ Este guia atende tanto quem deseja apenas abrir o ATRIUM no Windows quanto quem 
 - Conexão com a internet na primeira instalação, para dependências e Chromium.
 - Espaço para `node_modules`, Chromium, dados e documentos do escritório.
 
-O ATRIUM fixa pnpm 11.19.0 pelo campo `packageManager` e pelo lockfile do projeto. Linux e macOS podem usar a instalação manual, mas o job A1 oficial é validado no Windows.
+O AttoCRM fixa pnpm 11.19.0 pelo campo `packageManager` e pelo lockfile do projeto. Linux e macOS podem usar a instalação manual, mas o job A1 oficial é validado no Windows.
 
 ## 2. Instalação de um clique no Windows
 
 1. Abra a [release v2.1.1](https://github.com/ricarossetto/Atrium-Senda/releases/tag/v2.1.1).
 2. Baixe **Source code (zip)** e extraia todo o conteúdo.
-3. Abra a pasta extraída e dê duplo clique em `ATRIUM.bat`.
+3. Abra a pasta extraída e dê duplo clique em `AttoCRM.bat`.
 4. Se o Node.js não existir e o `winget` estiver disponível, confirme a instalação do pacote oficial `OpenJS.NodeJS.LTS`. O inicializador não baixa executáveis de endereços arbitrários.
 5. Aguarde a preparação das dependências e do Chromium.
 6. Quando `/api/auth/status` responder, o navegador padrão abrirá em `http://127.0.0.1:4173`.
@@ -26,8 +26,8 @@ O inicializador resolve a própria pasta, inclusive quando o caminho contém esp
 Comandos de apoio:
 
 ```bat
-ATRIUM.bat --doctor
-ATRIUM.bat --install-only
+AttoCRM.bat --doctor
+AttoCRM.bat --install-only
 ```
 
 `--doctor` apenas verifica ambiente, arquivos, Chromium e porta. `--install-only` prepara dependências e Chromium, mas não inicia o servidor. O arquivo histórico `scripts/windows/iniciar-atrium.bat` continua funcionando como wrapper.
@@ -36,7 +36,7 @@ ATRIUM.bat --install-only
 
 Na primeira execução, o backend cria somente os segredos locais ausentes e os acrescenta ao `.env`. Ele não substitui valores já existentes. Depois, o navegador mostra o cadastro do primeiro administrador, a escolha opcional de monitoramento por OAB/UF e a configuração de verificação em duas etapas.
 
-Mantenha a janela do ATRIUM aberta. `Ctrl+C` encerra o servidor. Não abra `server.mjs` e `collector/agent.mjs` separadamente: o servidor já é o runtime canônico e coordena as integrações necessárias.
+Mantenha a janela do AttoCRM aberta. `Ctrl+C` encerra o servidor. Não abra `server.mjs` e `collector/agent.mjs` separadamente: o servidor já é o runtime canônico e coordena as integrações necessárias.
 
 ## 4. Primeiro administrador
 
@@ -55,10 +55,10 @@ O padrão é:
 Para separar os dados do código, defina um caminho absoluto antes de iniciar:
 
 ```env
-JURISFLOW_DATA_DIR=D:\ATRIUM-DADOS
+JURISFLOW_DATA_DIR=D:\AttoCRM-DADOS
 ```
 
-`KELLER_DATA_DIR` existe apenas para compatibilidade legada. Novas instalações devem usar `JURISFLOW_DATA_DIR`. Garanta acesso de leitura/gravação somente ao usuário que executa o ATRIUM.
+`KELLER_DATA_DIR` existe apenas para compatibilidade legada. Novas instalações devem usar `JURISFLOW_DATA_DIR`. Garanta acesso de leitura/gravação somente ao usuário que executa o AttoCRM.
 
 ## 6. Arquivos de configuração
 
@@ -108,7 +108,7 @@ Certificado válido não significa sessão de portal autenticada. Nunca faça co
 
 ## 12. Provedores cadastrais
 
-BrasilAPI atende CNPJ, CEP e bancos; ViaCEP é fallback de CEP. CPF recebe validação estrutural local, sem busca externa de identidade por padrão. Consultas usam endpoints autenticados do ATRIUM, allowlist, timeout, rate limit, cache e circuit breaker. A aplicação dos dados encontrados é seletiva e supervisionada.
+BrasilAPI atende CNPJ, CEP e bancos; ViaCEP é fallback de CEP. CPF recebe validação estrutural local, sem busca externa de identidade por padrão. Consultas usam endpoints autenticados do AttoCRM, allowlist, timeout, rate limit, cache e circuit breaker. A aplicação dos dados encontrados é seletiva e supervisionada.
 
 ## 13. Instalação manual no terminal
 
@@ -146,32 +146,32 @@ Em exposição HTTPS real, use proxy reverso confiável e `COOKIE_SECURE=true`. 
 3. Preserve `.env`, `.env.collector` e o diretório definido em `JURISFLOW_DATA_DIR`.
 4. Extraia a nova versão em outra pasta ou atualize o clone com Git.
 5. Copie apenas a configuração privada necessária ou mantenha o diretório externo.
-6. Execute `ATRIUM.bat --install-only` e depois `ATRIUM.bat`.
+6. Execute `AttoCRM.bat --install-only` e depois `AttoCRM.bat`.
 7. Confira o diagnóstico e os dados antes de retomar o uso.
 
 Não copie `node_modules` entre versões.
 
 ## 16. Backup antes de atualizar
 
-Use a exportação administrativa `.atrium-backup`, guarde a chave de criptografia e faça cópia do diretório de dados com o ATRIUM parado. Um backup sem a chave correspondente não é recuperável.
+Use a exportação administrativa `.atrium-backup`, guarde a chave de criptografia e faça cópia do diretório de dados com o AttoCRM parado. Um backup sem a chave correspondente não é recuperável.
 
 ## 17. Desinstalação
 
-Pare o servidor e remova a pasta do código. Remova `node_modules` e o Chromium apenas se nenhum outro projeto depender deles. Exclua o diretório de dados **somente** depois de confirmar backups recuperáveis. O ATRIUM não apaga dados ao ser desinstalado.
+Pare o servidor e remova a pasta do código. Remova `node_modules` e o Chromium apenas se nenhum outro projeto depender deles. Exclua o diretório de dados **somente** depois de confirmar backups recuperáveis. O AttoCRM não apaga dados ao ser desinstalado.
 
 ## 18. Solução de problemas
 
 Comece por:
 
 ```bat
-ATRIUM.bat --doctor
+AttoCRM.bat --doctor
 ```
 
 Depois confira a tela **Configurações → Sistema** e exporte o relatório anonimizado. Não cole segredos ou dados jurídicos em tickets públicos.
 
 ## 19. Conflito na porta 4173
 
-Se o doctor disser que o ATRIUM já responde, o launcher apenas abre o navegador. Se outro serviço ocupar a porta, encerre-o ou faça execução manual com outra porta:
+Se o doctor disser que o AttoCRM já responde, o launcher apenas abre o navegador. Se outro serviço ocupar a porta, encerre-o ou faça execução manual com outra porta:
 
 ```powershell
 $env:PORT = '4174'
@@ -197,7 +197,7 @@ Se o Chromium estiver ausente:
 corepack pnpm exec playwright install chromium
 ```
 
-Proxy, antivírus ou falta de espaço podem impedir o download. Não aponte o ATRIUM para um executável desconhecido.
+Proxy, antivírus ou falta de espaço podem impedir o download. Não aponte o AttoCRM para um executável desconhecido.
 
 ## 22. Recuperação de dados
 

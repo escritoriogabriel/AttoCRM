@@ -22,7 +22,7 @@ assert(!/id="emailTargetAddress"[^>]*\svalue=/i.test(indexSource), 'O destinatá
 assert(!/targetEmailInput\?\.value\?\.trim\(\)\s*\|\|/.test(portalSource), 'O destinatário do boletim ainda possui fallback hardcoded no frontend.');
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — SUÍTE DE TESTES: MOTOR SMTP E ENVIO DE PUBLICAÇÃO');
+console.log('  AttoCRM — SUÍTE DE TESTES: MOTOR SMTP E ENVIO DE PUBLICAÇÃO');
 console.log('===============================================================\n');
 
 // 1. Testes Unitários do EmailService com Mock Transporter
@@ -140,7 +140,7 @@ try {
   const sentMsg = mockSentMessages[0];
   assert.equal(sentMsg.to, 'cliente.teste@juris.adv.br', 'Destinatário da mensagem incorreto.');
   assert.equal(sentMsg.from, '"Dr. Advogado Titular" <contato@escritorio.adv.br>', 'Remetente formatado incorreto.');
-  assert.equal(sentMsg.subject, 'ATRIUM — Teste de integração de e-mail', 'Assunto do e-mail de teste incorreto.');
+  assert.equal(sentMsg.subject, 'AttoCRM — Teste de integração de e-mail', 'Assunto do e-mail de teste incorreto.');
   assert(sentMsg.text.includes('A integração de e-mail do Atrium está funcionando corretamente'), 'Corpo do texto incorreto.');
 
   // Teste de envio de publicação com número de processo (Assunto dinâmico)
@@ -163,14 +163,14 @@ try {
   const sentPubMsg = mockSentMessages[mockSentMessages.length - 1];
 
   assert.equal(sentPubMsg.to, 'cliente@empresa.com.br', 'Destinatário da publicação incorreto.');
-  assert.equal(sentPubMsg.subject, 'ATRIUM — Publicação judicial — 5001234-56.2026.4.04.7105', 'Assunto com processo incorreto.');
+  assert.equal(sentPubMsg.subject, 'AttoCRM — Publicação judicial — 5001234-56.2026.4.04.7105', 'Assunto com processo incorreto.');
   assert(sentPubMsg.text.includes('5001234-56.2026.4.04.7105'), 'Texto plano não contém processo.');
   assert(sentPubMsg.text.includes('Empresa Teste de Serviços LTDA'), 'Texto plano não contém cliente.');
   assert(sentPubMsg.text.includes('TRF4 — 1ª Vara Federal'), 'Texto plano não contém tribunal.');
   assert(sentPubMsg.text.includes('26/08/2026') || sentPubMsg.text.includes('2026-08-26'), 'Texto plano não contém data.');
   assert(sentPubMsg.text.includes('DJEN Oficial'), 'Texto plano não contém fonte.');
   assert(sentPubMsg.text.includes('Art. 219 do CPC/2015 & decisão liminar.'), 'Texto plano não preservou conteúdo original.');
-  assert(sentPubMsg.text.includes('Esta mensagem foi enviada pelo ATRIUM'), 'Texto plano não contém rodapé de segurança.');
+  assert(sentPubMsg.text.includes('Esta mensagem foi enviada pelo AttoCRM'), 'Texto plano não contém rodapé de segurança.');
 
   // Teste de envio de publicação SEM número de processo (Fallback do assunto)
   const pubWithoutProcess = {
@@ -183,7 +183,7 @@ try {
     publication: pubWithoutProcess
   });
   const sentPubNoProc = mockSentMessages[mockSentMessages.length - 1];
-  assert.equal(sentPubNoProc.subject, 'ATRIUM — Nova publicação judicial', 'Fallback de assunto sem processo incorreto.');
+  assert.equal(sentPubNoProc.subject, 'AttoCRM — Nova publicação judicial', 'Fallback de assunto sem processo incorreto.');
 
   // Teste de Segurança XSS e Escape HTML rigoroso
   const maliciousPub = {
@@ -1095,7 +1095,7 @@ try {
     await receiverRow.locator('[data-receiver-action="delete"]').click();
     await page.waitForTimeout(500);
 
-    // Adicionar destinatário interno (Usuário do ATRIUM)
+    // Adicionar destinatário interno (Usuário do AttoCRM)
     await addReceiverBtn.click();
     await receiverModal.waitFor({ state: 'visible' });
     await page.locator('#receiverTypeInternal').click();

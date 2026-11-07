@@ -11,7 +11,7 @@ import {
 import { postJson, startTestServer } from './helpers.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — DERIVED FULL-TEXT SEARCH');
+console.log('  AttoCRM — DERIVED FULL-TEXT SEARCH');
 console.log('===============================================================\n');
 
 assert.equal(normalizeSearchText('  AÇÃO   PREVIDENCIÁRIA  '), 'acao previdenciaria');

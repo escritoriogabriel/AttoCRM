@@ -1,6 +1,6 @@
 # Como contribuir
 
-Obrigado por contribuir com o ATRIUM. Mudanças devem preservar integridade de dados, privacidade, supervisão humana e as autoridades canônicas do produto.
+Obrigado por contribuir com o AttoCRM. Mudanças devem preservar integridade de dados, privacidade, supervisão humana e as autoridades canônicas do produto.
 
 ## Ambiente
 

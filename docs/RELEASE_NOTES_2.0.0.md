@@ -1,6 +1,6 @@
-# ATRIUM 2.0.0 — Stable Release 1
+# AttoCRM 2.0.0 — Stable Release 1
 
-ATRIUM 2.0.0 é a primeira versão estável do workspace jurídico local-first para escritórios brasileiros. A release consolida a interface V2, a persistência cifrada e os fluxos canônicos de trabalho supervisionado.
+AttoCRM 2.0.0 é a primeira versão estável do workspace jurídico local-first para escritórios brasileiros. A release consolida a interface V2, a persistência cifrada e os fluxos canônicos de trabalho supervisionado.
 
 ## Destaques
 
@@ -15,13 +15,13 @@ ATRIUM 2.0.0 é a primeira versão estável do workspace jurídico local-first p
 - Inteligência cadastral para CNPJ, CEP e bancos, com validação local de CPF e revisão seletiva de dados encontrados.
 - Assistente Gemini opcional, biblioteca de prompts, contexto minimizado e revisão profissional obrigatória.
 - Painéis laterais preservam o trabalho em edição e só pedem confirmação ao fechar quando há alterações pendentes.
-- Instalação Windows por duplo clique em `ATRIUM.bat`.
+- Instalação Windows por duplo clique em `AttoCRM.bat`.
 
 ## Instalação
 
 1. Baixe **Source code (zip)** desta release.
 2. Extraia todo o conteúdo.
-3. Dê duplo clique em `ATRIUM.bat`.
+3. Dê duplo clique em `AttoCRM.bat`.
 4. Conclua o primeiro administrador no navegador.
 
 Node.js 24+ é obrigatório. Quando Node não existe e o Windows Package Manager está disponível, o launcher oferece o pacote oficial `OpenJS.NodeJS.LTS`. Dependências são instaladas com pnpm 11.19.0 e lockfile congelado.
@@ -56,12 +56,12 @@ Leia [SECURITY.md](../.github/SECURITY.md) antes de publicar o serviço fora de 
 - DJEN, DataJud, BrasilAPI, ViaCEP, Gemini, SMTP e portais dependem de serviços externos.
 - Portais podem exigir login, certificado, PJeOffice, TOTP, CAPTCHA ou confirmação humana.
 - Não há lookup externo de identidade por CPF configurado por padrão.
-- O ATRIUM não dá ciência, assina, peticiona ou protocola.
+- O AttoCRM não dá ciência, assina, peticiona ou protocola.
 - Prazo jurídico somente é confirmado por profissional responsável.
 - OCR e dados externos exigem conferência; ausência de dado não é preenchida por inferência.
 
 ## Integridade da release
 
-O código-fonte da tag inclui `ATRIUM.bat`, `README.md`, `package.json`, `pnpm-lock.yaml` e todo o runtime necessário. Não inclui `node_modules`, `.env`, diretórios de dados, certificados ou credenciais.
+O código-fonte da tag inclui `AttoCRM.bat`, `README.md`, `package.json`, `pnpm-lock.yaml` e todo o runtime necessário. Não inclui `node_modules`, `.env`, diretórios de dados, certificados ou credenciais.
 
 Consulte o [changelog](CHANGELOG.md), o [manual do usuário](USER_MANUAL.md) e a [arquitetura](ARCHITECTURE.md).

@@ -1423,7 +1423,7 @@ index 0000000..438795d
 +++ b/docs/CODEX_INTEGRATION_PROMPT.md
 @@ -0,0 +1,153 @@
 +# PROMPT E GUIA MESTRE DE INTEGRAÇÃO PARA O OPENAI CODEX / AGENTE
-+> **Missão**: Integrar ao sistema principal ATRIUM 2.1.1 (Commit `449be7f`) todas as funcionalidades desenvolvidas e validadas no laboratório `consulta tjrs atrium / TESTE INTEGRAÇÃO ATRIUM`, preservando 100% da integridade visual e estabilidade do sistema com máximo reaproveitamento e mínimo gasto de créditos.
++> **Missão**: Integrar ao sistema principal AttoCRM 2.1.1 (Commit `449be7f`) todas as funcionalidades desenvolvidas e validadas no laboratório `consulta tjrs atrium / TESTE INTEGRAÇÃO AttoCRM`, preservando 100% da integridade visual e estabilidade do sistema com máximo reaproveitamento e mínimo gasto de créditos.
 +>
 +> **Status de Validação Local**: Aprovado com 100% dos testes passando (`stable_release_contract`, `ui_v2_processes`, `ui_v2_tasks`, `ui_v2_documents`, `ui_v2_iconography`, `decision_html_and_access_key`, `smoke`).
 +> **Servidor Local Rodando**: Porta 4188 (`http://127.0.0.1:4188`).
@@ -1435,9 +1435,9 @@ index 0000000..438795d
 +2. **Reaproveitamento Máximo de Arquivos (Zero Desperdício de Créditos)**:
 +   - Os arquivos integrados já estão prontos e testados diretamente no commit `4cc335b` (baseado no `449be7f`).
 +   - Caminho base de origem dos arquivos deste laboratório:
-+     `c:\projetos IA\consulta tjrs atrium\TESTE INTEGRAÇÃO ATRIUM\`
++     `c:\projetos IA\consulta tjrs atrium\TESTE INTEGRAÇÃO AttoCRM\`
 +   - O Codex pode aplicar diretamente o patch unificado:
-+     `git apply "c:\projetos IA\consulta tjrs atrium\TESTE INTEGRAÇÃO ATRIUM\atrium-2.1.1-features.patch"`
++     `git apply "c:\projetos IA\consulta tjrs atrium\TESTE INTEGRAÇÃO AttoCRM\atrium-2.1.1-features.patch"`
 +     ou copiar os arquivos listados na seção 2.
 +3. **Pureza Arquitetural V2**:
 +   - Arquivos `*-presenter.js` (em especial `processes-presenter.js`) devem permanecer **puros**: NUNCA utilize `fetch`, `secureFetch`, `/api/` ou `Store` dentro do presenter. Todas as chamadas de dados devem vir via callbacks (`onPreviewDocument`, `onDownloadDocument`, etc.).
@@ -1449,7 +1449,7 @@ index 0000000..438795d
 +
 +## 2. MAPA DE ARQUIVOS E AÇÕES DE INTEGRAÇÃO
 +
-+| Arquivo de Origem (`TESTE INTEGRAÇÃO ATRIUM/`) | Arquivo de Destino no Sistema | Modo de Integração |
++| Arquivo de Origem (`TESTE INTEGRAÇÃO AttoCRM/`) | Arquivo de Destino no Sistema | Modo de Integração |
 +|---|---|---|
 +| `js/views/ui-v2/processes-presenter.js` | `js/views/ui-v2/processes-presenter.js` | **Substituir / Mesclar**: Adiciona gaveta de documentos, ordenação 0-N, detecção de candidatos a auto-enriquecimento e banners |
 +| `js/features/processes.js` | `js/features/processes.js` | **Mesclar pontual**: Passa callbacks `onPreviewDocument` e `onDownloadDocument` ao instanciar o presenter |
@@ -1507,7 +1507,7 @@ index 0000000..438795d
 +- **Comportamento Automático**:
 +  - Em segundo plano (sem intervenção manual do usuário), o portal invoca `POST /api/integrations/eproc/sweep`.
 +  - O backend utiliza as credenciais seguras configuradas (Certificado A1 e TOTP) para autenticar no eproc TJRS, abrir o processo, descobrir as partes e os andamentos, e persistir no CRM.
-+  - Ao concluir, o store do ATRIUM é recarregado e a interface atualiza o cliente e as partes contrárias automaticamente.
++  - Ao concluir, o store do AttoCRM é recarregado e a interface atualiza o cliente e as partes contrárias automaticamente.
 +
 +### Feature 5: Reconciliação no CRM (Dados Já Consolidados)
 +- Contato do cliente:
@@ -1544,7 +1544,7 @@ index 0000000..438795d
 +# 6. Validação do Módulo Funcional de Processos
 +node tests/processes_feature.mjs
 +
-+# 7. Smoke Test Completo E2E do ATRIUM
++# 7. Smoke Test Completo E2E do AttoCRM
 +node tests/smoke.mjs
 +```
 +*Critério de Sucesso: Todos os 7 testes acima devem reportar código de saída 0.*
@@ -1554,12 +1554,12 @@ index 0000000..438795d
 +## 5. PROMPT PRONTO PARA COPIAR E COLAR NO CODEX
 +
 +```text
-+Olá, Codex! Preciso que você integre as melhorias de funcionalidades desenvolvidas no laboratório ao nosso sistema ATRIUM principal.
++Olá, Codex! Preciso que você integre as melhorias de funcionalidades desenvolvidas no laboratório ao nosso sistema AttoCRM principal.
 +
 +Siga estritamente as instruções contidas no documento CODEX_INTEGRATION_PROMPT.md.
 +
 +Origem dos arquivos com as implementações testadas e aprovadas:
-+c:\projetos IA\consulta tjrs atrium\TESTE INTEGRAÇÃO ATRIUM\
++c:\projetos IA\consulta tjrs atrium\TESTE INTEGRAÇÃO AttoCRM\
 +
 +Principais pontos de atenção:
 +1. NÃO mude o design, visual ou estrutura de telas já existentes. A integração é exclusivamente de funcionalidades (features).
@@ -2718,11 +2718,11 @@ index 81f4176..cfd1bff 100644
  export class DocumentIntelligenceService {
    constructor({
      commandRunner = defaultCommandRunner,
--    tesseractPath = process.env.ATRIUM_TESSERACT_PATH,
--    pdftoppmPath = process.env.ATRIUM_PDFTOPPM_PATH,
-+    tesseractPath = process.env.ATRIUM_TESSERACT_PATH || (process.platform === 'win32' ? findWindowsTesseract() : null),
-+    pdftoppmPath = process.env.ATRIUM_PDFTOPPM_PATH || (process.platform === 'win32' ? findWindowsPoppler() : null),
-     languages = process.env.ATRIUM_OCR_LANGUAGES,
+-    tesseractPath = process.env.AttoCRM_TESSERACT_PATH,
+-    pdftoppmPath = process.env.AttoCRM_PDFTOPPM_PATH,
++    tesseractPath = process.env.AttoCRM_TESSERACT_PATH || (process.platform === 'win32' ? findWindowsTesseract() : null),
++    pdftoppmPath = process.env.AttoCRM_PDFTOPPM_PATH || (process.platform === 'win32' ? findWindowsPoppler() : null),
+     languages = process.env.AttoCRM_OCR_LANGUAGES,
      maxPages = DOCUMENT_OCR_MAX_PAGES
    } = {}) {
 diff --git a/lib/http/tjrs-sidecar-routes.mjs b/lib/http/tjrs-sidecar-routes.mjs
@@ -3053,7 +3053,7 @@ index 0000000..5a8db47
 +      maxPieces: 100
 +    });
 +
-+    // 8. Ingestão Canônica e Criptográfica no ATRIUM
++    // 8. Ingestão Canônica e Criptográfica no AttoCRM
 +    const docStorage = injectedDocStorage || new EncryptedLocalDocumentStorageProvider({
 +      dataDirectory: DATA_DIR,
 +      securityManager: sec
@@ -4177,7 +4177,7 @@ index 0000000..428b392
 +console.log(`-> Audiências identificadas: ${extracted.hearings.length}`);
 +console.log(`-> Processos únicos identificados: ${extracted.processesCount}`);
 +
-+console.log('\n[2/4] Carregando e decifrando base de dados canônica do ATRIUM...');
++console.log('\n[2/4] Carregando e decifrando base de dados canônica do AttoCRM...');
 +const sec = new SecurityManager({
 +  dataDirectory: DATA_DIR,
 +  sessionSecret: process.env.AUTH_SESSION_SECRET,
@@ -4426,7 +4426,7 @@ index 0000000..42672fb
 +  let passphrase = getArg('--pfx-pass', process.env.A1_PFX_PASSPHRASE || '');
 +
 +  console.log('='.repeat(80));
-+  console.log(' ATRIUM — COLETOR EPROC TJRS (CERTIFICADO A1 + 2FA TOTP)');
++  console.log(' AttoCRM — COLETOR EPROC TJRS (CERTIFICADO A1 + 2FA TOTP)');
 +  console.log('='.repeat(80));
 +  console.log(`PFX:     ${pfxPath}`);
 +  console.log(`QR Code: ${qrPath}`);
@@ -4564,7 +4564,7 @@ index 0000000..42672fb
 +        console.log(`  - [${f.type}] ${f.name} (${f.size || 0} bytes)`);
 +      });
 +
-+      // Registra no app-state.json do ATRIUM se existir
++      // Registra no app-state.json do AttoCRM se existir
 +      if (existsSync(APP_STATE_FILE)) {
 +        try {
 +          const rawContent = await readFile(APP_STATE_FILE, 'utf8');
@@ -4588,7 +4588,7 @@ index 0000000..42672fb
 +
 +          const nowIso = new Date().toISOString();
 +
-+          // Atualiza dados do processo na base ATRIUM
++          // Atualiza dados do processo na base AttoCRM
 +          if (Array.isArray(appState.processes)) {
 +            let proc = appState.processes.find(p => p.number === targetCnj || p.id === targetCnj || (p.number && p.number.replace(/\D/g, '') === targetCnj.replace(/\D/g, '')));
 +            if (proc) {
@@ -4599,11 +4599,11 @@ index 0000000..42672fb
 +              proc.lastSyncAt = nowIso;
 +              proc.movementsCount = details.movementsCount || proc.movementsCount;
 +              proc.client = clientName;
-+              console.log(`[ATRIUM] Metadados do processo ${targetCnj} sincronizados com sucesso.`);
++              console.log(`[AttoCRM] Metadados do processo ${targetCnj} sincronizados com sucesso.`);
 +            }
 +          }
 +
-+          // Registra os documentos baixados na base ATRIUM
++          // Registra os documentos baixados na base AttoCRM
 +          if (Array.isArray(appState.documents)) {
 +            let addedCount = 0;
 +            for (const f of downloadResult.files) {
@@ -4639,7 +4639,7 @@ index 0000000..42672fb
 +              } else {
 +                await writeFile(APP_STATE_FILE, JSON.stringify(appState, null, 2), 'utf8');
 +              }
-+              console.log(`[ATRIUM] ${addedCount} documentos registrados com sucesso em app-state.json!`);
++              console.log(`[AttoCRM] ${addedCount} documentos registrados com sucesso em app-state.json!`);
 +            }
 +          }
 +        } catch (stateErr) {
@@ -4677,7 +4677,7 @@ index 0000000..d0faaf8
 +
 +async function main() {
 +  console.log('='.repeat(80));
-+  console.log(' ATRIUM — VALIDAÇÃO SERVERSIDE DE DADOS EPROC E PEÇAS BAIXADAS');
++  console.log(' AttoCRM — VALIDAÇÃO SERVERSIDE DE DADOS EPROC E PEÇAS BAIXADAS');
 +  console.log('='.repeat(80));
 +
 +  // 1. Login
@@ -4796,7 +4796,7 @@ index 988271f..832243e 100644
  import { createOmniHttpHandler } from './lib/judicial/omni/http-routes.mjs';
 @@ -99,6 +100,7 @@ const HOST = process.env.HOST || '127.0.0.1';
  const SERVER_STARTED_AT = new Date().toISOString();
- const SYNC_TIME_ZONE = process.env.ATRIUM_TIME_ZONE || 'America/Sao_Paulo';
+ const SYNC_TIME_ZONE = process.env.AttoCRM_TIME_ZONE || 'America/Sao_Paulo';
  const PROCESS_RE = /\b\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}\b/;
 +let isEprocDownloadActive = false;
  const security = new SecurityManager({
@@ -5034,7 +5034,7 @@ index 0000000..f426495
 +import { generateTotp } from '../lib/security.mjs';
 +
 +console.log('\n===============================================================');
-+console.log('  ATRIUM — TESTE DE INTEGRAÇÃO: EPROC TJRS (A1 mTLS + TOTP 2FA)');
++console.log('  AttoCRM — TESTE DE INTEGRAÇÃO: EPROC TJRS (A1 mTLS + TOTP 2FA)');
 +console.log('===============================================================\n');
 +
 +// 1. Validação do catálogo de portais e origens de autenticação mTLS
@@ -5213,7 +5213,7 @@ index 0000000..5623f5a
 +import { TjrsSidecarError } from '../lib/judicial/tjrs-sidecar-client.mjs';
 +
 +console.log('\n===============================================================');
-+console.log('  ATRIUM — TESTE DE FALLBACK DO SIDECAR TJRS & CADERNO PDF');
++console.log('  AttoCRM — TESTE DE FALLBACK DO SIDECAR TJRS & CADERNO PDF');
 +console.log('===============================================================\n');
 +
 +const CNJ = '50012345620268210001';

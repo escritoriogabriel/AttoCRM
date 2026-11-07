@@ -7,7 +7,7 @@ import { createInpiHttpHandler } from '../lib/http/inpi-routes.mjs';
 import { createInpiIntegrationFeature } from '../js/features/inpi-integration.js';
 import '../js/office-data.js';
 
-test('INPI Service - Extração dinâmica de advogados do estado do ATRIUM', async () => {
+test('INPI Service - Extração dinâmica de advogados do estado do AttoCRM', async () => {
   const service = new InpiService({ dataDir: path.resolve('data') });
 
   const mockState = {
@@ -205,9 +205,9 @@ test('INPI Service - Gestão de termos personalizados (marcas, processos, outros
   const service = new InpiService({ dataDir: testDir });
 
   // 1. Salvar monitor de marca
-  const marcaMon = await service.saveCustomMonitor({ term: 'ATRIUM PRO', type: 'marca' });
+  const marcaMon = await service.saveCustomMonitor({ term: 'AttoCRM PRO', type: 'marca' });
   assert.ok(marcaMon.id.startsWith('custom-'));
-  assert.equal(marcaMon.term, 'ATRIUM PRO');
+  assert.equal(marcaMon.term, 'AttoCRM PRO');
   assert.equal(marcaMon.type, 'marca');
 
   // 2. Salvar monitor de processo

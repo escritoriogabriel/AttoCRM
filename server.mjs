@@ -96,11 +96,11 @@ const DATA_DIR = path.resolve(process.env.JURISFLOW_DATA_DIR || process.env.KELL
 const DEFAULT_PORTALS_FILE = existsSync(path.join(ROOT, 'collector', 'portals.json')) ? path.join(ROOT, 'collector', 'portals.json') : path.join(ROOT, 'collector', 'portals.example.json');
 const PORTALS_FILE = path.resolve(process.env.JURISFLOW_PORTALS_FILE || process.env.KELLER_PORTALS_FILE || DEFAULT_PORTALS_FILE);
 const COLLECTOR_AGENT_FILE = path.join(ROOT, 'collector', 'agent.mjs');
-const PUBLIC_WORKSPACE_REGISTRATION = !CLOUD_MODE || envFlag(process.env.ATRIUM_PUBLIC_SIGNUP);
+const PUBLIC_WORKSPACE_REGISTRATION = !CLOUD_MODE || envFlag(process.env.AttoCRM_PUBLIC_SIGNUP);
 const PORT = Number(process.env.PORT || 4173);
 const HOST = process.env.HOST || '127.0.0.1';
 const SERVER_STARTED_AT = new Date().toISOString();
-const SYNC_TIME_ZONE = process.env.ATRIUM_TIME_ZONE || 'America/Sao_Paulo';
+const SYNC_TIME_ZONE = process.env.AttoCRM_TIME_ZONE || 'America/Sao_Paulo';
 const PROCESS_RE = /\b\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}\b/;
 
 let eprocLockInfo = {
@@ -341,7 +341,7 @@ let defaultSearchPrompts = [];
 try {
   defaultSearchPrompts = parseDefaultPromptsSource(await readFile(path.join(ROOT, 'js', 'prompts-data.js'), 'utf8'));
 } catch (error) {
-  console.warn(`[ATRIUM Busca]: catálogo padrão indisponível para indexação derivada (${error.message}).`);
+  console.warn(`[AttoCRM Busca]: catálogo padrão indisponível para indexação derivada (${error.message}).`);
 }
 const workspaceSearchIndexes = new Map();
 function currentSearchIndex() {
@@ -437,8 +437,8 @@ function envFlag(value) {
 }
 
 function assertCloudConfiguration() {
-  if (envFlag(process.env.ATRIUM_ALLOW_INSECURE_TEST_ENV)) return;
-  const required = ['AUTH_SESSION_SECRET', 'AUTH_ENCRYPTION_KEY', 'SETUP_BOOTSTRAP_TOKEN', 'ATRIUM_FRONTEND_ORIGINS'];
+  if (envFlag(process.env.AttoCRM_ALLOW_INSECURE_TEST_ENV)) return;
+  const required = ['AUTH_SESSION_SECRET', 'AUTH_ENCRYPTION_KEY', 'SETUP_BOOTSTRAP_TOKEN', 'AttoCRM_FRONTEND_ORIGINS'];
   const missing = required.filter(key => {
     const value = String(process.env[key] || '').trim();
     return !value || /troque|gerad|exemplo|change|replace/i.test(value);
@@ -682,7 +682,7 @@ async function initServerState() {
       reason: 'FUTURE_SCHEMA',
       foundVersion,
       expectedVersion: CURRENT_SCHEMA_VERSION,
-      message: `Estes dados foram criados por uma versão mais nova do ATRIUM (schema ${foundVersion} > ${CURRENT_SCHEMA_VERSION}). Atualize o ATRIUM.`
+      message: `Estes dados foram criados por uma versão mais nova do AttoCRM (schema ${foundVersion} > ${CURRENT_SCHEMA_VERSION}). Atualize o AttoCRM.`
     };
     return { status: stateHealth().status, details: stateHealth().recoveryDetails };
   }
@@ -874,7 +874,7 @@ async function readAiApiKey() {
 }
 
 async function saveAiApiKey(apiKey) {
-  if (process.env.NODE_ENV === 'test' && String(process.env.ATRIUM_TEST_FAIL_AI_SECRET_SAVE).toLowerCase() === 'true') {
+  if (process.env.NODE_ENV === 'test' && String(process.env.AttoCRM_TEST_FAIL_AI_SECRET_SAVE).toLowerCase() === 'true') {
     throw new Error('Falha sintética ao preservar segredo legado.');
   }
   const envelope = {
@@ -980,7 +980,7 @@ async function readPublicAppStateEnvelope() {
       state: null,
       revision: null,
       recoveryDetails: stateHealth().recoveryDetails,
-      message: 'O ATRIUM encontrou um problema ao abrir os dados existentes. Nenhum dado foi sobrescrito.'
+      message: 'O AttoCRM encontrou um problema ao abrir os dados existentes. Nenhum dado foi sobrescrito.'
     };
   }
   if (stateHealth().status === 'FUTURE_SCHEMA_ERROR') {
@@ -1193,7 +1193,7 @@ function validatePfxWithWindows(file, passphrase) {
 
 function validatePfxWithOpenSSL(file, passphrase) {
   return new Promise((resolve, reject) => {
-    const env = { ...process.env, ATRIUM_PFX_PASSWORD: String(passphrase) };
+    const env = { ...process.env, AttoCRM_PFX_PASSWORD: String(passphrase) };
     const extract = (args) => new Promise((res, rej) => {
       const child = spawn('openssl', args, { env, stdio: ['pipe', 'pipe', 'pipe'] });
       let stdout = '';
@@ -1210,11 +1210,11 @@ function validatePfxWithOpenSSL(file, passphrase) {
     (async () => {
       let certPem = '';
       try {
-        certPem = await extract(['pkcs12', '-in', file, '-passin', 'env:ATRIUM_PFX_PASSWORD', '-nokeys', '-legacy']);
+        certPem = await extract(['pkcs12', '-in', file, '-passin', 'env:AttoCRM_PFX_PASSWORD', '-nokeys', '-legacy']);
       } catch (legacyErr) {
         if (/unknown option|unrecognized flag/i.test(legacyErr.message || '')) {
           try {
-            certPem = await extract(['pkcs12', '-in', file, '-passin', 'env:ATRIUM_PFX_PASSWORD', '-nokeys']);
+            certPem = await extract(['pkcs12', '-in', file, '-passin', 'env:AttoCRM_PFX_PASSWORD', '-nokeys']);
           } catch (err) {
             const msg = err.message.toLowerCase();
             if (msg.includes('mac verify failure') || msg.includes('bad decrypt') || msg.includes('password') || msg.includes('pkcs12_parse')) {
@@ -1522,7 +1522,7 @@ async function startManagedPortfolioCollector({ waitForCompletion = false } = {}
     env: {
       ...process.env,
       CENTRAL_URL: `http://${HOST}:${PORT}`,
-      ATRIUM_WORKSPACE_ID: targetWorkspaceId,
+      AttoCRM_WORKSPACE_ID: targetWorkspaceId,
       COLLECTOR_HEADLESS: 'true',
       COLLECTOR_INTERACTIVE: 'false',
       LOGIN_WAIT_SECONDS: '90',
@@ -1588,7 +1588,7 @@ function applySecurityHeaders(res) {
   if (!res.hasHeader('Cross-Origin-Resource-Policy')) res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
 }
 
-const allowedFrontendOrigins = new Set(String(process.env.ATRIUM_FRONTEND_ORIGINS || '')
+const allowedFrontendOrigins = new Set(String(process.env.AttoCRM_FRONTEND_ORIGINS || '')
   .split(',')
   .map(value => value.trim().replace(/\/$/, ''))
   .filter(Boolean));
@@ -2492,7 +2492,7 @@ async function createPreRestoreSafetySnapshot(currentEnv, session) {
 
 async function waitForRestoreConcurrencyTestWindow() {
   if (process.env.NODE_ENV !== 'test') return;
-  const requested = Number(process.env.ATRIUM_TEST_RESTORE_BEFORE_SAVE_DELAY_MS || 0);
+  const requested = Number(process.env.AttoCRM_TEST_RESTORE_BEFORE_SAVE_DELAY_MS || 0);
   const delayMs = Number.isFinite(requested) ? Math.min(Math.max(requested, 0), 5_000) : 0;
   if (delayMs > 0) await new Promise(resolve => setTimeout(resolve, delayMs));
 }
@@ -4104,8 +4104,8 @@ const server = http.createServer(async (req, res) => {
       });
       const relevantOfficeContext = buildRelevantOfficeContext(state, runtime, message, selectedContext);
 
-      const systemPrompt = `Você é o Assistente Jurídico Inteligente do ATRIUM, plataforma de gestão jurídica inteligente.
-Escritório: ${office.officeName || 'ATRIUM'} (${office.lawyerName || 'Dr(a). Advogado(a) Titular'} - ${office.lawyerOab || 'OAB'})
+      const systemPrompt = `Você é o Assistente Jurídico Inteligente do AttoCRM, plataforma de gestão jurídica inteligente.
+Escritório: ${office.officeName || 'AttoCRM'} (${office.lawyerName || 'Dr(a). Advogado(a) Titular'} - ${office.lawyerOab || 'OAB'})
 
 ${relevantOfficeContext}
 
@@ -4902,7 +4902,7 @@ Diretrizes essenciais:
     }
     const headers = error.retryAfter ? { 'Retry-After': String(error.retryAfter) } : {};
     const message = error instanceof SyntaxError ? 'JSON inválido.' : (error.message || 'Falha interna da central.');
-    if (!error.statusCode) console.error('[ATRIUM] Falha interna na requisição.');
+    if (!error.statusCode) console.error('[AttoCRM] Falha interna na requisição.');
     json(res, error.statusCode || 500, { message }, headers);
   }
 });
@@ -4914,16 +4914,16 @@ for (const workspace of security.state.workspaces || []) {
   });
 }
 const stateInitResult = { status: stateHealth().status };
-console.log(`[ATRIUM Persistência]: Estado inicializado com status "${stateInitResult.status}". Schema v${CURRENT_SCHEMA_VERSION}.`);
+console.log(`[AttoCRM Persistência]: Estado inicializado com status "${stateInitResult.status}". Schema v${CURRENT_SCHEMA_VERSION}.`);
 await judicialOrchestratorForCurrentWorkspace();
 await readRuntime();
-console.log(`[ATRIUM Runtime]: Estado derivado inicializado com status "${runtimeHealth().status}".`);
+console.log(`[AttoCRM Runtime]: Estado derivado inicializado com status "${runtimeHealth().status}".`);
 
 inpiService.startScheduler({
   getState: async () => (await readAppStateEnvelope()).state || {}
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`ATRIUM ${APP_VERSION} — Escritório Integrado: http://${HOST}:${PORT}`);
+  console.log(`AttoCRM ${APP_VERSION} — Escritório Integrado: http://${HOST}:${PORT}`);
   console.log('Autenticação segura ativa (AES-256-GCM + TOTP 2FA).');
 });

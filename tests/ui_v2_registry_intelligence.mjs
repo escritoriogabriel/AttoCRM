@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { prepareUiV2Page, startUiV2Session, switchUiV2View } from './ui_v2_helpers.mjs';
 
-console.log('\nATRIUM — UI V2 INTELIGÊNCIA CADASTRAL SUPERVISIONADA');
+console.log('\nAttoCRM — UI V2 INTELIGÊNCIA CADASTRAL SUPERVISIONADA');
 
 const session = await startUiV2Session();
 try {

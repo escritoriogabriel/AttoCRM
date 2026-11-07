@@ -395,7 +395,7 @@ const testSuites = [
   { name: 'Onboarding Modular, Primeiro Acesso e Persistência', file: 'tests/onboarding_component.mjs' },
   { name: 'Contrato Canônico Node 24, pnpm e Frozen Lockfile', file: 'tests/toolchain_contract.mjs' },
   { name: 'Inicializador Windows Estável, Idempotente e Não Destrutivo', file: 'tests/windows_launcher_contract.mjs' },
-  { name: 'Contrato Público da Release Estável ATRIUM 2.0.0', file: 'tests/stable_release_contract.mjs' },
+  { name: 'Contrato Público da Release Estável AttoCRM 2.0.0', file: 'tests/stable_release_contract.mjs' },
   { name: 'Gate Documental de Readiness Técnico e Migração UI V2 Concluída', file: 'tests/beta_readiness_gate.mjs' },
   { name: 'UI V2 Iconografia, Sprite Local e Inventário Controlado', file: 'tests/ui_v2_iconography.mjs' },
   { name: 'UI V2 Iconografia, Registry e Distinções Semânticas', file: 'tests/ui_v2_iconography_semantics.mjs' },
@@ -443,7 +443,7 @@ async function runCommand(args, description) {
 }
 
 console.log('===============================================================');
-console.log('  ATRIUM SENDA — SUÍTE DE TESTES E AUDITORIA COMPLETA');
+console.log('  AttoCRM SENDA — SUÍTE DE TESTES E AUDITORIA COMPLETA');
 console.log('===============================================================');
 
 let hasFailure = false;

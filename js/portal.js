@@ -1,6 +1,6 @@
 import { openLinkedPublication } from './components/linked-publication-reader.js';
 import {
-  ATRIUM_STORE_PERSISTENCE_ERROR_EVENT,
+  AttoCRM_STORE_PERSISTENCE_ERROR_EVENT,
   STORE_PERSISTENCE_CONFLICT_EVENT,
   STORE_PERSISTENCE_ERROR_MESSAGE,
   Store,
@@ -1978,7 +1978,7 @@ import { createTasksFeature } from './features/tasks.js';
     getSystemStatusComponent().setState('conflict', event.detail?.message);
     App.toast(event.detail?.message || 'Os dados foram atualizados em outra aba. Recarregando a versão mais recente…', 'error');
   });
-  window.addEventListener(ATRIUM_STORE_PERSISTENCE_ERROR_EVENT, event => {
+  window.addEventListener(AttoCRM_STORE_PERSISTENCE_ERROR_EVENT, event => {
     getSystemStatusComponent().setState(event.detail?.status === 401 ? 'reauth' : 'error', event.detail?.message);
     App.toast(event.detail?.message || STORE_PERSISTENCE_ERROR_MESSAGE, 'error');
   });

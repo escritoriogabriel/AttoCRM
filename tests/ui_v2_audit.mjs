@@ -19,7 +19,7 @@ const [featureSource, presenterSource, portalSource, storeSource, indexSource] =
 ]);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 AUDIT ACCOUNTABILITY LEDGER');
+console.log('  AttoCRM — UI V2 AUDIT ACCOUNTABILITY LEDGER');
 console.log('===============================================================\n');
 
 assert.equal((portalSource.match(/createAuditFeature\s*\(/g) || []).length, 1, 'A feature de Auditoria deve ter uma única instância.');

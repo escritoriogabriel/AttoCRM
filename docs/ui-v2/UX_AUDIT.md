@@ -1,4 +1,4 @@
-# ATRIUM UI V2 — UX Audit
+# AttoCRM UI V2 — UX Audit
 
 Status: Gate 3 — discovery only
 
@@ -10,7 +10,7 @@ Date: 2026-08-29
 
 ## 1. Scope and evidence
 
-This audit evaluates the current ATRIUM interface as a dense, desktop-first legal B2B application. It does not propose changes to Store, persistence, authentication, RBAC, APIs, judicial integrations, financial rules, publication treatment, deadline confirmation, or any other functional contract.
+This audit evaluates the current AttoCRM interface as a dense, desktop-first legal B2B application. It does not propose changes to Store, persistence, authentication, RBAC, APIs, judicial integrations, financial rules, publication treatment, deadline confirmation, or any other functional contract.
 
 Evidence used:
 

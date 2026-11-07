@@ -16,7 +16,7 @@ const [featureSource, presenterSource, portalSource, promptsData, skillsData] = 
 ]);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 LEGAL PROMPT LIBRARY');
+console.log('  AttoCRM — UI V2 LEGAL PROMPT LIBRARY');
 console.log('===============================================================\n');
 
 assert.equal((portalSource.match(/createPromptsFeature\s*\(/g) || []).length, 1, 'Deve existir uma única Prompts Feature.');

@@ -6,7 +6,7 @@
   const resolveApiUrl = value => {
     const url = String(value || '');
     if (!url.startsWith('/api/')) return url;
-    const base = String(globalThis.ATRIUM_CONFIG?.apiBaseUrl || '').trim().replace(/\/$/, '');
+    const base = String(globalThis.AttoCRM_CONFIG?.apiBaseUrl || '').trim().replace(/\/$/, '');
     return base ? `${base}${url}` : url;
   };
 

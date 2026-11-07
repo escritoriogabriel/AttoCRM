@@ -4,7 +4,7 @@ Status: **CURRENT**
 
 ## Purpose
 
-Definir o contrato da caixa de entrada de WhatsApp do escritório: conversas e mensagens persistidas no estado canônico pelo backend, vínculo com Contatos e Processos existentes, bot de triagem supervisionado e conexão ao WhatsApp em um de dois modos: **local** (Baileys embutido no ATRIUM, pareamento por QR sem servidor externo) ou **evolution** (servidor próprio Evolution API em modo Baileys).
+Definir o contrato da caixa de entrada de WhatsApp do escritório: conversas e mensagens persistidas no estado canônico pelo backend, vínculo com Contatos e Processos existentes, bot de triagem supervisionado e conexão ao WhatsApp em um de dois modos: **local** (Baileys embutido no AttoCRM, pareamento por QR sem servidor externo) ou **evolution** (servidor próprio Evolution API em modo Baileys).
 
 ## Canonical authority
 
@@ -16,11 +16,11 @@ Definir o contrato da caixa de entrada de WhatsApp do escritório: conversas e m
 - Cliente continua sendo um papel de Contato: vincular conversa grava `contactId`/`contactName` no registro da conversa e não cria Contato automaticamente. Processo vinculado grava `processId`. A gravação passa por `POST /api/whatsapp/conversations/:id/link` (sessão + CSRF), em que o backend valida os IDs e resolve o nome do contato na fonte canônica.
 - O backend é a autoridade: o webhook grava mensagens recebidas, mesmo sem navegador aberto, e o envio é resolvido no servidor a partir da conversa persistida; o frontend nunca envia conteúdo judicial ou de terceiro como fonte de verdade.
 - A caixa de entrada consome a fatia canônica por `GET /api/whatsapp/inbox` (sessão): a apresentação grava apenas `whatsappConversations`/`whatsappMessages` e nunca usa `store.load()`/`store.save()`, preservando `revision` e a serialização de writes do Store.
-- O webhook `/api/whatsapp/webhook` é a única rota sem sessão e exige o segredo compartilhado gerado pelo ATRIUM, comparado em timing-safe; sem segredo válido a resposta é 401.
+- O webhook `/api/whatsapp/webhook` é a única rota sem sessão e exige o segredo compartilhado gerado pelo AttoCRM, comparado em timing-safe; sem segredo válido a resposta é 401.
 - Duplicidade de mensagem do WhatsApp é deduplicada por `waMessageId` + direção; mensagens de grupos (`@g.us`, `@lid`, `@broadcast`) são ignoradas.
 - O bot de triagem responde somente quando habilitado, com a conversa não pausada e respeitando o cooldown (`BOT_REPLY_COOLDOWN_MS`) da última resposta do bot; resposta de membro da equipe pausa o bot da conversa até reativação explícita.
 - Fora do horário de atendimento configurado (seg–sáb) o bot envia a mensagem de ausência; dentro do horário, a saudação. Ambas são textos configurados pelo administrador.
-- A conexão usa exclusivamente Baileys em modo não-oficial, em um de dois modos resolvidos por `resolveWhatsappMode(secrets)`: `local` (sessão embutida no ATRIUM, `whatsapp-auth/` por escritório) ou `evolution` (servidor próprio, `WHATSAPP-BAILEYS`); sem modo explícito, URL+ chave definem `evolution` e instalação nova resolve para `local`. QR e instância são gerenciados por rotas administrativas com CSRF.
+- A conexão usa exclusivamente Baileys em modo não-oficial, em um de dois modos resolvidos por `resolveWhatsappMode(secrets)`: `local` (sessão embutida no AttoCRM, `whatsapp-auth/` por escritório) ou `evolution` (servidor próprio, `WHATSAPP-BAILEYS`); sem modo explícito, URL+ chave definem `evolution` e instalação nova resolve para `local`. QR e instância são gerenciados por rotas administrativas com CSRF.
 - No modo local os eventos do socket (conexão, mensagens, status de entrega) são normalizados ao formato do webhook canônico e passam pelo mesmo pipeline de `handleWebhook` (dedup, grupos ignorados, bot); não existe webhook HTTP neste modo e o envio depende de sessão `open` (502 quando desconectada).
 - Troca de modo encerra a sessão local ativa (logout + descarte de credenciais) antes de persistir; a troca para `evolution` não deixa um segundo transporte rodando.
 - Configuração e segredos (modo, URL, chave global, token da instância, segredo de webhook) ficam cifrados em arquivo privado próprio, nunca no estado exposto ao frontend nem em log; as credenciais da sessão local (`whatsapp-auth/`) ficam sob `data/`, fora do static serving.

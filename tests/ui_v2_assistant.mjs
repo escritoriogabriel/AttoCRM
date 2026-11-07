@@ -13,7 +13,7 @@ const [featureSource, presenterSource, portalSource] = await Promise.all([
 ]);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 LEGAL AI WORKSPACE');
+console.log('  AttoCRM — UI V2 LEGAL AI WORKSPACE');
 console.log('===============================================================\n');
 
 assert.equal((portalSource.match(/createAssistantFeature\s*\(/g) || []).length, 1, 'Deve existir uma única Assistant Feature.');

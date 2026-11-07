@@ -3,14 +3,14 @@ import { generateTotp } from '../lib/security.mjs';
 import { postJson, startTestServer } from './helpers.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — MULTI-WORKSPACE COLLECTOR & ZERO-LEAK TEST SUITE    ');
+console.log('  AttoCRM — MULTI-WORKSPACE COLLECTOR & ZERO-LEAK TEST SUITE    ');
 console.log('===============================================================\n');
 
 const frontendOrigin = 'https://app.atrium.example.test';
 // Dedicated local server mode (!CLOUD_MODE)
 const server = await startTestServer({
   env: {
-    ATRIUM_FRONTEND_ORIGINS: frontendOrigin,
+    AttoCRM_FRONTEND_ORIGINS: frontendOrigin,
     ALLOW_SHARED_SIDECAR: 'true'
   }
 });

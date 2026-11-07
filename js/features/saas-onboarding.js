@@ -1,5 +1,5 @@
 /**
- * ATRIUM — SaaS Multi-Tenant Onboarding Feature
+ * AttoCRM — SaaS Multi-Tenant Onboarding Feature
  * 
  * Permite a qualquer advogado ou banca de advocacia criar um novo escritório
  * isolado em segundos diretamente pelo domínio raiz (atrium.adv.br).
@@ -38,7 +38,7 @@ export function createSaasOnboardingFeature(options = {}) {
           <header class="modal-header" style="display:flex; align-items:flex-start; justify-content:space-between; padding:20px 24px; border-bottom:1px solid var(--border);">
             <div>
               <p class="eyebrow" style="margin:0 0 4px; font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--gold);">Novo Escritório</p>
-              <h3 id="saasModalTitle" style="margin:0; font-family:var(--font-serif); font-size:22px; color:var(--text-primary);">Cadastrar Escritório no ATRIUM</h3>
+              <h3 id="saasModalTitle" style="margin:0; font-family:var(--font-serif); font-size:22px; color:var(--text-primary);">Cadastrar Escritório no AttoCRM</h3>
               <p style="margin:4px 0 0; font-size:12px; color:var(--text-secondary);">Crie seu espaço exclusivo com isolamento de dados, OAB e eproc TJRS.</p>
             </div>
             <button class="icon-button" id="btnCloseSaasModal" type="button" aria-label="Fechar modal" style="width:36px; height:36px; display:grid; place-items:center; border-radius:8px; border:1px solid var(--border); background:transparent; color:var(--text-secondary); cursor:pointer;">

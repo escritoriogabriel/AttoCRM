@@ -1,6 +1,6 @@
 # Changelog
 
-As mudanças relevantes do ATRIUM são registradas neste arquivo. O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa versionamento semântico.
+As mudanças relevantes do AttoCRM são registradas neste arquivo. O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa versionamento semântico.
 
 ## [2.1.1] - 2026-09-09
 
@@ -38,8 +38,8 @@ As mudanças relevantes do ATRIUM são registradas neste arquivo. O formato segu
 
 ### Stable
 
-- Primeira versão estável do ATRIUM, com a interface V2 como única experiência oferecida ao usuário.
-- Distribuição Windows de um clique por `ATRIUM.bat`, com diagnóstico e instalação idempotente.
+- Primeira versão estável do AttoCRM, com a interface V2 como única experiência oferecida ao usuário.
+- Distribuição Windows de um clique por `AttoCRM.bat`, com diagnóstico e instalação idempotente.
 
 ### Added
 
@@ -51,7 +51,7 @@ As mudanças relevantes do ATRIUM são registradas neste arquivo. O formato segu
 
 ### Changed
 
-- Identidade pública e labels correntes consolidados como ATRIUM 2.0.0 Stable.
+- Identidade pública e labels correntes consolidados como AttoCRM 2.0.0 Stable.
 - Bootstrap e imagem Docker alinhados a Node.js 24, pnpm 11.19.0 e lockfile congelado.
 - Documentação de instalação, uso, arquitetura, segurança e limitações consolidada para a release.
 - Painéis laterais fecham por clique externo quando não há alterações e pedem confirmação antes de descartar edição pendente.

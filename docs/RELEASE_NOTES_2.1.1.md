@@ -1,6 +1,6 @@
-# ATRIUM 2.1.1 — atualização de primeiro uso e monitoramento
+# AttoCRM 2.1.1 — atualização de primeiro uso e monitoramento
 
-Esta versão reúne as correções feitas durante a revisão prática do ATRIUM por um escritório de advocacia.
+Esta versão reúne as correções feitas durante a revisão prática do AttoCRM por um escritório de advocacia.
 
 ## Para quem está instalando
 
@@ -18,7 +18,7 @@ Esta versão reúne as correções feitas durante a revisão prática do ATRIUM 
 
 ## Limites preservados
 
-O ATRIUM consulta fontes judiciais somente para leitura. Ele não dá ciência, protocola petições nem confirma prazos automaticamente. Tarefas geradas por publicação começam sem prazo fatal e dependem de conferência profissional.
+O AttoCRM consulta fontes judiciais somente para leitura. Ele não dá ciência, protocola petições nem confirma prazos automaticamente. Tarefas geradas por publicação começam sem prazo fatal e dependem de conferência profissional.
 
 O coletor TJRS é um componente local separado. Se ele estiver indisponível, os dados existentes permanecem preservados, mas os recursos que dependem desse coletor não conseguem atualizar o tribunal até o serviço voltar.
 

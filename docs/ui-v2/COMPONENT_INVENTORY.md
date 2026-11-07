@@ -1,4 +1,4 @@
-# ATRIUM UI V2 — Component Inventory
+# AttoCRM UI V2 — Component Inventory
 
 Status: Gate 3 — discovery only
 

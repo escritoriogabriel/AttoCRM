@@ -1,7 +1,7 @@
 /**
- * ATRIUM Sovereign Omni-Collector — End-to-End Server Integration Test
+ * AttoCRM Sovereign Omni-Collector — End-to-End Server Integration Test
  *
- * Boots real ATRIUM HTTP server on random loopback port, authenticates session,
+ * Boots real AttoCRM HTTP server on random loopback port, authenticates session,
  * and exercises live HTTP endpoints for multi-court and legacy routes.
  */
 
@@ -14,7 +14,7 @@ import { postJson, startTestServer } from './helpers.mjs';
 import { formatCnj } from '../lib/judicial/omni/contracts.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM × OMNI-COLLECTOR — SERVER E2E INTEGRATION SUITE');
+console.log('  AttoCRM × OMNI-COLLECTOR — SERVER E2E INTEGRATION SUITE');
 console.log('===============================================================\n');
 
 import { CNJ, omniTestEnv, syntheticCnj } from './fixtures/omni-network.mjs';
@@ -155,7 +155,7 @@ try {
   console.log('  ✓ Descoberta por OAB/UF operacional');
 
   console.log('\n===============================================================');
-  console.log('  E2E DO SERVIDOR ATRIUM × OMNI-COLLECTOR: 100% SUCESSO!');
+  console.log('  E2E DO SERVIDOR AttoCRM × OMNI-COLLECTOR: 100% SUCESSO!');
   console.log('===============================================================\n');
 } finally {
   await instance.stop();

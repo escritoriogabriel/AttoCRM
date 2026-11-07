@@ -19,7 +19,7 @@ const uiV2Directory = path.join(ROOT, 'js/views/ui-v2');
 const uiV2Files = (await readdir(uiV2Directory)).filter(file => file.endsWith('.js'));
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 FINAL PARITY CERTIFICATION');
+console.log('  AttoCRM — UI V2 FINAL PARITY CERTIFICATION');
 console.log('===============================================================\n');
 
 const expectedViews = [...UI_V2_CANONICAL_VIEWS].sort();

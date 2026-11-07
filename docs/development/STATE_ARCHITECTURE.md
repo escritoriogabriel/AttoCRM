@@ -1,12 +1,12 @@
-﻿# ATRIUM — Arquitetura de Persistência e Ciclo de Vida do Estado
+﻿# AttoCRM — Arquitetura de Persistência e Ciclo de Vida do Estado
 
-Este documento estabelece o mapa canônico de persistência, modelo de versionamento, estratégias de migração determinística, classificação de dados e protocolos de recuperação do ATRIUM.
+Este documento estabelece o mapa canônico de persistência, modelo de versionamento, estratégias de migração determinística, classificação de dados e protocolos de recuperação do AttoCRM.
 
 ---
 
 ## 1. Mapa Canônico de Fontes de Estado
 
-O ATRIUM organiza o armazenamento de dados em camadas estritamente isoladas para impedir que a limpeza de caches temporários destrua dados duráveis ou comprometa segredos criptográficos.
+O AttoCRM organiza o armazenamento de dados em camadas estritamente isoladas para impedir que a limpeza de caches temporários destrua dados duráveis ou comprometa segredos criptográficos.
 
 ### A. Dados Duráveis do Usuário (data/app-state.json)
 - **Natureza:** DURABLE / CRITICAL | Schema v7
@@ -96,7 +96,7 @@ O ATRIUM organiza o armazenamento de dados em camadas estritamente isoladas para
 
 ## 2. Versionamento: App Version vs. Schema Version
 
-O ATRIUM desacopla formalmente a versão da aplicação (appVersion) da versão estrutural do banco de dados (schemaVersion):
+O AttoCRM desacopla formalmente a versão da aplicação (appVersion) da versão estrutural do banco de dados (schemaVersion):
 1. **appVersion (Semântica de Produto, ex.: 2.0.0-beta.11)**: Atualizada a cada patch, release ou melhoria visual, sem disparar migrações se o schema permanecer inalterado.
 2. **schemaVersion (Versão Estrutural, CURRENT_SCHEMA_VERSION = 7)**: Incrementada apenas quando a persistência muda, disparando o motor de migrações determinísticas.
 

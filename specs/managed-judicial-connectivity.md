@@ -49,7 +49,7 @@ Estado de sessão é persistido separadamente do Store jurídico; coleta bem-suc
 
 ## Omni-Collector integrado (v2.1-dev)
 
-- O listener do ATRIUM registra `/api/integrations/omni/*`; não exige um daemon adicional. O sidecar TJRS existente mantém prioridade; indisponibilidade permite fallback interno, reutilizando o JSON já lido e seus limites de tamanho.
+- O listener do AttoCRM registra `/api/integrations/omni/*`; não exige um daemon adicional. O sidecar TJRS existente mantém prioridade; indisponibilidade permite fallback interno, reutilizando o JSON já lido e seus limites de tamanho.
 - Status do motor interno significa capacidade local disponível. Provedores permanecem `NOT_VERIFIED` até evidência de consulta; não equivale a autenticação ou certificação live.
 - Preview é dry-run (`persist: false`): não grava Store, snapshots, diffs ou watchlist. O cliente não é inferido.
 - Sync exige sessão, CSRF, revisão atual e igualdade estrita entre CNJ solicitado, processo local e resposta do provedor. Campos manuais de cadastro prevalecem. Repetição do mesmo snapshot mantém a revisão.

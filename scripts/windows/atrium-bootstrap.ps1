@@ -49,7 +49,7 @@ function Get-NodeMajor {
 function Install-OfficialNodeLts([AllowNull()][object]$CurrentMajor = $null) {
     $winget = Get-Command winget -ErrorAction SilentlyContinue
     if (-not $winget) {
-        Stop-WithError 'O Node.js 24 ou superior não foi encontrado e o winget não está disponível. Instale o App Installer da Microsoft Store ou o Node.js LTS oficial em https://nodejs.org/ e execute o ATRIUM novamente.'
+        Stop-WithError 'O Node.js 24 ou superior não foi encontrado e o winget não está disponível. Instale o App Installer da Microsoft Store ou o Node.js LTS oficial em https://nodejs.org/ e execute o AttoCRM novamente.'
     }
 
     $description = if ($null -eq $CurrentMajor) { 'não foi encontrado' } else { "major $CurrentMajor é anterior ao mínimo 24" }
@@ -138,10 +138,10 @@ function Assert-Toolchain([switch]$AllowNodeInstall) {
         $nodeMajor = Get-NodeMajor
     }
     if ($null -eq $nodeMajor) {
-        Stop-WithError 'Node.js não encontrado. O ATRIUM requer Node.js 24 ou superior.'
+        Stop-WithError 'Node.js não encontrado. O AttoCRM requer Node.js 24 ou superior.'
     }
     if ($nodeMajor -lt $RequiredNodeMajor) {
-        Stop-WithError "Node.js $nodeMajor detectado após a tentativa de atualização. O ATRIUM requer Node.js 24 ou superior."
+        Stop-WithError "Node.js $nodeMajor detectado após a tentativa de atualização. O AttoCRM requer Node.js 24 ou superior."
     }
     Write-Ok "Node.js $(& node -p 'process.versions.node') detectado."
 
@@ -157,7 +157,7 @@ function Assert-Toolchain([switch]$AllowNodeInstall) {
         $pnpmVersion = (& corepack pnpm --version 2>$null | Select-Object -First 1)
     }
     if ($pnpmVersion -ne $RequiredPnpm) {
-        Stop-WithError "pnpm $RequiredPnpm não está preparado. Execute ATRIUM.bat --install-only para concluir a instalação."
+        Stop-WithError "pnpm $RequiredPnpm não está preparado. Execute AttoCRM.bat --install-only para concluir a instalação."
     }
     Write-Ok "Corepack $(& corepack --version) detectado."
     Write-Ok "pnpm $RequiredPnpm preparado pelo Corepack."
@@ -190,11 +190,11 @@ function Wait-AtriumHealthy([System.Diagnostics.Process]$ServerProcess, [int]$Ti
     while ([DateTime]::UtcNow -lt $deadline) {
         if ((Get-AtriumServerState) -eq 'atrium') { return $true }
         if ($ServerProcess.HasExited) {
-            Stop-WithError "O processo do ATRIUM terminou antes do health check (código $($ServerProcess.ExitCode))."
+            Stop-WithError "O processo do AttoCRM terminou antes do health check (código $($ServerProcess.ExitCode))."
         }
         Start-Sleep -Milliseconds 500
     }
-    Stop-WithError "O ATRIUM não respondeu em $AtriumHealthUrl dentro de $TimeoutSeconds segundos. Revise a janela do servidor."
+    Stop-WithError "O AttoCRM não respondeu em $AtriumHealthUrl dentro de $TimeoutSeconds segundos. Revise a janela do servidor."
 }
 
 function Start-AtriumServerProcess {
@@ -212,11 +212,11 @@ function Invoke-Doctor {
     Write-Section 'Diagnóstico não destrutivo'
     Assert-RequiredFiles
     Assert-Toolchain
-    if (Test-ChromiumReady) { Write-Ok 'Chromium local do Playwright disponível.' } else { Write-Warn 'Chromium ausente; execute ATRIUM.bat --install-only para prepará-lo.' }
+    if (Test-ChromiumReady) { Write-Ok 'Chromium local do Playwright disponível.' } else { Write-Warn 'Chromium ausente; execute AttoCRM.bat --install-only para prepará-lo.' }
 
     $serverState = Get-AtriumServerState
-    if ($serverState -eq 'atrium') { Write-Ok 'ATRIUM já responde com saúde na porta 4173.' }
-    elseif ($serverState -eq 'free') { Write-Ok 'Porta 4173 disponível para o ATRIUM.' }
+    if ($serverState -eq 'atrium') { Write-Ok 'AttoCRM já responde com saúde na porta 4173.' }
+    elseif ($serverState -eq 'free') { Write-Ok 'Porta 4173 disponível para o AttoCRM.' }
     else { Write-Warn 'A porta 4173 está ocupada por outro serviço. Encerre-o ou configure outra porta manualmente.' }
 
     Write-Host ''
@@ -224,7 +224,7 @@ function Invoke-Doctor {
 }
 
 Write-Host '==============================================================='
-Write-Host '  ATRIUM 2.1.1 — ESCRITÓRIO INTEGRADO'
+Write-Host '  AttoCRM 2.1.1 — ESCRITÓRIO INTEGRADO'
 Write-Host '==============================================================='
 
 if (-not [Environment]::OSVersion.Platform.ToString().StartsWith('Win')) {
@@ -250,7 +250,7 @@ if ($InstallOnly) {
 
 $serverState = Get-AtriumServerState
 if ($serverState -eq 'atrium') {
-    Write-Ok 'O ATRIUM já está em execução. Abrindo o navegador sem iniciar outro servidor.'
+    Write-Ok 'O AttoCRM já está em execução. Abrindo o navegador sem iniciar outro servidor.'
     Start-Process $AtriumUrl
     exit 0
 }
@@ -258,7 +258,7 @@ if ($serverState -eq 'other') {
     Stop-WithError 'A porta 4173 está ocupada por outro serviço. Encerre-o ou use PORT em uma execução manual.'
 }
 
-Write-Section 'Iniciando o ATRIUM'
+Write-Section 'Iniciando o AttoCRM'
 Write-Host 'Os segredos locais ausentes serão gerados pelo servidor sem sobrescrever o arquivo .env.'
 $serverProcess = Start-AtriumServerProcess
 Wait-AtriumHealthy -ServerProcess $serverProcess -TimeoutSeconds 90 | Out-Null

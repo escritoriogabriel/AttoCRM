@@ -11,7 +11,7 @@ const sha256CanonicalText = relativePath => crypto.createHash('sha256')
   .digest('hex');
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 ICONOGRAPHY SOURCE INVENTORY');
+console.log('  AttoCRM — UI V2 ICONOGRAPHY SOURCE INVENTORY');
 console.log('===============================================================\n');
 
 const spritePath = 'assets/icons/atrium-ui-icons.svg';

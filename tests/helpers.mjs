@@ -22,10 +22,10 @@ export async function startTestServer({ env = {}, dataDirectory: requestedDataDi
     env: {
       ...process.env,
       PORT: String(port), HOST: '127.0.0.1', KELLER_DATA_DIR: dataDirectory, JURISFLOW_DATA_DIR: dataDirectory,
-      KELLER_SKIP_COLLECTOR_ENV: 'true', ATRIUM_MOCK_SMTP: 'true',
+      KELLER_SKIP_COLLECTOR_ENV: 'true', AttoCRM_MOCK_SMTP: 'true',
       AUTH_SESSION_SECRET: sessionSecret, AUTH_ENCRYPTION_KEY: encryptionKey,
       COLLECTOR_INGEST_TOKEN: collectorToken, COOKIE_SECURE: 'false', EXTERNAL_CALENDAR_URL: '',
-      ATRIUM_ALLOW_INSECURE_TEST_ENV: 'true',
+      AttoCRM_ALLOW_INSECURE_TEST_ENV: 'true',
       ...env
     },
     stdio: ['ignore', 'pipe', 'pipe']

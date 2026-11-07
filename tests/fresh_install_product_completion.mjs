@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 import { generateTotp } from '../lib/security.mjs';
 import { postJson, startTestServer } from './helpers.mjs';
 
-console.log('\nATRIUM — FRESH INSTALL / PRIMEIRO DIA SINTÉTICO');
+console.log('\nAttoCRM — FRESH INSTALL / PRIMEIRO DIA SINTÉTICO');
 
 const server = await startTestServer();
 const browser = await chromium.launch({ headless: true });

@@ -1,10 +1,10 @@
-# ATRIUM — Inteligência cadastral brasileira
+# AttoCRM — Inteligência cadastral brasileira
 
 Status: **CURRENT**
 
 ## Escopo atual
 
-O ATRIUM oferece consulta cadastral supervisionada para apoiar o preenchimento de Contatos. O backend é a única fronteira de rede e aceita apenas fontes públicas expressamente permitidas. Nenhum resultado altera o Store por conta própria.
+O AttoCRM oferece consulta cadastral supervisionada para apoiar o preenchimento de Contatos. O backend é a única fronteira de rede e aceita apenas fontes públicas expressamente permitidas. Nenhum resultado altera o Store por conta própria.
 
 - CPF: normalização, formatação e validação estrutural local. **Consulta externa de CPF não configurada**; a validação não confirma identidade nem situação cadastral.
 - CNPJ: CNPJ numérico legado e CNPJ alfanumérico conforme o cálculo oficial da Receita Federal; consulta pública pela BrasilAPI.

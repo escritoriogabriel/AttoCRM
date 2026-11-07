@@ -1,4 +1,4 @@
-# ATRIUM — Baseline arquitetural do frontend
+# AttoCRM — Baseline arquitetural do frontend
 
 ## Referências
 

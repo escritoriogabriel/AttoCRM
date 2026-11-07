@@ -13,7 +13,7 @@ const [featureSource, presenterSource, portalSource] = await Promise.all([
 ]);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 DOCUMENT WORKSPACE');
+console.log('  AttoCRM — UI V2 DOCUMENT WORKSPACE');
 console.log('===============================================================\n');
 
 assert.equal((portalSource.match(/createDocumentsFeature\s*\(/g) || []).length, 1, 'Deve existir uma única Documents Feature.');

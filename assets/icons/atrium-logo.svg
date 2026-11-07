@@ -42,9 +42,9 @@
     <circle cx="59" cy="46" r="3.5" fill="url(#goldGrad)"/>
   </g>
 
-  <!-- Tipografia Oficial ATRIUM -->
+  <!-- Tipografia Oficial AttoCRM -->
   <g transform="translate(130, 20)">
-    <text x="0" y="52" font-family="'Playfair Display', Georgia, serif" font-size="52" font-weight="700" letter-spacing="0.08em" fill="#F7F4EE">ATRIUM</text>
+    <text x="0" y="52" font-family="'Playfair Display', Georgia, serif" font-size="52" font-weight="700" letter-spacing="0.08em" fill="#F7F4EE">AttoCRM</text>
     
     <!-- Linhas e Subtítulo -->
     <line x1="0" y1="72" x2="7" y2="72" stroke="url(#goldGrad)" stroke-width="2"/>

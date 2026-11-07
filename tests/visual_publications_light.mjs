@@ -11,7 +11,7 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const ARTIFACTS_DIR = path.join(ROOT, 'artifacts', 'light-publications');
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — TESTE VISUAL: MÓDULO PUBLICAÇÕES (LIGHT THEME)');
+console.log('  AttoCRM — TESTE VISUAL: MÓDULO PUBLICAÇÕES (LIGHT THEME)');
 console.log('===============================================================\n');
 
 await mkdir(ARTIFACTS_DIR, { recursive: true });

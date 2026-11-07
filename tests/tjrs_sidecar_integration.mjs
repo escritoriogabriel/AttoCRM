@@ -13,7 +13,7 @@ import { runStateMigrations } from '../lib/state-migrations.mjs';
 import { postJson, startTestServer } from './helpers.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — CONTRATO DO SIDECAR TJRS');
+console.log('  AttoCRM — CONTRATO DO SIDECAR TJRS');
 console.log('===============================================================\n');
 
 const CNJ = '00000015820998210000';
@@ -205,7 +205,7 @@ await new Promise((resolve, reject) => {
   mockSidecar.listen(0, '127.0.0.1', resolve);
 });
 const sidecarPort = mockSidecar.address().port;
-const appServer = await startTestServer({ env: { ATRIUM_TJRS_SIDECAR_URL: `http://127.0.0.1:${sidecarPort}` } });
+const appServer = await startTestServer({ env: { AttoCRM_TJRS_SIDECAR_URL: `http://127.0.0.1:${sidecarPort}` } });
 try {
   const auth = await setupMaster(appServer.baseUrl);
   const state = runStateMigrations({

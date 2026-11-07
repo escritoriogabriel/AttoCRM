@@ -19,7 +19,7 @@ const [configurationSource, officeSource, systemAdminSource, presenterSource, po
 ]);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 CONFIGURATION + SYSTEM ADMIN');
+console.log('  AttoCRM — UI V2 CONFIGURATION + SYSTEM ADMIN');
 console.log('===============================================================\n');
 
 assert.equal((portalSource.match(/createConfigurationFeature\s*\(/g) || []).length, 1);

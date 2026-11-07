@@ -12,7 +12,7 @@ const [featureSource, presenterSource, portalSource] = await Promise.all([
 ]);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 FINANCIAL OPERATIONS WORKSPACE');
+console.log('  AttoCRM — UI V2 FINANCIAL OPERATIONS WORKSPACE');
 console.log('===============================================================\n');
 
 assert.equal((portalSource.match(/createFinancialFeature\s*\(/g) || []).length, 1, 'Deve existir uma única Financial Feature.');

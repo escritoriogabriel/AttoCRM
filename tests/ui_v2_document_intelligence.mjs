@@ -12,7 +12,7 @@ const [featureSource, serverSource, intelligenceSource] = await Promise.all([
 ]);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 DOCUMENT INTELLIGENCE');
+console.log('  AttoCRM — UI V2 DOCUMENT INTELLIGENCE');
 console.log('===============================================================\n');
 
 assert.match(featureSource, /data-document-action="preview"/);

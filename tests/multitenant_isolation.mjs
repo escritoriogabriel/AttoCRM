@@ -7,7 +7,7 @@ import { TenantManager } from '../lib/tenant/tenant-manager.mjs';
 import { TenantContextRegistry } from '../lib/tenant/tenant-context.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — MULTI-TENANT ISOLATION & SAAS ENGINE TEST SUITE     ');
+console.log('  AttoCRM — MULTI-TENANT ISOLATION & SAAS ENGINE TEST SUITE     ');
 console.log('===============================================================\n');
 
 const testBaseDir = await mkdtemp(path.join(tmpdir(), 'atrium-multitenant-test-'));

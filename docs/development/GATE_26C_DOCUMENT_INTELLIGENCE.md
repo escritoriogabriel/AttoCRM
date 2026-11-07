@@ -2,15 +2,15 @@
 
 ## Decisão operacional
 
-O ATRIUM não incorpora OCR cloud nem baixa modelos durante o uso. Texto UTF-8 é extraído pelo próprio servidor de forma determinística. Imagens usam Tesseract local e PDFs usam Poppler para rasterização seguido de Tesseract, sempre após ação explícita do usuário.
+O AttoCRM não incorpora OCR cloud nem baixa modelos durante o uso. Texto UTF-8 é extraído pelo próprio servidor de forma determinística. Imagens usam Tesseract local e PDFs usam Poppler para rasterização seguido de Tesseract, sempre após ação explícita do usuário.
 
 Não foi adicionada dependência JavaScript pesada: os motores locais são opcionais e ficam sob controle do operador. Se ausentes, o endpoint retorna indisponibilidade clara e o original continua íntegro e baixável.
 
 ## Configuração local opcional
 
-- `ATRIUM_TESSERACT_PATH`: caminho absoluto do executável Tesseract, ou `tesseract` disponível no `PATH`.
-- `ATRIUM_PDFTOPPM_PATH`: caminho absoluto do `pdftoppm`/Poppler, ou `pdftoppm` disponível no `PATH`.
-- `ATRIUM_OCR_LANGUAGES`: identificadores locais do Tesseract, por padrão `por`.
+- `AttoCRM_TESSERACT_PATH`: caminho absoluto do executável Tesseract, ou `tesseract` disponível no `PATH`.
+- `AttoCRM_PDFTOPPM_PATH`: caminho absoluto do `pdftoppm`/Poppler, ou `pdftoppm` disponível no `PATH`.
+- `AttoCRM_OCR_LANGUAGES`: identificadores locais do Tesseract, por padrão `por`.
 
 Os comandos usam execução direta sem shell, argumentos separados, timeout, buffer limitado e diretório temporário privado removido em `finally`. Nenhum arquivo é enviado a serviço externo.
 

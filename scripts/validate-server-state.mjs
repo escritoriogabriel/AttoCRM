@@ -2,7 +2,7 @@ const BASE_URL = 'http://127.0.0.1:4188';
 
 async function main() {
   console.log('='.repeat(80));
-  console.log(' ATRIUM — VALIDAÇÃO SERVERSIDE DE DADOS EPROC E PEÇAS BAIXADAS');
+  console.log(' AttoCRM — VALIDAÇÃO SERVERSIDE DE DADOS EPROC E PEÇAS BAIXADAS');
   console.log('='.repeat(80));
 
   // 1. Login

@@ -27,7 +27,7 @@ const mockConfiguredVisitor = async (page) => {
 };
 
 try {
-  console.log('--- TESTANDO LANDING PAGE DO ATRIUM (UI V2) ---');
+  console.log('--- TESTANDO LANDING PAGE DO AttoCRM (UI V2) ---');
 
   // =========================================================================
   // CENÁRIO 1: DESKTOP DARK (1440x900)

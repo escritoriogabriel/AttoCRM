@@ -12,7 +12,7 @@ import {
 } from './ui_v2_helpers.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const BASELINE = process.env.ATRIUM_G24_BASELINE === '1';
+const BASELINE = process.env.AttoCRM_G24_BASELINE === '1';
 const OUTPUT = path.join(
   ROOT,
   'artifacts',
@@ -73,7 +73,7 @@ async function takeShot(page, filename, hashes) {
 }
 
 console.log('\n===============================================================');
-console.log(`  ATRIUM — UI V2 GLOBAL POLISH ${BASELINE ? 'BASELINE' : 'VISUAL QA'}`);
+console.log(`  AttoCRM — UI V2 GLOBAL POLISH ${BASELINE ? 'BASELINE' : 'VISUAL QA'}`);
 console.log('===============================================================\n');
 
 const session = await startUiV2Session();

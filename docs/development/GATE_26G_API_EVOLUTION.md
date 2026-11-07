@@ -2,7 +2,7 @@
 
 ## Resultado
 
-O ATRIUM continua com as rotas internas canônicas não versionadas. Foi adicionada uma pequena boundary de contrato para metadata autenticada, headers determinísticos e rejeição segura de prefixos de versão desconhecidos. Nenhuma rota existente foi copiada, renomeada ou tornada pública.
+O AttoCRM continua com as rotas internas canônicas não versionadas. Foi adicionada uma pequena boundary de contrato para metadata autenticada, headers determinísticos e rejeição segura de prefixos de versão desconhecidos. Nenhuma rota existente foi copiada, renomeada ou tornada pública.
 
 ## Inventário auditado
 

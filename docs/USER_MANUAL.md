@@ -1,6 +1,6 @@
-# Manual do usuário — ATRIUM 2.1.1
+# Manual do usuário — AttoCRM 2.1.1
 
-O ATRIUM organiza o trabalho do escritório em uma interface V2 responsiva. Este manual descreve os fluxos atuais e os limites de supervisão. Para preparar o ambiente, veja [Instalação](INSTALLATION.md).
+O AttoCRM organiza o trabalho do escritório em uma interface V2 responsiva. Este manual descreve os fluxos atuais e os limites de supervisão. Para preparar o ambiente, veja [Instalação](INSTALLATION.md).
 
 ## Primeiro acesso
 
@@ -32,7 +32,7 @@ Para cadastrar, abra **Contatos → Novo contato**, preencha os dados necessári
 
 No formulário, CPF recebe validação local. CNPJ, CEP e bancos podem consultar provedores públicos. Revise a comparação **atual versus encontrado** e aplique somente os campos desejados. Proveniência e freshness indicam de onde e quando o dado veio.
 
-QSA pode sugerir novos contatos com papel `outro`. Sugestões de duplicidade ou conflito exigem revisão: o ATRIUM não faz merge destrutivo automático nem comprova identidade por semelhança.
+QSA pode sugerir novos contatos com papel `outro`. Sugestões de duplicidade ou conflito exigem revisão: o AttoCRM não faz merge destrutivo automático nem comprova identidade por semelhança.
 
 ## Processos
 
@@ -59,7 +59,7 @@ A caixa de Publicações ocupa o workspace principal. Use a busca e os filtros p
 
 Leitura e tratamento são dimensões diferentes. Abra uma publicação para ver o teor integral em uma superfície ampla. Iniciar análise, marcar como tratada ou descartar registra apenas o trabalho interno.
 
-> **Tratada no ATRIUM não significa ciência judicial.** O sistema não pratica atos no portal.
+> **Tratada no AttoCRM não significa ciência judicial.** O sistema não pratica atos no portal.
 
 ### Criar tarefa a partir da publicação
 
@@ -92,7 +92,7 @@ No acervo, upload e download passam pelo backend. Preview segue política segura
 
 ### OCR e extração
 
-Quando Tesseract e `pdftoppm` estão configurados localmente, o ATRIUM pode executar OCR supervisionado. A extração gera texto derivado e, quando aplicável, PDF derivado. Revise o resultado: OCR pode errar nomes, números e acentos.
+Quando Tesseract e `pdftoppm` estão configurados localmente, o AttoCRM pode executar OCR supervisionado. A extração gera texto derivado e, quando aplicável, PDF derivado. Revise o resultado: OCR pode errar nomes, números e acentos.
 
 ## Busca global
 
@@ -148,7 +148,7 @@ Em **Integrações**, acompanhe DJEN, DataJud, certificado, PJeOffice, TOTP e po
 6. conclua manualmente os desafios apresentados;
 7. confirme que o status da sessão mudou.
 
-Um PFX válido não significa que a sessão esteja autenticada. O ATRIUM não contorna CAPTCHA, 2FA ou confirmação do portal e não executa ciência, assinatura, petição ou protocolo.
+Um PFX válido não significa que a sessão esteja autenticada. O AttoCRM não contorna CAPTCHA, 2FA ou confirmação do portal e não executa ciência, assinatura, petição ou protocolo.
 
 ## Notificações
 
@@ -192,8 +192,8 @@ Use o botão de tema na barra superior. A preferência é apenas visual e local 
 
 ## Problemas comuns
 
-- **ATRIUM não abre:** execute `ATRIUM.bat --doctor` e confira Node 24/Corepack.
-- **Porta ocupada:** se outro ATRIUM responde, o launcher apenas o abre; para outro serviço, encerre-o ou use porta manual.
+- **AttoCRM não abre:** execute `AttoCRM.bat --doctor` e confira Node 24/Corepack.
+- **Porta ocupada:** se outro AttoCRM responde, o launcher apenas o abre; para outro serviço, encerre-o ou use porta manual.
 - **Dados não aparecem:** confira `JURISFLOW_DATA_DIR`, usuário e ambiente antes de restaurar qualquer arquivo.
 - **Integração judicial pede ação:** abra a sessão assistida e conclua login/TOTP/CAPTCHA manualmente.
 - **DataJud não encontrou:** o dado base do DJEN é preservado; não invente complementos.

@@ -1,8 +1,8 @@
-# ATRIUM — Managed Judicial Connectivity
+# AttoCRM — Managed Judicial Connectivity
 
 ## Escopo atual
 
-O ATRIUM mantém uma camada local e supervisionada de conectividade judicial para leitura de acervo, movimentações e publicações. Ela reutiliza o cofre judicial cifrado, o `JudicialSessionManager`, os perfis persistentes do Chromium, os adapters de autenticação e o coletor existente.
+O AttoCRM mantém uma camada local e supervisionada de conectividade judicial para leitura de acervo, movimentações e publicações. Ela reutiliza o cofre judicial cifrado, o `JudicialSessionManager`, os perfis persistentes do Chromium, os adapters de autenticação e o coletor existente.
 
 O fluxo operacional é:
 
@@ -60,11 +60,11 @@ O CI não usa credencial real e não acessa portal autenticado externo. A valida
 
 São proibidos: ciência ou confirmação de intimação, assinatura, petição, protocolo, acknowledgment oficial e confirmação automática de prazo.
 
-Publicação tratada no ATRIUM não equivale a ciência judicial. Datas trazidas pela fonte permanecem metadados de origem e nunca viram prazo fatal confirmado sem ação humana.
+Publicação tratada no AttoCRM não equivale a ciência judicial. Datas trazidas pela fonte permanecem metadados de origem e nunca viram prazo fatal confirmado sem ação humana.
 
 ## Matching explicável
 
-O matching usa implementação própria no stack ATRIUM. Uma sugestão contém `caseId`, `reason`, `source` e `confidence`.
+O matching usa implementação própria no stack AttoCRM. Uma sugestão contém `caseId`, `reason`, `source` e `confidence`.
 
 - CNJ exato: confiança máxima;
 - referência externa exata: confiança alta;

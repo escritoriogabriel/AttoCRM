@@ -13,7 +13,7 @@ const [featureSource, presenterSource, portalSource] = await Promise.all([
 ]);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 SYSTEM MONITORING WORKSPACE');
+console.log('  AttoCRM — UI V2 SYSTEM MONITORING WORKSPACE');
 console.log('===============================================================\n');
 
 assert.equal((portalSource.match(/createMonitoringFeature\s*\(/g) || []).length, 1);

@@ -16,7 +16,7 @@ const [featureSource, portalSource] = await Promise.all([
 ]);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — SUÍTE DA FEATURE MODULAR DE AGENDA INTEGRADA');
+console.log('  AttoCRM — SUÍTE DA FEATURE MODULAR DE AGENDA INTEGRADA');
 console.log('===============================================================\n');
 
 assert.doesNotMatch(featureSource, /from\s+['"][^'"]*portal\.js['"]/, 'Agenda não pode importar portal.js.');

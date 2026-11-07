@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — MULTI-TENANT HTTP E2E ENDPOINTS TEST SUITE         ');
+console.log('  AttoCRM — MULTI-TENANT HTTP E2E ENDPOINTS TEST SUITE         ');
 console.log('===============================================================\n');
 
 const __filename = fileURLToPath(import.meta.url);
@@ -31,7 +31,7 @@ async function waitForServer(url, timeoutMs = 15000) {
 }
 
 try {
-  console.log(`[Setup] Inicializando servidor ATRIUM isolado na porta ${testPort}...`);
+  console.log(`[Setup] Inicializando servidor AttoCRM isolado na porta ${testPort}...`);
   serverProcess = spawn(process.execPath, ['server.mjs'], {
     cwd: ROOT,
     env: {

@@ -17,7 +17,7 @@ const fn = new Function('module', 'exports', 'globalThis', 'self', officeDataCon
 fn(mod, mod.exports, globalThis, globalThis);
 const officeData = mod.exports;
 
-console.log('=== TESTES DE VALIDAÇÃO: ATRIUM SENDA (OPEN SOURCE) ===\n');
+console.log('=== TESTES DE VALIDAÇÃO: AttoCRM SENDA (OPEN SOURCE) ===\n');
 
 // 1. Validar Papéis de Contatos e Funil de Origens
 console.log('1. Validando papéis de contatos e origens de captação...');
@@ -146,5 +146,5 @@ financialStatuses.forEach(st => {
 console.log('✓ Mapa de status financeiro com "repassado" como status final validado.');
 
 console.log('\n=============================================================');
-console.log('✓ TODOS OS RECURSOS DO ATRIUM SENDA VALIDADOS COM 100% ÊXITO!');
+console.log('✓ TODOS OS RECURSOS DO AttoCRM SENDA VALIDADOS COM 100% ÊXITO!');
 console.log('=============================================================\n');

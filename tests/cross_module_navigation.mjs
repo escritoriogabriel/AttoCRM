@@ -2,7 +2,7 @@ import './fixtures/omni-network.mjs';
 import assert from 'node:assert/strict';
 import { prepareUiV2Page, startUiV2Session, switchUiV2View } from './ui_v2_helpers.mjs';
 
-console.log('\nATRIUM — NAVEGAÇÃO CANÔNICA ENTRE MÓDULOS');
+console.log('\nAttoCRM — NAVEGAÇÃO CANÔNICA ENTRE MÓDULOS');
 const session = await startUiV2Session();
 try {
   const context = await session.createContext({ viewport: { width: 1440, height: 900 } });

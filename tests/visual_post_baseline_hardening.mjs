@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { prepareUiV2LeadsFixture, prepareUiV2Page, startUiV2Session } from './ui_v2_helpers.mjs';
 
-const OUTPUT = process.env.ATRIUM_REVIEW_DIR || path.join(os.tmpdir(), 'atrium-post-baseline-human-review');
+const OUTPUT = process.env.AttoCRM_REVIEW_DIR || path.join(os.tmpdir(), 'atrium-post-baseline-human-review');
 fs.mkdirSync(OUTPUT, { recursive: true });
 const session = await startUiV2Session();
 const hashes = new Set();

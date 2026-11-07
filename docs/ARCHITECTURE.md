@@ -1,4 +1,4 @@
-# Arquitetura do ATRIUM 2.1.1
+# Arquitetura do AttoCRM 2.1.1
 
 Este documento apresenta as autoridades e fronteiras do sistema. Os contratos normativos detalhados estão em [`specs/`](../specs/README.md); em caso de dúvida, código, testes e specs devem convergir antes de uma mudança.
 
@@ -35,7 +35,7 @@ O Store em `js/core/store.js` mantém o estado canônico do frontend, a revisão
 
 ### Backend
 
-`server.mjs` é o runtime canônico iniciado por `pnpm start` e pelo `ATRIUM.bat`. Ele concentra autenticação, autorização, CSRF, persistência, documentos, integrações e orquestração judicial. O launcher não inicia um segundo collector.
+`server.mjs` é o runtime canônico iniciado por `pnpm start` e pelo `AttoCRM.bat`. Ele concentra autenticação, autorização, CSRF, persistência, documentos, integrações e orquestração judicial. O launcher não inicia um segundo collector.
 
 ## Fonte única e concorrência
 

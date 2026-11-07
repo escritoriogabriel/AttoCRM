@@ -17,11 +17,11 @@ assert.equal(pkg.version, '2.1.1');
 assert.equal(pkg.license, 'MIT');
 assert.equal(pkg.packageManager, 'pnpm@11.19.0');
 assert.match(pkg.engines.node, /^>=24/);
-assert.match(pkg.description, /ATRIUM 2\.1/);
+assert.match(pkg.description, /AttoCRM 2\.1/);
 assert.match(server, /let APP_VERSION\s*=\s*'2\.1\.1'/);
 assert.match(server, /pkg\.version\) APP_VERSION = pkg\.version/);
 assert.doesNotMatch(index, /id="uiModeControl"|data-ui-mode=/);
-assert.match(index, /ATRIUM/);
+assert.match(index, /AttoCRM/);
 assert.match(installer, /\[string\]\$ReleaseTag\s*=\s*'v2\.1\.1'/);
 assert.match(installer, /\$Repository\s*=\s*'ricarossetto\/Atrium-Senda'/);
 assert.match(installer, /archive\/refs\/tags\/\$ReleaseTag\.zip/);
@@ -29,7 +29,7 @@ assert.match(installer, /archive\/refs\/heads\/\$SourceRef\.zip/);
 assert.doesNotMatch(installer, /\$PSScriptRoot|\bexit\b/i);
 
 for (const heading of [
-  'O que é o ATRIUM', 'Funcionalidades', 'Descoberta judicial', 'Inteligência cadastral brasileira',
+  'O que é o AttoCRM', 'Funcionalidades', 'Descoberta judicial', 'Inteligência cadastral brasileira',
   'Segurança', 'Instalação rápida no Windows', 'Instalação manual', 'Armazenamento de dados',
   'Backup e restauração', 'Testes e CI', 'Limitações conhecidas', 'Documentação', 'Licença'
 ]) {
@@ -38,7 +38,7 @@ for (const heading of [
 assert.match(readme, /\[!\[Node\.js 24\]/);
 assert.match(readme, /pnpm 11\.19\.0/);
 assert.match(readme, /license-MIT/);
-assert.match(readme, /ATRIUM\.bat/);
+assert.match(readme, /AttoCRM\.bat/);
 assert.doesNotMatch(readme, /\bBeta\b|versão beta/i, 'README público deve apresentar a versão estável.');
 
 const requiredDocs = [
@@ -47,7 +47,7 @@ const requiredDocs = [
 ];
 for (const file of requiredDocs) assert.equal(existsSync(path.join(ROOT, file)), true, `${file} ausente.`);
 assert.match(read('docs/CHANGELOG.md'), /## \[2\.1\.1\] - 2026-09-09/);
-assert.match(read('docs/RELEASE_NOTES_2.1.1.md'), /^# ATRIUM 2\.1\.1 — atualização de primeiro uso e monitoramento/m);
+assert.match(read('docs/RELEASE_NOTES_2.1.1.md'), /^# AttoCRM 2\.1\.1 — atualização de primeiro uso e monitoramento/m);
 assert.match(read('.github/SECURITY.md'), /Divulgação responsável/);
 
 const markdownFiles = ['README.md', ...requiredDocs];

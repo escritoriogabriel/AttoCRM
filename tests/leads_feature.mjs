@@ -9,7 +9,7 @@ import { isoDate } from '../js/core/store.js';
 import { postJson, startTestServer } from './helpers.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — CARACTERIZAÇÃO DA FEATURE DE LEADS / CRM');
+console.log('  AttoCRM — CARACTERIZAÇÃO DA FEATURE DE LEADS / CRM');
 console.log('===============================================================\n');
 
 const visualArtifactsDir = fileURLToPath(new URL('../artifacts/leads-feature/', import.meta.url));

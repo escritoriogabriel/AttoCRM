@@ -1,6 +1,6 @@
 const ICON_SPRITE_PATH = 'assets/icons/atrium-ui-icons.svg';
 
-export const ATRIUM_ICON_NAMES = Object.freeze([
+export const AttoCRM_ICON_NAMES = Object.freeze([
   'dashboard', 'processes', 'publications', 'tasks', 'agenda', 'contacts', 'leads',
   'financial', 'documents', 'assistant', 'prompts', 'monitoring', 'integrations',
   'configuration', 'importer', 'audit', 'links', 'menu', 'sidebar-collapse', 'search',
@@ -12,7 +12,7 @@ export const ATRIUM_ICON_NAMES = Object.freeze([
   'disconnected', 'conflict'
 ]);
 
-const ICON_NAME_SET = new Set(ATRIUM_ICON_NAMES);
+const ICON_NAME_SET = new Set(AttoCRM_ICON_NAMES);
 
 function escapeAttribute(value) {
   return String(value ?? '')

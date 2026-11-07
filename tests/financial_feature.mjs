@@ -8,7 +8,7 @@ import { createFinancialFeature } from '../js/features/financial.js';
 import { postJson, startTestServer } from './helpers.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — CARACTERIZAÇÃO DA FEATURE FINANCEIRO / RPV');
+console.log('  AttoCRM — CARACTERIZAÇÃO DA FEATURE FINANCEIRO / RPV');
 console.log('===============================================================\n');
 
 const visualArtifactsDir = fileURLToPath(new URL('../artifacts/financial-feature/', import.meta.url));

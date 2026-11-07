@@ -4,7 +4,7 @@ Status: **CURRENT — fundação em implantação incremental**
 
 ## Purpose
 
-Permitir que vários escritórios usem a mesma implantação do ATRIUM sem compartilhar dados, usuários, documentos ou segredos.
+Permitir que vários escritórios usem a mesma implantação do AttoCRM sem compartilhar dados, usuários, documentos ou segredos.
 
 ## Canonical authority
 
@@ -19,9 +19,9 @@ Permitir que vários escritórios usem a mesma implantação do ATRIUM sem compa
 - Uma revisão de estado só pode concorrer com revisões do mesmo escritório.
 - O cadastro adicional de escritório exige MFA. O primeiro acesso local preserva a política legada de MFA opcional; a política cloud precisa ser consolidada antes da abertura pública.
 - Em cloud, segredos, token de bootstrap, cookies seguros e origens do frontend são configuração obrigatória; o servidor falha antes de abrir a porta se estiverem ausentes.
-- O autosserviço de novos escritórios em cloud só é exposto quando `ATRIUM_PUBLIC_SIGNUP=true`.
-- O backend aceita CORS com credenciais somente para origens exatas configuradas em `ATRIUM_FRONTEND_ORIGINS`.
-- O frontend hospedado recebe a origem da API por `ATRIUM_CONFIG.apiBaseUrl`; instalações locais mantêm mesma origem.
+- O autosserviço de novos escritórios em cloud só é exposto quando `AttoCRM_PUBLIC_SIGNUP=true`.
+- O backend aceita CORS com credenciais somente para origens exatas configuradas em `AttoCRM_FRONTEND_ORIGINS`.
+- O frontend hospedado recebe a origem da API por `AttoCRM_CONFIG.apiBaseUrl`; instalações locais mantêm mesma origem.
 
 ## Estado local e compatibilidade
 

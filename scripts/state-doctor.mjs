@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * ATRIUM State Doctor — Ferramenta CLI de Diagnóstico e Manutenção de Estado
+ * AttoCRM State Doctor — Ferramenta CLI de Diagnóstico e Manutenção de Estado
  *
  * Uso:
  *   node scripts/state-doctor.mjs status        — Exibe metadados de versão, schema, backups e integridade.
@@ -71,7 +71,7 @@ async function decryptEnvelope(envelope) {
 }
 
 async function cmdStatus() {
-  console.log('\n🔍 ATRIUM STATE DOCTOR — STATUS\n');
+  console.log('\n🔍 AttoCRM STATE DOCTOR — STATUS\n');
   hr();
 
   const fileExists = existsSync(APP_STATE_FILE);
@@ -114,7 +114,7 @@ async function cmdStatus() {
     if (foundVer < CURRENT_SCHEMA_VERSION) {
       console.log(`\n⚠️  Migração pendente: v${foundVer} → v${CURRENT_SCHEMA_VERSION}`);
     } else if (foundVer > CURRENT_SCHEMA_VERSION) {
-      console.log(`\n❌ FUTURE SCHEMA: v${foundVer} > v${CURRENT_SCHEMA_VERSION}. Atualize o ATRIUM.`);
+      console.log(`\n❌ FUTURE SCHEMA: v${foundVer} > v${CURRENT_SCHEMA_VERSION}. Atualize o AttoCRM.`);
     } else {
       console.log(`\n✅ Schema atual (v${CURRENT_SCHEMA_VERSION}) — sem migrações pendentes.`);
     }
@@ -146,7 +146,7 @@ async function cmdStatus() {
 }
 
 async function cmdValidate() {
-  console.log('\n🔍 ATRIUM STATE DOCTOR — VALIDATE\n');
+  console.log('\n🔍 AttoCRM STATE DOCTOR — VALIDATE\n');
   hr();
 
   if (!existsSync(APP_STATE_FILE)) {
@@ -177,7 +177,7 @@ async function cmdValidate() {
 }
 
 async function cmdBackup() {
-  console.log('\n🔒 ATRIUM STATE DOCTOR — BACKUP\n');
+  console.log('\n🔒 AttoCRM STATE DOCTOR — BACKUP\n');
   hr();
 
   if (!existsSync(APP_STATE_FILE)) {
@@ -195,7 +195,7 @@ async function cmdBackup() {
 }
 
 async function cmdMigrate() {
-  console.log('\n🔄 ATRIUM STATE DOCTOR — MIGRATE\n');
+  console.log('\n🔄 AttoCRM STATE DOCTOR — MIGRATE\n');
   hr();
 
   if (!existsSync(APP_STATE_FILE)) {
@@ -241,7 +241,7 @@ async function cmdMigrate() {
 }
 
 async function cmdListProfiles() {
-  console.log('\n🏛️ ATRIUM STATE DOCTOR — LIST PROFILES\n');
+  console.log('\n🏛️ AttoCRM STATE DOCTOR — LIST PROFILES\n');
   hr();
 
   const profilesDir = path.join(DATA_DIR, 'browser-profiles');

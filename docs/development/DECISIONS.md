@@ -1,4 +1,4 @@
-# ATRIUM — Registro de decisões arquiteturais
+# AttoCRM — Registro de decisões arquiteturais
 
 ## 2026-09-01 — Baseline de maturidade consolidado sem novo Gate
 
@@ -60,7 +60,7 @@
 
 ## 2026-08-29 — Neutralidade de marca
 
-- **Decisão**: UI, documentação, estado novo e fixtures usam nomenclatura própria e neutra do ATRIUM. Identificadores históricos só permanecem na camada mínima de compatibilidade auditada.
+- **Decisão**: UI, documentação, estado novo e fixtures usam nomenclatura própria e neutra do AttoCRM. Identificadores históricos só permanecem na camada mínima de compatibilidade auditada.
 - **Consequência**: não são feitas substituições globais nem reescrita de histórico.
 
 ## 2026-08-29 — E-mail manual e backend canônico

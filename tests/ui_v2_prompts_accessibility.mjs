@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { prepareUiV2Page, prepareUiV2PromptsFixture, startUiV2Session } from './ui_v2_helpers.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 PROMPTS ACCESSIBILITY & RESPONSIVE');
+console.log('  AttoCRM — UI V2 PROMPTS ACCESSIBILITY & RESPONSIVE');
 console.log('===============================================================\n');
 
 const session = await startUiV2Session();

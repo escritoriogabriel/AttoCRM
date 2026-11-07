@@ -10,7 +10,7 @@ import {
 import { RegistryService } from '../lib/registry/registry-service.mjs';
 import { postJson, startTestServer } from './helpers.mjs';
 
-console.log('\nATRIUM — INTELIGÊNCIA CADASTRAL BRASILEIRA');
+console.log('\nAttoCRM — INTELIGÊNCIA CADASTRAL BRASILEIRA');
 
 assert.equal(isValidCpf('111.444.777-35'), true);
 assert.equal(isValidCpf('111.444.777-34'), false);

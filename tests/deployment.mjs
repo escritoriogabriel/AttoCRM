@@ -33,7 +33,7 @@ async function runDeploymentTests() {
       AUTH_SESSION_SECRET: '',
       AUTH_ENCRYPTION_KEY: '',
       SETUP_BOOTSTRAP_TOKEN: '',
-      ATRIUM_FRONTEND_ORIGINS: '',
+      AttoCRM_FRONTEND_ORIGINS: '',
       COOKIE_SECURE: 'false',
       KELLER_SKIP_COLLECTOR_ENV: 'true'
     },
@@ -73,8 +73,8 @@ async function runDeploymentTests() {
       AUTH_ENCRYPTION_KEY: encryptionKey,
       COLLECTOR_INGEST_TOKEN: collectorToken,
       SETUP_BOOTSTRAP_TOKEN: bootstrapToken,
-      ATRIUM_FRONTEND_ORIGINS: 'https://app.atrium.example.test',
-      ATRIUM_PUBLIC_SIGNUP: 'false'
+      AttoCRM_FRONTEND_ORIGINS: 'https://app.atrium.example.test',
+      AttoCRM_PUBLIC_SIGNUP: 'false'
     },
     stdio: ['ignore', 'pipe', 'pipe']
   });

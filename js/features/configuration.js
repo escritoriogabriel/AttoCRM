@@ -45,7 +45,7 @@ const FIELDS_BY_SECTION = {
     { name: 'publicationResponsible', label: 'Responsável pelas publicações', full: true },
     { name: 'leaderLawyer', label: 'Advogado coordenador da área', type: 'select', options: [{ value: '', label: 'A definir' }, { value: 'Advogado Titular', label: 'Advogado Titular' }, { value: 'Sócio Responsável', label: 'Sócio Responsável' }, { value: 'Controladoria Jurídica', label: 'Controladoria Jurídica' }] },
     { name: 'autoAssign', label: 'Distribuição automática de publicações', type: 'select', options: [{ value: 'sim', label: 'Sim — vincular publicações da área ao responsável' }, { value: 'nao', label: 'Não — passar por triagem manual' }] },
-    { name: 'color', label: 'Cor identificadora da área', type: 'select', options: [{ value: 'gold', label: 'Dourado ATRIUM' }, { value: 'blue', label: 'Azul Petróleo' }, { value: 'emerald', label: 'Verde Esmeralda' }, { value: 'burgundy', label: 'Bordô / Vinho' }, { value: 'indigo', label: 'Índigo Profundo' }] },
+    { name: 'color', label: 'Cor identificadora da área', type: 'select', options: [{ value: 'gold', label: 'Dourado AttoCRM' }, { value: 'blue', label: 'Azul Petróleo' }, { value: 'emerald', label: 'Verde Esmeralda' }, { value: 'burgundy', label: 'Bordô / Vinho' }, { value: 'indigo', label: 'Índigo Profundo' }] },
     { name: 'description', label: 'Diretrizes e escopo da área', type: 'textarea', full: true, placeholder: 'Descreva a abrangência jurídica e regras desta especialidade…' }
   ],
   actionTypes: [
@@ -133,7 +133,7 @@ function getDirectSetupTarget(name) {
     return {
       type: 'gemini',
       badge: 'Google Gemini Flash IA',
-      description: 'Configure sua Gemini API Key gratuita e ative a assistência jurídica inteligente do ATRIUM.',
+      description: 'Configure sua Gemini API Key gratuita e ative a assistência jurídica inteligente do AttoCRM.',
       actionLabel: 'Configurar Chave da IA'
     };
   }
@@ -789,7 +789,7 @@ export function createConfigurationFeature({
 
 function registryConfigurationShell() {
   return `<section class="registry-config-workspace" aria-labelledby="registryConfigHeading">
-    <header><div><span>INTELIGÊNCIA CADASTRAL</span><h3 id="registryConfigHeading">Fontes e política de uso</h3><p>Consultas públicas passam pelo backend do ATRIUM e exigem revisão antes de alterar um contato.</p></div><button type="button" class="v2-button is-secondary" data-registry-config-action="status">Atualizar estado</button></header>
+    <header><div><span>INTELIGÊNCIA CADASTRAL</span><h3 id="registryConfigHeading">Fontes e política de uso</h3><p>Consultas públicas passam pelo backend do AttoCRM e exigem revisão antes de alterar um contato.</p></div><button type="button" class="v2-button is-secondary" data-registry-config-action="status">Atualizar estado</button></header>
     <div class="registry-provider-grid" id="registryProviderStatus" aria-live="polite"></div>
     <section class="registry-cpf-validation"><div><span>VALIDAÇÃO DOCUMENTAL</span><h4>Validar CPF</h4><p>Confere localmente o formato e os dígitos verificadores, sem transmitir o documento.</p></div><form data-registry-cpf-form><label for="registryCpfQuery">CPF</label><div><input id="registryCpfQuery" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00"><button type="submit" class="v2-button is-primary">Validar CPF</button></div></form><div id="registryCpfResult" aria-live="polite"></div></section>
     <section class="registry-bank-directory"><div><span>DIRETÓRIO BANCÁRIO</span><h4>Normalizar instituição</h4><p>Busca por código, ISPB ou nome em diretório público cacheado.</p></div><form data-registry-bank-form><label for="registryBankQuery">Banco</label><div><input id="registryBankQuery" type="search" placeholder="Ex.: 001, ISPB ou nome"><button type="submit" class="v2-button is-primary" data-registry-config-action="banks">Buscar banco</button></div></form><div class="registry-bank-results" id="registryBankResults" aria-live="polite"></div></section>

@@ -1,10 +1,10 @@
 ﻿@echo off
 chcp 65001 > nul
-title ATRIUM — Agente Coletor Judicial
+title AttoCRM — Agente Coletor Judicial
 cls
 
 echo ===============================================================
-echo   ATRIUM — AGENTE COLETOR JUDICIAL (A1 + TRIBUNAIS)
+echo   AttoCRM — AGENTE COLETOR JUDICIAL (A1 + TRIBUNAIS)
 echo ===============================================================
 echo.
 echo Verificando ambiente de execução...

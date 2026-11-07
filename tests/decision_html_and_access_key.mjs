@@ -7,7 +7,7 @@ import { refreshMonitoredTjrsProcesses } from '../lib/judicial/tjrs-monitoring.m
 import { createTjrsSidecarHttpHandler } from '../lib/http/tjrs-sidecar-routes.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — HTML JUDICIAL, CHAVE DE ACESSO E CADERNO EM PDF');
+console.log('  AttoCRM — HTML JUDICIAL, CHAVE DE ACESSO E CADERNO EM PDF');
 console.log('===============================================================\n');
 
 const CNJ = '50012345620268210001';

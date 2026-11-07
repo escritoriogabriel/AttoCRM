@@ -11,7 +11,7 @@ await rm(OUTPUT, { recursive: true, force: true });
 await mkdir(OUTPUT, { recursive: true });
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 FULL-TEXT SEARCH VISUAL QA');
+console.log('  AttoCRM — UI V2 FULL-TEXT SEARCH VISUAL QA');
 console.log('===============================================================\n');
 
 const scenarios = [

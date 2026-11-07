@@ -24,7 +24,7 @@ const [featureSource, portalSource] = await Promise.all([
 ]);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — SUÍTE DA FEATURE MODULAR DE PUBLICAÇÕES');
+console.log('  AttoCRM — SUÍTE DA FEATURE MODULAR DE PUBLICAÇÕES');
 console.log('===============================================================\n');
 
 assert.doesNotMatch(featureSource, /from\s+['"]\.\.\/\.\.\/portal\.js['"]|from\s+['"]\.\.\/portal\.js['"]/, 'A feature não pode importar portal.js.');

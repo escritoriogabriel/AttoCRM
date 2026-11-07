@@ -67,13 +67,13 @@ As integrações podem apoiar autenticação supervisionada, verificação de sa
 Baixe o código ou uma release, extraia-o para uma pasta local e execute:
 
 ```powershell
-ATRIUM.bat
+AttoCRM.bat
 ```
 
 O inicializador verifica Node.js 24+, Corepack, pnpm e Chromium e abre `http://127.0.0.1:4173`. Para executar um diagnóstico sem alterar dados:
 
 ```powershell
-ATRIUM.bat --doctor
+AttoCRM.bat --doctor
 ```
 
 

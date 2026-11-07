@@ -347,7 +347,7 @@ export async function prepareUiV2LinksFixture(page, { links = UI_V2_LINKS_FIXTUR
 }
 
 export const UI_V2_CONFIGURATION_ADMIN_DIAGNOSTIC = Object.freeze({
-  app: Object.freeze({ name: 'ATRIUM Sintético', version: '2.0.0', uptimeSeconds: 1260, nodeVersion: '24.0.0', platform: 'synthetic', arch: 'x64', cloudMode: false }),
+  app: Object.freeze({ name: 'AttoCRM Sintético', version: '2.0.0', uptimeSeconds: 1260, nodeVersion: '24.0.0', platform: 'synthetic', arch: 'x64', cloudMode: false }),
   storage: Object.freeze({ type: 'Estado cifrado local', records: Object.freeze({ contacts: 12, processes: 8, tasks: 19, intimations: 31 }), sizeBytes: 16384 }),
   security: Object.freeze({ encryption: 'AES-256-GCM', twoFactor: 'TOTP RFC 6238', totalUsers: 4 }),
   integrations: Object.freeze({

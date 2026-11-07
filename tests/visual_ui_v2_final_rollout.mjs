@@ -88,7 +88,7 @@ async function openCanonicalView(page, view) {
 }
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 FINAL ROLLOUT VISUAL QA');
+console.log('  AttoCRM — UI V2 FINAL ROLLOUT VISUAL QA');
 console.log('===============================================================\n');
 
 const session = await startUiV2Session();

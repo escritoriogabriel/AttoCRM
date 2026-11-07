@@ -12,7 +12,7 @@ const [featureSource, presenterSource, portalSource] = await Promise.all([
 ]);
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — UI V2 CONTACTS RELATIONSHIP WORKSPACE');
+console.log('  AttoCRM — UI V2 CONTACTS RELATIONSHIP WORKSPACE');
 console.log('===============================================================\n');
 
 assert.match(featureSource, /export function createContactsFeature/);

@@ -12,7 +12,7 @@ import {
 } from '../lib/dav/dav-integration-service.mjs';
 
 console.log('\n===============================================================');
-console.log('  ATRIUM — DAV INTEGRATION FOUNDATION');
+console.log('  AttoCRM — DAV INTEGRATION FOUNDATION');
 console.log('===============================================================\n');
 
 assert.deepEqual(DAV_INTEGRATION_TYPES, ['webdav', 'caldav', 'carddav']);
