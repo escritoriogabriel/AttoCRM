@@ -1,0 +1,13 @@
+{
+  "functions": {
+    "server.mjs": {
+      "includeFiles": [
+        "index.html",
+        "favicon.ico",
+        "css/**",
+        "js/**",
+        "assets/**"
+      ]
+    }
+  }
+}
