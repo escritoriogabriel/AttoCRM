@@ -465,6 +465,10 @@ async function ensureRuntimeSecrets(file, { cloudMode = false } = {}) {
     }
   }
   if (!generated.length) return;
+  if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_VERSION || process.env.NOW_BUILDER) {
+    console.warn('[AttoCRM] Ambiente serverless detectado; segredos gerados permanecem apenas na memória. Configure as variáveis de ambiente para persistência entre invocações.');
+    return;
+  }
   const preamble = existsSync(file) ? '\n' : '# Segredos locais gerados automaticamente. Nunca envie este arquivo ao GitHub.\n';
   await appendFile(file, `${preamble}${generated.join('\n')}\n`, { encoding: 'utf8', mode: 0o600 });
 }
