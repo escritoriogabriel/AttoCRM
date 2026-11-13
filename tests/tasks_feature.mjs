@@ -353,17 +353,21 @@ try {
   await page.locator('#kanbanBoard [data-task-id="task-characterization"]').click();
   await page.click('#btnDirectCompleteTask');
   await page.locator('#modalBackdrop').waitFor({ state: 'hidden' });
+  await page.waitForFunction(() => window.Atrium?.Store?.state?.tasks?.some(task => task.id === 'task-characterization' && task.status === 'concluida' && task.completedAt));
   let completion = await page.evaluate(() => window.Atrium.Store.state.tasks.find(task => task.id === 'task-characterization'));
   assert.equal(completion.status, 'concluida');
   assert.ok(Date.parse(completion.completedAt));
+  await page.waitForFunction(() => window.Atrium?.Store?.state?.audit?.some(item => item.action === 'Tarefa concluída'));
   assert.equal(await page.evaluate(() => window.Atrium.Store.state.audit.some(item => item.action === 'Tarefa concluída')), true);
 
   await page.locator('#kanbanBoard [data-column="concluida"] [data-task-id="task-characterization"]').click();
   await page.click('#btnDirectReopenTask');
   await page.locator('#modalBackdrop').waitFor({ state: 'hidden' });
+  await page.waitForFunction(() => window.Atrium?.Store?.state?.tasks?.some(task => task.id === 'task-characterization' && task.status === 'triagem' && !task.completedAt));
   completion = await page.evaluate(() => window.Atrium.Store.state.tasks.find(task => task.id === 'task-characterization'));
   assert.equal(completion.status, 'triagem');
   assert.equal(Object.hasOwn(completion, 'completedAt'), false);
+  await page.waitForFunction(() => window.Atrium?.Store?.state?.audit?.some(item => item.action === 'Tarefa reaberta'));
   assert.equal(await page.evaluate(() => window.Atrium.Store.state.audit.some(item => item.action === 'Tarefa reaberta')), true);
 
   const modalWasHidden = await page.locator('#modalBackdrop').evaluate(element => element.classList.contains('hidden'));
@@ -394,7 +398,10 @@ try {
   await page.evaluate(() => window.Atrium.Store.flush());
   await page.reload({ waitUntil: 'networkidle' });
   await page.locator('#appShell:not(.hidden)').waitFor();
-  await page.evaluate(() => window.Atrium.App.switchView('kanban'));
+  await page.evaluate(() => {
+    document.documentElement.dataset.ui = 'classic';
+    window.Atrium.App.switchView('kanban');
+  });
   await page.locator('#kanbanBoard [data-column="triagem"] [data-task-id="task-characterization"]').waitFor();
   const reloaded = await page.evaluate(() => window.Atrium.Store.state.tasks.find(task => task.id === 'task-characterization'));
   assert.equal(reloaded.status, 'triagem');

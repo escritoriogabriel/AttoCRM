@@ -263,7 +263,6 @@ html[data-theme="light"] #guidedTourBackdrop .tour-brand-light { display: inline
 #guidedTourBackdrop .button.gold:hover {
   background: linear-gradient(135deg, #e8cb7d 0%, #dfbe6a 100%) !important;
   border-color: #c5a046 !important;
-  transform: translateY(-1px);
   box-shadow: 0 6px 18px rgba(212, 175, 55, 0.38);
 }
 html:not([data-theme="light"]) #guidedTourBackdrop .button.gold {
@@ -616,7 +615,6 @@ html:not([data-theme="light"]) #guidedTourBackdrop .button.gold {
   gap: 8px;
 }
 #guidedTourBackdrop .onboarding-theme-card:hover {
-  transform: translateY(-2px);
   border-color: var(--tour-accent-gold);
 }
 #guidedTourBackdrop .onboarding-theme-card.active {

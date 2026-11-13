@@ -233,7 +233,7 @@ try {
   });
   await page.goto(server.baseUrl, { waitUntil: 'networkidle' });
   await page.locator('#appShell:not(.hidden)').waitFor();
-  await page.locator('#systemStatusBar[data-status="saved"]').waitFor({ state: 'attached' });
+  await page.waitForFunction(() => ['ready', 'saved'].includes(document.getElementById('systemStatusBar')?.dataset.status));
   await page.waitForFunction(() => {
     const syncButton = document.getElementById('syncButton');
     const agendaSyncButton = document.getElementById('agendaSyncButton');

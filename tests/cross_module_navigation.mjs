@@ -47,6 +47,11 @@ try {
   await page.locator('#processInspectorBackdrop:not(.hidden)').waitFor();
 
   await page.locator('[data-process-timeline="document:nav-document"]').click();
+  await page.locator('#processDocumentsBackdrop:not(.hidden)').waitFor();
+  assert.equal(await page.locator('[data-doc-card-id="nav-document"]').count(), 1);
+  await page.locator('#processDocumentsBackToProcess').click();
+  await page.locator('#processInspectorBackdrop:not(.hidden)').waitFor();
+  await page.evaluate(() => window.Atrium.App.openOwnerDocuments('process', 'nav-process', 'nav-document'));
   await page.locator('#view-documents.active').waitFor();
   assert.equal(await page.locator('[data-document-id="nav-document"]').evaluate(element => element.classList.contains('is-search-match')), true);
   await page.locator('[data-document-id="nav-document"] [data-document-action="owner"]').click();

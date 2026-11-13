@@ -44,11 +44,15 @@ Um escritório costuma distribuir informações entre planilhas, mensagens, cale
 
 ## Arquitetura e princípios
 
+### Interface operacional
+
+A interface V2 é a única interface oferecida ao usuário. A camada Classic permanece interna e atende somente a contratos de compatibilidade do código.
+
 ### Local-first
 
 O ambiente local é o modo principal de operação. O escritório controla o diretório de dados, os backups e a disponibilidade do runtime, sem depender de um serviço web para acessar o núcleo da informação.
 
-### Fonte única de verdade
+### Fonte única de verdade:
 
 Entidades e relações são mantidas em um Store canônico. Índices de busca, enriquecimentos e visualizações são derivados e reconstruíveis; não devem criar cópias funcionais concorrentes.
 
@@ -94,7 +98,7 @@ Abra `http://127.0.0.1:4173`, crie o primeiro administrador e configure a identi
 O AttoCRM foi estruturado para reduzir exposição de dados jurídicos sensíveis:
 
 - estado persistido com gravação atômica e proteção criptográfica;
-- backups cifrados com checksum e snapshot de segurança antes da restauração;
+- backups cifrados com checksum SHA-256 e snapshot de segurança antes da restauração;
 - sessões protegidas por cookie HttpOnly/SameSite, CSRF e RBAC;
 - blobs documentais privados, sem publicação como arquivos estáticos;
 - credenciais judiciais, certificados, tokens e chaves de IA fora do Store jurídico do frontend;

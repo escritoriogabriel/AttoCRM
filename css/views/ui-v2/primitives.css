@@ -262,7 +262,7 @@ html[data-ui="v2"] .system-status-bar {
 html[data-ui="v2"] #systemStatusDetail { min-width: 0; overflow-wrap: anywhere; }
 html[data-ui="v2"] .system-status-bar[data-status="syncing"] .system-status-icon svg,
 html[data-ui="v2"] #syncButton[aria-busy="true"] svg {
-  animation: v2-sync-spin 1s linear infinite;
+  animation: v2-sync-spin 1s linear 1;
   transform-origin: center;
   overflow: visible;
 }
@@ -292,13 +292,13 @@ html[data-ui="v2"] .system-status-progress-fill {
   background: linear-gradient(
     90deg,
     var(--v2-color-gold) 0%,
-    color-mix(in srgb, var(--v2-color-gold) 60%, #fff) 50%,
+    color-mix(in srgb, var(--v2-color-gold) 60%, var(--v2-color-highlight)) 50%,
     var(--v2-color-gold) 100%
   );
   background-size: 200% 100%;
   border-radius: 999px;
   transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-  animation: v2-progress-shimmer 1.5s infinite linear;
+  animation: v2-progress-shimmer 1.5s 1 linear forwards;
 }
 @keyframes v2-progress-shimmer {
   0% { background-position: 100% 0; }

@@ -29,9 +29,9 @@ assert.match(installer, /archive\/refs\/heads\/\$SourceRef\.zip/);
 assert.doesNotMatch(installer, /\$PSScriptRoot|\bexit\b/i);
 
 for (const heading of [
-  'O que é o AttoCRM', 'Funcionalidades', 'Descoberta judicial', 'Inteligência cadastral brasileira',
-  'Segurança', 'Instalação rápida no Windows', 'Instalação manual', 'Armazenamento de dados',
-  'Backup e restauração', 'Testes e CI', 'Limitações conhecidas', 'Documentação', 'Licença'
+  'O que o AttoCRM resolve', 'Módulos principais', 'Arquitetura e princípios', 'Primeiros passos',
+  'Segurança e governança', 'Inteligência artificial', 'Limitações conhecidas', 'Desenvolvimento e validação',
+  'Estrutura do repositório', 'Documentação', 'Licença'
 ]) {
   assert.match(readme, new RegExp(`^## ${heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm'), `README sem seção ${heading}.`);
 }

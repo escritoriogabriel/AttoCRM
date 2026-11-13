@@ -4202,7 +4202,7 @@ Diretrizes essenciais:
       });
     }
 
-    if (CLOUD_MODE && currentWorkspaceId() !== security.state.defaultWorkspaceId) {
+    if (CLOUD_MODE) {
       if (['/api/integrations/judicial/certificate', '/api/integrations/judicial/reset', '/api/integrations/judicial/connect', '/api/integrations/judicial/a1/sandbox'].includes(url.pathname)) {
         assertAdmin(req, true, JUDICIAL_ADMIN_FORBIDDEN_MESSAGE);
         return json(res, 503, { ok: false, message: 'Operações com certificado digital local e sessões de desktop não estão disponíveis em ambiente de nuvem.' });

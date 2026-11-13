@@ -45,7 +45,7 @@ assert.match(serverLauncherText, /Mantenha esta janela aberta/);
 assert.match(bootstrapText, /Nenhum servidor foi iniciado e nenhum dado foi alterado/i);
 assert.match(bootstrapText, /Nenhum servidor foi iniciado e os dados existentes foram preservados/i);
 
-assert.match(installerText, /\[string\]\$ReleaseTag\s*=\s*'v2\.1\.0'/);
+assert.match(installerText, /\[string\]\$ReleaseTag\s*=\s*'v2\.1\.1'/);
 assert.match(installerText, /\[string\]\$SourceRef\s*=\s*''/);
 assert.match(installerText, /\$Repository\s*=\s*'ricarossetto\/Atrium-Senda'/);
 assert.match(installerText, /archive\/refs\/heads\/\$SourceRef\.zip/);
