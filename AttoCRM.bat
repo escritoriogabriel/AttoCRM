@@ -15,7 +15,7 @@ if not "%~1"=="" if not defined AttoCRM_MODE (
   exit /b 2
 )
 
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\windows\atrium-bootstrap.ps1" %AttoCRM_MODE%
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\windows\attocrm-bootstrap.ps1" %AttoCRM_MODE%
 set "AttoCRM_EXIT=%ERRORLEVEL%"
 
 if not "%AttoCRM_EXIT%"=="0" (

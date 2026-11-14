@@ -14,7 +14,7 @@ console.log('\n===============================================================')
 console.log('  AttoCRM — UI V2 ICONOGRAPHY SOURCE INVENTORY');
 console.log('===============================================================\n');
 
-const spritePath = 'assets/icons/atrium-ui-icons.svg';
+const spritePath = 'assets/icons/attocrm-ui-icons.svg';
 const helperPath = 'js/views/ui-v2/icons.js';
 const cssPath = 'css/views/ui-v2/icons.css';
 for (const relativePath of [spritePath, 'assets/icons/README.md', helperPath, cssPath]) {
@@ -46,7 +46,7 @@ const requiredNames = [
   'chevron-down', 'check', 'warning', 'info'
 ];
 for (const name of requiredNames) {
-  assert.ok(symbolIds.includes(`atrium-icon-${name}`), `Símbolo obrigatório ausente: ${name}.`);
+  assert.ok(symbolIds.includes(`attocrm-icon-${name}`), `Símbolo obrigatório ausente: ${name}.`);
 }
 
 const index = read('index.html');
@@ -62,16 +62,16 @@ assert.equal(navigationButtons.length, 17, 'A sidebar deve declarar exatamente o
 for (const [, view, markup] of navigationButtons) {
   const expectedIcon = expectedNavigation.get(view);
   assert.ok(expectedIcon, `View de navegação inesperada: ${view}.`);
-  assert.match(markup, new RegExp(`href="assets/icons/atrium-ui-icons\\.svg#atrium-icon-${expectedIcon}"`), `${view} deve usar ${expectedIcon}.`);
+  assert.match(markup, new RegExp(`href="assets/icons/attocrm-ui-icons\\.svg#attocrm-icon-${expectedIcon}"`), `${view} deve usar ${expectedIcon}.`);
   assert.doesNotMatch(markup, /<(?:path|circle|rect|line|polyline|polygon)\b/, `${view} não pode duplicar geometria SVG inline.`);
 }
 assert.match(index, /id="view-audit"/, 'A capacidade canônica de auditoria deve permanecer declarada.');
 assert.match(read('js/views/ui-v2/configuration-presenter.js'), /dataset\.viewLink\s*=\s*'audit'/, 'Auditoria deve continuar acessível por Configurações > Sistema.');
-assert.ok(symbolIds.includes('atrium-icon-audit'), 'O ícone semântico de auditoria deve permanecer disponível para a capacidade canônica.');
+assert.ok(symbolIds.includes('attocrm-icon-audit'), 'O ícone semântico de auditoria deve permanecer disponível para a capacidade canônica.');
 
 const menuMarkup = index.match(/<button[^>]*id="menuToggle"[\s\S]*?<\/button>/)?.[0] || '';
 assert.match(menuMarkup, /aria-label="Abrir menu"/);
-assert.match(menuMarkup, /#atrium-icon-menu/);
+assert.match(menuMarkup, /#attocrm-icon-menu/);
 assert.doesNotMatch(menuMarkup, /☰/);
 assert.match(index, /href="css\/views\/ui-v2\/icons\.css(?:\?[^\"]+)?"/);
 
@@ -86,8 +86,8 @@ assert.equal(Object.keys(dependencies).some(name => /(?:icon|lucide|fontawesome|
 assert.doesNotMatch(index, /(?:fontawesome|font-awesome|material-icons|material-symbols|unpkg\.com\/.*icon|cdn\.jsdelivr\.net\/.*icon)/i, 'Não pode existir CDN de iconografia.');
 
 const brandHashes = {
-  'assets/icons/atrium-logo.svg': 'f6189a1c64d4f21515ea8231e2676ff5bcdb54ac5f96bf7e79798075d21a9140',
-  'assets/icons/atrium-emblem.svg': '9a3e5e785f6f446a46c0719f8fe6fe4d6ea69e6f45c01204a6535d0fde5f0d23',
+  'assets/icons/attocrm-logo.svg': 'f6189a1c64d4f21515ea8231e2676ff5bcdb54ac5f96bf7e79798075d21a9140',
+  'assets/icons/attocrm-emblem.svg': '9a3e5e785f6f446a46c0719f8fe6fe4d6ea69e6f45c01204a6535d0fde5f0d23',
   'assets/icons/favicon.svg': '379bcf9905c59b682097de70d706c3a65ef2722402a4d6fbd9d0fca3fd66d558'
 };
 for (const [relativePath, expectedHash] of Object.entries(brandHashes)) {

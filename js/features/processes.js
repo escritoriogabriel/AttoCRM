@@ -680,7 +680,7 @@ export function createProcessesFeature({
       if (btn) {
         btn.classList.add('is-syncing');
         btn.setAttribute?.('aria-busy', 'true');
-        btn.innerHTML = `<svg class="atrium-icon" aria-hidden="true" focusable="false" style="animation: v2-sync-spin 1s linear infinite;"><use href="assets/icons/atrium-ui-icons.svg#atrium-icon-refresh"></use></svg><span>Sincronizando eproc...</span>`;
+        btn.innerHTML = `<svg class="attocrm-icon" aria-hidden="true" focusable="false" style="animation: v2-sync-spin 1s linear infinite;"><use href="assets/icons/attocrm-ui-icons.svg#attocrm-icon-refresh"></use></svg><span>Sincronizando eproc...</span>`;
         btn.title = 'Sincronização eproc em andamento — clique para abrir o monitor';
       }
       if (topSyncBtn) {

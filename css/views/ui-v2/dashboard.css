@@ -416,7 +416,7 @@ html[data-ui="v2"] #view-dashboard .dashboard-task-process > :where(strong, span
   gap: 4px;
 }
 
-html[data-ui="v2"] #view-dashboard .dashboard-task-process .atrium-icon {
+html[data-ui="v2"] #view-dashboard .dashboard-task-process .attocrm-icon {
   width: 13px;
   height: 13px;
   flex: 0 0 13px;

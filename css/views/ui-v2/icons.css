@@ -1,4 +1,4 @@
-.atrium-icon,
+.attocrm-icon,
 .v2-local-icon {
   display: inline-block;
   width: 1.125rem;
@@ -10,65 +10,65 @@
   pointer-events: none;
 }
 
-.nav-icon .atrium-icon {
+.nav-icon .attocrm-icon {
   width: 1.1875rem;
   height: 1.1875rem;
   vertical-align: middle;
 }
 
-.btn-svg.atrium-icon,
-.button > .atrium-icon,
-.icon-button > .atrium-icon,
-.external-icon > .atrium-icon {
+.btn-svg.attocrm-icon,
+.button > .attocrm-icon,
+.icon-button > .attocrm-icon,
+.external-icon > .attocrm-icon {
   width: 1.0625rem;
   height: 1.0625rem;
 }
 
-.icon-button > .atrium-icon,
-.sidebar-collapse-btn > .atrium-icon {
+.icon-button > .attocrm-icon,
+.sidebar-collapse-btn > .attocrm-icon {
   display: block;
   margin: auto;
 }
 
-.metric-icon > .atrium-icon,
-.integration-logo > .atrium-icon,
-.tour-icon-box > .atrium-icon {
+.metric-icon > .attocrm-icon,
+.integration-logo > .attocrm-icon,
+.tour-icon-box > .attocrm-icon {
   width: 1.375rem;
   height: 1.375rem;
 }
 
-.dropzone-icon > .atrium-icon {
+.dropzone-icon > .attocrm-icon {
   width: 2.25rem;
   height: 2.25rem;
 }
 
-.ai-spark-icon > .atrium-icon,
-.message-avatar > .atrium-icon,
-.prompts-banner-icon > .atrium-icon {
+.ai-spark-icon > .attocrm-icon,
+.message-avatar > .attocrm-icon,
+.prompts-banner-icon > .attocrm-icon {
   width: 1.25rem;
   height: 1.25rem;
 }
 
-.prompts-banner-icon > .atrium-icon {
+.prompts-banner-icon > .attocrm-icon {
   width: 2rem;
   height: 2rem;
 }
 
-html[data-ui="v2"] .nav-item .atrium-icon,
-html[data-ui="v2"] .icon-button .atrium-icon,
-html[data-ui="v2"] .button .atrium-icon {
+html[data-ui="v2"] .nav-item .attocrm-icon,
+html[data-ui="v2"] .icon-button .attocrm-icon,
+html[data-ui="v2"] .button .attocrm-icon {
   transition: color 160ms ease, transform 160ms ease;
 }
 
-html[data-ui="v2"] .nav-item.active .atrium-icon {
+html[data-ui="v2"] .nav-item.active .attocrm-icon {
   color: currentColor;
 }
 
 html[data-ui="v2"] .sidebar.collapsed .nav-icon,
-html[data-ui="v2"] .sidebar.collapsed .nav-icon .atrium-icon {
+html[data-ui="v2"] .sidebar.collapsed .nav-icon .attocrm-icon {
   margin-inline: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-ui="v2"] .atrium-icon { transition-duration: 1ms !important; }
+  html[data-ui="v2"] .attocrm-icon { transition-duration: 1ms !important; }
 }

@@ -1,8 +1,8 @@
 {
-  "name": "atrium",
+  "name": "attocrm",
   "version": "2.1.1",
   "description": "AttoCRM 2.1 — gestão jurídica local-first para escritórios brasileiros, com dados cifrados, fluxos supervisionados e integrações judiciais em modo de leitura.",
-  "homepage": "https://github.com/ricarossetto/Atrium-Senda#readme",
+  "homepage": "https://github.com/escritoriogabriel/AttoCRM#readme",
   "author": "Ricardo de Luca Rossetto",
   "license": "MIT",
   "type": "module",
@@ -59,7 +59,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/ricarossetto/Atrium-Senda.git"
+    "url": "https://github.com/escritoriogabriel/AttoCRM.git"
   },
   "dependencies": {
     "@whiskeysockets/baileys": "7.0.0-rc14",

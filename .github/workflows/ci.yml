@@ -1,4 +1,4 @@
-name: Atrium CI
+name: AttoCRM CI
 
 on:
   push:
@@ -70,7 +70,7 @@ jobs:
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: atrium-visual-qa-screenshots
+          name: attocrm-visual-qa-screenshots
           path: artifacts/visual-qa/
           retention-days: 14
 

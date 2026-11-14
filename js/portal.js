@@ -1900,7 +1900,7 @@ import { createTasksFeature } from './features/tasks.js';
         const rawMsg = error?.message || '';
         const isNetworkError = /failed to fetch|networkerror|load failed|econnrefused/i.test(rawMsg);
         const message = isNetworkError
-          ? 'Servidor Atrium local inacessível. Verifique se o servidor está ativo.'
+          ? 'Servidor AttoCRM local inacessível. Verifique se o servidor está ativo.'
           : (rawMsg || 'Não foi possível sincronizar.');
         getSystemStatusComponent().setState(/sessão|autent/i.test(message) ? 'reauth' : 'error', message);
         if (!silent) this.toast(message, 'error');

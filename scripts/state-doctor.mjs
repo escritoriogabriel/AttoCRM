@@ -129,7 +129,7 @@ async function cmdStatus() {
   try {
     if (existsSync(MIGRATIONS_DIR)) {
       const files = await readdir(MIGRATIONS_DIR);
-      backupCount = files.filter(f => f.endsWith('.atrium-backup')).length;
+      backupCount = files.filter(f => f.endsWith('.attocrm-backup')).length;
     }
   } catch {}
   console.log(`Backups pré-migração: ${backupCount}`);
@@ -187,7 +187,7 @@ async function cmdBackup() {
 
   await mkdir(MIGRATIONS_DIR, { recursive: true });
   const raw = await readFile(APP_STATE_FILE, 'utf8');
-  const filename = `manual-backup-${new Date().toISOString().replace(/[:.]/g, '-')}.atrium-backup`;
+  const filename = `manual-backup-${new Date().toISOString().replace(/[:.]/g, '-')}.attocrm-backup`;
   const target = path.join(MIGRATIONS_DIR, filename);
   await writeFile(target, raw, 'utf8');
   console.log(`✅ Backup criado: ${target}`);
@@ -216,7 +216,7 @@ async function cmdMigrate() {
 
   // Backup obrigatório
   await mkdir(MIGRATIONS_DIR, { recursive: true });
-  const backupFile = `pre-migration-${new Date().toISOString().replace(/[:.]/g, '-')}.atrium-backup`;
+  const backupFile = `pre-migration-${new Date().toISOString().replace(/[:.]/g, '-')}.attocrm-backup`;
   await writeFile(path.join(MIGRATIONS_DIR, backupFile), JSON.stringify(envelope, null, 2), 'utf8');
   console.log(`📦 Backup pré-migração: ${backupFile}`);
 

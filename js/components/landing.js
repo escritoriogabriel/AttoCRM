@@ -1,5 +1,5 @@
 /**
- * Atrium Official Landing Page Component (UI v2)
+ * AttoCRM Official Landing Page Component (UI v2)
  * Manages theme synchronization, showcase tab switching, FAQ accordions, and auth gate transitions.
  */
 (() => {

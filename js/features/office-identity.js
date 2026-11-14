@@ -122,7 +122,7 @@ export function createOfficeIdentityFeature({
         preview.innerHTML = `<img src="${escapeHtml(tempOfficeLogo)}" alt="Prévia">`;
         removeButton?.classList.remove('hidden');
       } else {
-        preview.innerHTML = `${iconSvg('office', { className: 'nav-svg atrium-icon' })}<span class="office-logo-fallback-copy">Marca do escritório</span>`;
+        preview.innerHTML = `${iconSvg('office', { className: 'nav-svg attocrm-icon' })}<span class="office-logo-fallback-copy">Marca do escritório</span>`;
         removeButton?.classList.add('hidden');
       }
     },

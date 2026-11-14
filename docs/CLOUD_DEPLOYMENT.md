@@ -1,6 +1,6 @@
 # Distribuição e hospedagem do AttoCRM
 
-A distribuição oficial está nas [releases do AttoCRM](https://github.com/ricarossetto/Atrium-Senda/releases). Publicar uma release no GitHub distribui o código e o instalador; isso não comprova a existência de um servidor de produção hospedado.
+A distribuição e o código-fonte do AttoCRM estão no [repositório oficial](https://github.com/escritoriogabriel/AttoCRM). Publicar uma release no GitHub distribui o código e o instalador; isso não comprova a existência de um servidor de produção hospedado.
 
 ## Instalação persistente
 
@@ -16,13 +16,13 @@ Para hospedar dados reais, configure armazenamento persistente, HTTPS, variávei
 
 ## Topologia multi-escritório de baixo custo
 
-O domínio oficial é `atrium.adv.br`. A topologia preparada pelo repositório separa:
+Os domínios de frontend e API são definidos pelo operador conforme DNS e TLS efetivamente configurados. A topologia preparada pelo repositório separa:
 
-- `app.atrium.adv.br`: frontend estático no Cloudflare Pages;
-- `api.atrium.adv.br`: container Node no Railway;
+- `https://app.seu-dominio.com`: frontend estático no Cloudflare Pages;
+- `https://api.seu-dominio.com`: container Node no Railway;
 - `/app/data`: volume persistente do backend, nunca filesystem efêmero.
 
-No Cloudflare Pages, use `pnpm build:cloud-frontend`, defina `AttoCRM_API_BASE_URL=https://api.atrium.adv.br` e publique o diretório `dist`.
+No Cloudflare Pages, use `pnpm build:cloud-frontend`, defina `AttoCRM_API_BASE_URL` com a URL HTTPS real da API e publique o diretório `dist`.
 
 No Railway, implante o `Dockerfile`, crie um volume persistente montado em `/app/data` e configure:
 
@@ -31,7 +31,7 @@ HOST=0.0.0.0
 COOKIE_SECURE=true
 JURISFLOW_CLOUD_MODE=true
 JURISFLOW_DATA_DIR=/app/data
-AttoCRM_FRONTEND_ORIGINS=https://app.atrium.adv.br,https://atrium.adv.br
+AttoCRM_FRONTEND_ORIGINS=https://app.seu-dominio.com,https://seu-dominio.com
 AUTH_SESSION_SECRET=<48 bytes aleatórios em base64url>
 AUTH_ENCRYPTION_KEY=<32 bytes aleatórios em base64>
 SETUP_BOOTSTRAP_TOKEN=<token longo e aleatório>
@@ -40,7 +40,7 @@ COLLECTOR_INGEST_TOKEN=<32 bytes aleatórios em base64url>
 KELLER_SKIP_COLLECTOR_ENV=true
 ```
 
-Mantenha `AttoCRM_PUBLIC_SIGNUP=false` durante a preparação. Troque para `true` somente quando o cadastro público de escritórios puder ser aberto; a tela de login só mostra **Criar escritório** quando essa opção estiver habilitada. Em modo cloud, o backend recusa iniciar se faltarem as chaves, o token de bootstrap, as origens exatas do frontend ou `COOKIE_SECURE=true`.
+Mantenha `AttoCRM_PUBLIC_SIGNUP=false`. A tela de login do AttoCRM não oferece cadastro público. Habilite o endpoint público somente se o operador decidir reabrir essa possibilidade. Em modo cloud, o backend recusa iniciar se faltarem as chaves, o token de bootstrap, as origens exatas do frontend ou `COOKIE_SECURE=true`.
 
 `railway.json` configura o health check público e o container. O volume ainda precisa ser criado no painel do provedor porque ele pertence à infraestrutura da conta. A chave `AUTH_ENCRYPTION_KEY` deve ser guardada fora do Git junto do procedimento de backup.
 

@@ -141,7 +141,7 @@ try {
   assert.equal(sentMsg.to, 'cliente.teste@juris.adv.br', 'Destinatário da mensagem incorreto.');
   assert.equal(sentMsg.from, '"Dr. Advogado Titular" <contato@escritorio.adv.br>', 'Remetente formatado incorreto.');
   assert.equal(sentMsg.subject, 'AttoCRM — Teste de integração de e-mail', 'Assunto do e-mail de teste incorreto.');
-  assert(sentMsg.text.includes('A integração de e-mail do Atrium está funcionando corretamente'), 'Corpo do texto incorreto.');
+  assert(sentMsg.text.includes('A integração de e-mail do AttoCRM está funcionando corretamente'), 'Corpo do texto incorreto.');
 
   // Teste de envio de publicação com número de processo (Assunto dinâmico)
   const pubWithProcess = {

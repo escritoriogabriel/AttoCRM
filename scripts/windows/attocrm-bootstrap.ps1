@@ -8,9 +8,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
-$AtriumRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$AtriumUrl = 'http://127.0.0.1:4173'
-$AtriumHealthUrl = "$AtriumUrl/api/auth/status"
+$AttoCRMRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+$AttoCRMUrl = 'http://127.0.0.1:4173'
+$AttoCRMHealthUrl = "$AttoCRMUrl/api/auth/status"
 $RequiredNodeMajor = 24
 $RequiredPnpm = '11.19.0'
 
@@ -73,12 +73,12 @@ function Install-OfficialNodeLts([AllowNull()][object]$CurrentMajor = $null) {
 }
 
 function Get-DependencyFingerprint {
-    return (Get-FileHash -LiteralPath (Join-Path $AtriumRoot 'pnpm-lock.yaml') -Algorithm SHA256).Hash.ToLowerInvariant()
+    return (Get-FileHash -LiteralPath (Join-Path $AttoCRMRoot 'pnpm-lock.yaml') -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 
 function Test-DependenciesReady {
-    $modulesManifest = Join-Path $AtriumRoot 'node_modules\.modules.yaml'
-    $installStamp = Join-Path $AtriumRoot 'node_modules\.atrium-install.json'
+    $modulesManifest = Join-Path $AttoCRMRoot 'node_modules\.modules.yaml'
+    $installStamp = Join-Path $AttoCRMRoot 'node_modules\.attocrm-install.json'
     if (-not (Test-Path -LiteralPath $modulesManifest) -or -not (Test-Path -LiteralPath $installStamp)) { return $false }
     try {
         $stamp = Get-Content -LiteralPath $installStamp -Raw | ConvertFrom-Json
@@ -89,7 +89,7 @@ function Test-DependenciesReady {
 }
 
 function Save-DependencyStamp {
-    $installStamp = Join-Path $AtriumRoot 'node_modules\.atrium-install.json'
+    $installStamp = Join-Path $AttoCRMRoot 'node_modules\.attocrm-install.json'
     [pscustomobject]@{
         lockfileSha256 = Get-DependencyFingerprint
         pnpmVersion = $RequiredPnpm
@@ -97,10 +97,10 @@ function Save-DependencyStamp {
     } | ConvertTo-Json | Set-Content -LiteralPath $installStamp -Encoding UTF8
 }
 
-function Get-AtriumServerState {
+function Get-AttoCRMServerState {
     try {
-        $response = Invoke-RestMethod -Uri $AtriumHealthUrl -Method Get -TimeoutSec 2
-        if ($null -ne $response.configured -and $null -ne $response.authenticated) { return 'atrium' }
+        $response = Invoke-RestMethod -Uri $AttoCRMHealthUrl -Method Get -TimeoutSec 2
+        if ($null -ne $response.configured -and $null -ne $response.authenticated) { return 'attocrm' }
         return 'other'
     } catch {
         try {
@@ -117,14 +117,14 @@ function Get-AtriumServerState {
 }
 
 function Test-ChromiumReady {
-    if (-not (Test-Path -LiteralPath (Join-Path $AtriumRoot 'node_modules'))) { return $false }
+    if (-not (Test-Path -LiteralPath (Join-Path $AttoCRMRoot 'node_modules'))) { return $false }
     & node --input-type=module -e "import { existsSync } from 'node:fs'; import { chromium } from 'playwright'; process.exit(existsSync(chromium.executablePath()) ? 0 : 1);" 2>$null
     return $LASTEXITCODE -eq 0
 }
 
 function Assert-RequiredFiles {
-    $required = @('package.json', 'pnpm-lock.yaml', 'server.mjs', 'index.html', 'scripts\windows\atrium-server.ps1')
-    $missing = @($required | Where-Object { -not (Test-Path -LiteralPath (Join-Path $AtriumRoot $_)) })
+    $required = @('package.json', 'pnpm-lock.yaml', 'server.mjs', 'index.html', 'scripts\windows\attocrm-server.ps1')
+    $missing = @($required | Where-Object { -not (Test-Path -LiteralPath (Join-Path $AttoCRMRoot $_)) })
     if ($missing.Count -gt 0) {
         Stop-WithError ("Arquivos obrigatórios ausentes: " + ($missing -join ', ') + '. Extraia novamente o ZIP completo da release.')
     }
@@ -163,7 +163,7 @@ function Assert-Toolchain([switch]$AllowNodeInstall) {
     Write-Ok "pnpm $RequiredPnpm preparado pelo Corepack."
 }
 
-function Install-AtriumDependencies {
+function Install-AttoCRMDependencies {
     $needsInstall = -not (Test-DependenciesReady)
     if ($needsInstall) {
         Write-Section 'Instalando dependências verificadas pelo lockfile'
@@ -185,27 +185,27 @@ function Install-AtriumDependencies {
     }
 }
 
-function Wait-AtriumHealthy([System.Diagnostics.Process]$ServerProcess, [int]$TimeoutSeconds = 90) {
+function Wait-AttoCRMHealthy([System.Diagnostics.Process]$ServerProcess, [int]$TimeoutSeconds = 90) {
     $deadline = [DateTime]::UtcNow.AddSeconds($TimeoutSeconds)
     while ([DateTime]::UtcNow -lt $deadline) {
-        if ((Get-AtriumServerState) -eq 'atrium') { return $true }
+        if ((Get-AttoCRMServerState) -eq 'attocrm') { return $true }
         if ($ServerProcess.HasExited) {
             Stop-WithError "O processo do AttoCRM terminou antes do health check (código $($ServerProcess.ExitCode))."
         }
         Start-Sleep -Milliseconds 500
     }
-    Stop-WithError "O AttoCRM não respondeu em $AtriumHealthUrl dentro de $TimeoutSeconds segundos. Revise a janela do servidor."
+    Stop-WithError "O AttoCRM não respondeu em $AttoCRMHealthUrl dentro de $TimeoutSeconds segundos. Revise a janela do servidor."
 }
 
-function Start-AtriumServerProcess {
-    $serverLauncher = Join-Path $PSScriptRoot 'atrium-server.ps1'
+function Start-AttoCRMServerProcess {
+    $serverLauncher = Join-Path $PSScriptRoot 'attocrm-server.ps1'
     if (-not (Test-Path -LiteralPath $serverLauncher)) {
         Stop-WithError 'O launcher interno do servidor não foi encontrado.'
     }
     $quotedLauncher = '"' + $serverLauncher.Replace('"', '""') + '"'
     return Start-Process -FilePath 'powershell.exe' -ArgumentList @(
         '-NoLogo', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $quotedLauncher
-    ) -WorkingDirectory $AtriumRoot -WindowStyle Normal -PassThru
+    ) -WorkingDirectory $AttoCRMRoot -WindowStyle Normal -PassThru
 }
 
 function Invoke-Doctor {
@@ -214,8 +214,8 @@ function Invoke-Doctor {
     Assert-Toolchain
     if (Test-ChromiumReady) { Write-Ok 'Chromium local do Playwright disponível.' } else { Write-Warn 'Chromium ausente; execute AttoCRM.bat --install-only para prepará-lo.' }
 
-    $serverState = Get-AtriumServerState
-    if ($serverState -eq 'atrium') { Write-Ok 'AttoCRM já responde com saúde na porta 4173.' }
+    $serverState = Get-AttoCRMServerState
+    if ($serverState -eq 'attocrm') { Write-Ok 'AttoCRM já responde com saúde na porta 4173.' }
     elseif ($serverState -eq 'free') { Write-Ok 'Porta 4173 disponível para o AttoCRM.' }
     else { Write-Warn 'A porta 4173 está ocupada por outro serviço. Encerre-o ou configure outra porta manualmente.' }
 
@@ -231,7 +231,7 @@ if (-not [Environment]::OSVersion.Platform.ToString().StartsWith('Win')) {
     Stop-WithError 'Este inicializador é exclusivo para Windows. Em outros sistemas, use corepack pnpm start.'
 }
 
-Set-Location -LiteralPath $AtriumRoot
+Set-Location -LiteralPath $AttoCRMRoot
 
 if ($Doctor) {
     Invoke-Doctor
@@ -240,7 +240,7 @@ if ($Doctor) {
 
 Assert-RequiredFiles
 Assert-Toolchain -AllowNodeInstall
-Install-AtriumDependencies
+Install-AttoCRMDependencies
 
 if ($InstallOnly) {
     Write-Host ''
@@ -248,10 +248,10 @@ if ($InstallOnly) {
     exit 0
 }
 
-$serverState = Get-AtriumServerState
-if ($serverState -eq 'atrium') {
+$serverState = Get-AttoCRMServerState
+if ($serverState -eq 'attocrm') {
     Write-Ok 'O AttoCRM já está em execução. Abrindo o navegador sem iniciar outro servidor.'
-    Start-Process $AtriumUrl
+    Start-Process $AttoCRMUrl
     exit 0
 }
 if ($serverState -eq 'other') {
@@ -260,9 +260,9 @@ if ($serverState -eq 'other') {
 
 Write-Section 'Iniciando o AttoCRM'
 Write-Host 'Os segredos locais ausentes serão gerados pelo servidor sem sobrescrever o arquivo .env.'
-$serverProcess = Start-AtriumServerProcess
-Wait-AtriumHealthy -ServerProcess $serverProcess -TimeoutSeconds 90 | Out-Null
+$serverProcess = Start-AttoCRMServerProcess
+Wait-AttoCRMHealthy -ServerProcess $serverProcess -TimeoutSeconds 90 | Out-Null
 Write-Ok 'Servidor saudável em http://127.0.0.1:4173/api/auth/status.'
-Start-Process $AtriumUrl
+Start-Process $AttoCRMUrl
 Write-Ok 'Navegador aberto automaticamente. A janela do servidor deve permanecer aberta durante o uso.'
 exit 0

@@ -1,7 +1,7 @@
 const SYSTEM_ADMIN_ICON_NAMES = new Set(['configuration', 'court', 'delete', 'download', 'edit', 'security', 'sync', 'theme-light', 'upload']);
 const iconSvg = name => {
   const safeName = SYSTEM_ADMIN_ICON_NAMES.has(name) ? name : 'configuration';
-  return `<svg class="atrium-icon" aria-hidden="true" focusable="false"><use href="assets/icons/atrium-ui-icons.svg#atrium-icon-${safeName}"></use></svg>`;
+  return `<svg class="attocrm-icon" aria-hidden="true" focusable="false"><use href="assets/icons/attocrm-ui-icons.svg#attocrm-icon-${safeName}"></use></svg>`;
 };
 
 export function createSystemAdminFeature({
@@ -270,10 +270,10 @@ export function createSystemAdminFeature({
               <p style="margin: 4px 0 0; font-size: 12px; color: var(--muted);">Gere snapshots cifrados dos dados processuais, tarefas e contatos ou restaure de um arquivo.</p>
             </div>
             <div style="display: flex; gap: 8px;">
-              <button type="button" class="button gold" id="btnCreateBackupNow">🔒 Gerar Backup Criptografado (.atrium-backup)</button>
+              <button type="button" class="button gold" id="btnCreateBackupNow">🔒 Gerar Backup Criptografado (.attocrm-backup)</button>
               <label class="button ghost" style="cursor: pointer; margin: 0; display: inline-flex; align-items: center;">
                 📥 Restaurar do Arquivo
-                <input type="file" id="inputRestoreBackup" accept=".atrium-backup,.json" style="display: none;">
+                <input type="file" id="inputRestoreBackup" accept=".attocrm-backup,.atrium-backup,.json" style="display: none;">
               </label>
             </div>
           </div>
@@ -307,7 +307,7 @@ export function createSystemAdminFeature({
               <span class="backup-v2-index">01</span>
               <p class="eyebrow">Criar backup</p>
               <h5>Guardar uma cópia protegida</h5>
-              <p>Gera e baixa um arquivo <code>.atrium-backup</code> com o estado atual cifrado.</p>
+              <p>Gera e baixa um arquivo <code>.attocrm-backup</code> com o estado atual cifrado.</p>
               <button type="button" class="button gold" id="btnCreateBackupNow">${iconSvg('security')}Gerar backup criptografado</button>
             </article>
             <article class="backup-v2-card backup-v2-restore">
@@ -316,7 +316,7 @@ export function createSystemAdminFeature({
               <h5>Aplicar um backup existente</h5>
               <p>A restauração é uma ação sensível. O sistema pedirá confirmação antes de enviar o arquivo.</p>
               <label class="button configuration-restore-button" for="inputRestoreBackup">${iconSvg('upload')}Selecionar arquivo para restaurar</label>
-              <input type="file" id="inputRestoreBackup" accept=".atrium-backup,.json" class="configuration-restore-input">
+              <input type="file" id="inputRestoreBackup" accept=".attocrm-backup,.atrium-backup,.json" class="configuration-restore-input">
             </article>
             <aside class="backup-v2-protections" aria-labelledby="backupProtectionsTitle">
               <p class="eyebrow">Proteções</p>
@@ -342,7 +342,7 @@ export function createSystemAdminFeature({
         const url = windowRef.URL.createObjectURL(blob);
         const anchor = documentRef.createElement('a');
         anchor.href = url;
-        anchor.download = data.fileName || `atrium-backup-${new Date().toISOString().slice(0, 10)}.atrium-backup`;
+        anchor.download = data.fileName || `attocrm-backup-${new Date().toISOString().slice(0, 10)}.attocrm-backup`;
         anchor.click();
         windowRef.URL.revokeObjectURL(url);
         showToast('Backup criptografado gerado e baixado com sucesso!', 'success');

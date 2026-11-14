@@ -1007,7 +1007,7 @@ html[data-ui="v2"] .task-intimation-card.is-v2 .task-btn-action {
   border-color: var(--v2-color-border);
   font-weight: 750;
 }
-html[data-ui="v2"] .task-intimation-card.is-v2 .task-btn-action .atrium-icon { color: currentColor; }
+html[data-ui="v2"] .task-intimation-card.is-v2 .task-btn-action .attocrm-icon { color: currentColor; }
 html[data-ui="v2"] .task-intimation-card.is-v2 .task-btn-action:hover {
   color: var(--v2-color-primary);
   background: var(--v2-color-primary-subtle);

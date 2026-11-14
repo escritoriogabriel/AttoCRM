@@ -488,4 +488,4 @@ export function createAssistantFeature({
 
   return feature;
 }
-const ASSISTANT_ICON = '<svg class="atrium-icon" aria-hidden="true" focusable="false"><use href="assets/icons/atrium-ui-icons.svg#atrium-icon-assistant"></use></svg>';
+const ASSISTANT_ICON = '<svg class="attocrm-icon" aria-hidden="true" focusable="false"><use href="assets/icons/attocrm-ui-icons.svg#attocrm-icon-assistant"></use></svg>';

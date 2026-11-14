@@ -1,8 +1,8 @@
 # AttoCRM UI icon set
 
-O **AttoCRM Legal Icon System** é o conjunto de ícones funcionais da UI do projeto. Ele é separado dos ativos de marca (`atrium-logo.svg`, `atrium-emblem.svg` e `favicon.svg`) e usa símbolos SVG locais, com `currentColor`, caixa ótica comum e `viewBox="0 0 24 24"`.
+O **AttoCRM Legal Icon System** é o conjunto de ícones funcionais da UI do projeto. Ele é separado dos ativos de marca (`attocrm-logo.svg`, `attocrm-emblem.svg` e `favicon.svg`) e usa símbolos SVG locais, com `currentColor`, caixa ótica comum e `viewBox="0 0 24 24"`.
 
-- Fonte canônica: `atrium-ui-icons.svg`.
+- Fonte canônica: `attocrm-ui-icons.svg`.
 - Runtime externo: nenhum.
 - Dependência de CDN ou pacote de ícones: nenhuma.
 - Os ativos fazem parte deste projeto e podem ser auditados no próprio repositório.

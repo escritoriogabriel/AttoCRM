@@ -44,7 +44,7 @@ html[data-ui="v2"] .process-inspector .button.gold:disabled {
     min-height: 44px !important;
   }
 
-  html[data-ui="v2"] .view.active :where(.icon-button, button:has(> .atrium-icon:only-child), button:has(> .v2-local-icon:only-child)) {
+  html[data-ui="v2"] .view.active :where(.icon-button, button:has(> .attocrm-icon:only-child), button:has(> .v2-local-icon:only-child)) {
     min-width: 44px !important;
   }
 }

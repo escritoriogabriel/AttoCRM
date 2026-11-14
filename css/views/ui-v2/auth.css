@@ -278,7 +278,7 @@ html[data-theme="light"] .auth-gate .auth-brand-dark { display: none; }
   gap: 6px;
 }
 
-.auth-gate .auth-plan-features .atrium-icon {
+.auth-gate .auth-plan-features .attocrm-icon {
   width: 13px;
   height: 13px;
   flex-shrink: 0;

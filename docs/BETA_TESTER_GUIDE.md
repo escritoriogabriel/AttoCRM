@@ -43,7 +43,7 @@ Cadastre o certificado somente na área administrativa e use o sandbox para vali
 
 ## 7. Backup e recuperação
 
-Gere o arquivo `.atrium-backup` pela tela de Administração do Sistema e armazene-o em local protegido. O backup contém estado cifrado, checksum SHA-256 e metadados mínimos. A restauração cria snapshot de segurança antes de gravar o estado validado.
+Gere o arquivo `.attocrm-backup` pela tela de Administração do Sistema e armazene-o em local protegido. O backup contém estado cifrado, checksum SHA-256 e metadados mínimos. A restauração cria snapshot de segurança antes de gravar o estado validado.
 
 Se o runtime derivado estiver quarentenado, o app-state principal continua disponível. Use **Recriar dados derivados** apenas de forma explícita após revisar o diagnóstico.
 

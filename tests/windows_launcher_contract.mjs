@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const bat = await readFile(new URL('../AttoCRM.bat', import.meta.url));
-const wrapper = await readFile(new URL('../scripts/windows/iniciar-atrium.bat', import.meta.url));
+const wrapper = await readFile(new URL('../scripts/windows/iniciar-attocrm.bat', import.meta.url));
 const installer = await readFile(new URL('../install.ps1', import.meta.url));
-const bootstrap = await readFile(new URL('../scripts/windows/atrium-bootstrap.ps1', import.meta.url));
-const serverLauncher = await readFile(new URL('../scripts/windows/atrium-server.ps1', import.meta.url));
+const bootstrap = await readFile(new URL('../scripts/windows/attocrm-bootstrap.ps1', import.meta.url));
+const serverLauncher = await readFile(new URL('../scripts/windows/attocrm-server.ps1', import.meta.url));
 const batText = bat.toString('utf8');
 const wrapperText = wrapper.toString('utf8');
 const installerText = installer.toString('utf8').replace(/^\uFEFF/, '');
@@ -14,14 +14,14 @@ const serverLauncherText = serverLauncher.toString('utf8').replace(/^\uFEFF/, ''
 
 const hasOnlyCrLf = buffer => !buffer.toString('binary').replaceAll('\r\n', '').includes('\n');
 for (const [name, source] of [
-  ['AttoCRM.bat', bat], ['scripts/windows/iniciar-atrium.bat', wrapper], ['install.ps1', installer],
-  ['atrium-bootstrap.ps1', bootstrap], ['atrium-server.ps1', serverLauncher]
+  ['AttoCRM.bat', bat], ['scripts/windows/iniciar-attocrm.bat', wrapper], ['install.ps1', installer],
+  ['attocrm-bootstrap.ps1', bootstrap], ['attocrm-server.ps1', serverLauncher]
 ]) {
   assert.ok(source.includes(Buffer.from('\r\n')), `${name} deve usar CRLF.`);
   assert.equal(hasOnlyCrLf(source), true, `${name} não pode misturar LF e CRLF.`);
 }
 assert.equal(bat.subarray(0, 3).equals(Buffer.from([0xef, 0xbb, 0xbf])), false, 'AttoCRM.bat não deve usar BOM.');
-for (const [name, source] of [['install.ps1', installer], ['atrium-bootstrap.ps1', bootstrap], ['atrium-server.ps1', serverLauncher]]) {
+for (const [name, source] of [['install.ps1', installer], ['attocrm-bootstrap.ps1', bootstrap], ['attocrm-server.ps1', serverLauncher]]) {
   assert.ok(source.subarray(0, 3).equals(Buffer.from([0xef, 0xbb, 0xbf])), `${name}: PowerShell 5 requer BOM UTF-8 para os textos em português.`);
 }
 
@@ -31,14 +31,14 @@ assert.match(bootstrapText, /\[switch\]\$Doctor/);
 assert.match(bootstrapText, /\[switch\]\$InstallOnly/);
 assert.match(bootstrapText, /Assert-RequiredFiles/);
 assert.match(bootstrapText, /Assert-Toolchain -AllowNodeInstall/);
-assert.match(bootstrapText, /Install-AtriumDependencies/);
-assert.match(bootstrapText, /if \(\$serverState -eq 'atrium'\)[\s\S]*Start-Process \$AtriumUrl/);
+assert.match(bootstrapText, /Install-AttoCRMDependencies/);
+assert.match(bootstrapText, /if \(\$serverState -eq 'attocrm'\)[\s\S]*Start-Process \$AttoCRMUrl/);
 assert.match(bootstrapText, /if \(\$serverState -eq 'other'\)[\s\S]*porta 4173 está ocupada/i);
-assert.match(bootstrapText, /Start-AtriumServerProcess[\s\S]*Wait-AtriumHealthy[\s\S]*Start-Process \$AtriumUrl/);
+assert.match(bootstrapText, /Start-AttoCRMServerProcess[\s\S]*Wait-AttoCRMHealthy[\s\S]*Start-Process \$AttoCRMUrl/);
 assert.match(bootstrapText, /winget \$verb[\s\S]*Refresh-ProcessPath/);
 assert.match(bootstrapText, /corepack enable/);
 assert.match(bootstrapText, /corepack prepare "pnpm@\$RequiredPnpm" --activate/);
-assert.match(bootstrapText, /node_modules\\\.atrium-install\.json/);
+assert.match(bootstrapText, /node_modules\\\.attocrm-install\.json/);
 assert.match(bootstrapText, /Get-DependencyFingerprint/);
 assert.match(serverLauncherText, /corepack pnpm start/);
 assert.match(serverLauncherText, /Mantenha esta janela aberta/);
@@ -47,7 +47,7 @@ assert.match(bootstrapText, /Nenhum servidor foi iniciado e os dados existentes 
 
 assert.match(installerText, /\[string\]\$ReleaseTag\s*=\s*'v2\.1\.1'/);
 assert.match(installerText, /\[string\]\$SourceRef\s*=\s*''/);
-assert.match(installerText, /\$Repository\s*=\s*'ricarossetto\/Atrium-Senda'/);
+assert.match(installerText, /\$Repository\s*=\s*'escritoriogabriel\/AttoCRM'/);
 assert.match(installerText, /archive\/refs\/heads\/\$SourceRef\.zip/);
 assert.match(installerText, /archive\/refs\/tags\/\$ReleaseTag\.zip/);
 assert.match(installerText, /\.env', '\.env\.collector', 'data'/);
@@ -59,7 +59,7 @@ assert.match(installerText, /\.TargetPath\s*=\s*Join-Path \$ResolvedInstallDirec
 assert.match(installerText, /\.WorkingDirectory\s*=\s*\$ResolvedInstallDirectory/);
 assert.match(installerText, /\.IconLocation\s*=.*powershell\.exe,0/);
 const installOnlyIndex = installerText.indexOf('-InstallOnly');
-const shortcutIndex = installerText.indexOf('Install-AtriumShortcuts', installOnlyIndex);
+const shortcutIndex = installerText.indexOf('Install-AttoCRMShortcuts', installOnlyIndex);
 const startIndex = installerText.indexOf('-File $bootstrap', shortcutIndex);
 assert.ok(installOnlyIndex >= 0 && shortcutIndex > installOnlyIndex && startIndex > shortcutIndex, 'Preparação, atalhos e inicialização devem ocorrer nessa ordem.');
 

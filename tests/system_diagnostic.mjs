@@ -78,7 +78,7 @@ try {
   const diagData = JSON.parse(diagText);
   assert.equal(diagData.ok, true, 'Diagnostic response deve ter ok: true');
   assert.ok(diagData.diagnostic.app, 'Diagnóstico deve conter metadados do app');
-  assert.equal(diagData.diagnostic.app.name, 'Atrium — Escritório Integrado');
+  assert.equal(diagData.diagnostic.app.name, 'AttoCRM — Escritório Integrado');
   assert.ok(diagData.diagnostic.storage, 'Diagnóstico deve conter status de storage');
   assert.ok(diagData.diagnostic.security, 'Diagnóstico deve conter status de segurança');
   assert.ok(diagData.diagnostic.integrations, 'Diagnóstico deve conter status de integrações');

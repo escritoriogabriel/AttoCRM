@@ -102,7 +102,7 @@ html[data-ui="v2"] #view-prompts .prompts-search-box .search-icon {
   line-height: 1;
 }
 
-html[data-ui="v2"] #view-prompts .prompts-search-box .search-icon .atrium-icon { width: 16px; height: 16px; display: block; }
+html[data-ui="v2"] #view-prompts .prompts-search-box .search-icon .attocrm-icon { width: 16px; height: 16px; display: block; }
 
 html[data-ui="v2"] #promptsSearchInput {
   width: 100%;

@@ -164,7 +164,7 @@ Configure identidade, equipe, papéis, definições internas, integrações e ad
 
 ## Backup e restauração
 
-Exporte o backup cifrado em **Configurações → Sistema**. Guarde o `.atrium-backup` junto com uma cópia segura da chave de criptografia, em locais separados.
+Exporte o backup cifrado em **Configurações → Sistema**. Guarde o `.attocrm-backup` junto com uma cópia segura da chave de criptografia, em locais separados.
 
 Ao restaurar, o backend:
 

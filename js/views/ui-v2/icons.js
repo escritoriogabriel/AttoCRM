@@ -1,4 +1,4 @@
-const ICON_SPRITE_PATH = 'assets/icons/atrium-ui-icons.svg';
+const ICON_SPRITE_PATH = 'assets/icons/attocrm-ui-icons.svg';
 
 export const AttoCRM_ICON_NAMES = Object.freeze([
   'dashboard', 'processes', 'publications', 'tasks', 'agenda', 'contacts', 'leads',
@@ -25,10 +25,10 @@ function escapeAttribute(value) {
 
 export function iconHref(name) {
   const normalizedName = ICON_NAME_SET.has(name) ? name : 'info';
-  return `${ICON_SPRITE_PATH}#atrium-icon-${normalizedName}`;
+  return `${ICON_SPRITE_PATH}#attocrm-icon-${normalizedName}`;
 }
 
-export function iconSvg(name, { className = 'atrium-icon', label = '' } = {}) {
+export function iconSvg(name, { className = 'attocrm-icon', label = '' } = {}) {
   const accessibility = label
     ? `role="img" aria-label="${escapeAttribute(label)}"`
     : 'aria-hidden="true"';

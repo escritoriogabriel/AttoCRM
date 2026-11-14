@@ -101,7 +101,7 @@ export function createAuditFeature({
     },
 
     export() {
-      exportJson?.(store.state.audit, `atrium-auditoria-${getIsoDate()}.json`);
+      exportJson?.(store.state.audit, `attocrm-auditoria-${getIsoDate()}.json`);
     }
   };
 

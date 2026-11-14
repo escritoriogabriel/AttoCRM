@@ -730,7 +730,7 @@ html[data-theme="light"] .landing-hero-title em {
   margin-bottom: 20px;
 }
 
-.landing-module-icon-box svg.atrium-icon {
+.landing-module-icon-box svg.attocrm-icon {
   width: 22px;
   height: 22px;
   color: var(--v2-color-gold);
@@ -978,7 +978,7 @@ html[data-theme="light"] .landing-hero-title em {
   transition: transform var(--v2-duration-base) ease;
 }
 
-.landing-faq-icon svg.atrium-icon {
+.landing-faq-icon svg.attocrm-icon {
   width: 16px;
   height: 16px;
 }

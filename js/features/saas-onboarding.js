@@ -2,7 +2,7 @@
  * AttoCRM — SaaS Multi-Tenant Onboarding Feature
  * 
  * Permite a qualquer advogado ou banca de advocacia criar um novo escritório
- * isolado em segundos diretamente pelo domínio raiz (atrium.adv.br).
+ * isolado em segundos diretamente pelo domínio principal configurado.
  */
 
 export function createSaasOnboardingFeature(options = {}) {
@@ -42,7 +42,7 @@ export function createSaasOnboardingFeature(options = {}) {
               <p style="margin:4px 0 0; font-size:12px; color:var(--text-secondary);">Crie seu espaço exclusivo com isolamento de dados, OAB e eproc TJRS.</p>
             </div>
             <button class="icon-button" id="btnCloseSaasModal" type="button" aria-label="Fechar modal" style="width:36px; height:36px; display:grid; place-items:center; border-radius:8px; border:1px solid var(--border); background:transparent; color:var(--text-secondary); cursor:pointer;">
-              <svg class="atrium-icon" aria-hidden="true" focusable="false" style="width:16px; height:16px;"><use href="assets/icons/atrium-ui-icons.svg#atrium-icon-close"></use></svg>
+              <svg class="attocrm-icon" aria-hidden="true" focusable="false" style="width:16px; height:16px;"><use href="assets/icons/attocrm-ui-icons.svg#attocrm-icon-close"></use></svg>
             </button>
           </header>
 
@@ -57,7 +57,7 @@ export function createSaasOnboardingFeature(options = {}) {
                 <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--text-secondary);">Endereço Web Exclusivo (Subdomínio) *</span>
                 <div class="subdomain-input-group" style="display:flex; align-items:center; border:1px solid var(--border); border-radius:8px; background:var(--surface-input); overflow:hidden;">
                   <input type="text" id="saasSlug" required placeholder="meuescritorio" autocomplete="off" style="flex:1; border:none; outline:none; background:transparent; padding:10px 12px; color:var(--text-primary); font-size:13px; min-height:42px; box-sizing:border-box;">
-                  <span class="subdomain-suffix" style="padding:0 14px; font-size:12px; font-weight:700; color:var(--gold); background:rgba(212,175,55,0.08); border-left:1px solid var(--border); line-height:42px; user-select:none;">.atrium.adv.br</span>
+                  <span class="subdomain-suffix" style="padding:0 14px; font-size:12px; font-weight:700; color:var(--gold); background:rgba(212,175,55,0.08); border-left:1px solid var(--border); line-height:42px; user-select:none;">.attocrm.adv.br</span>
                 </div>
                 <small id="saasSlugFeedback" class="field-feedback" style="font-size:11px; color:var(--text-muted); margin-top:2px;">Apenas letras minúsculas, números e hífens.</small>
               </label>
@@ -150,7 +150,7 @@ export function createSaasOnboardingFeature(options = {}) {
       debounceTimer = setTimeout(async () => {
         const check = await checkSlugAvailability(raw);
         if (check.valid) {
-          slugFeedback.textContent = `Disponível: https://${raw}.atrium.adv.br`;
+          slugFeedback.textContent = `Disponível: https://${raw}.attocrm.adv.br`;
           slugFeedback.className = 'field-feedback success';
         } else {
           slugFeedback.textContent = check.reason;
@@ -184,7 +184,7 @@ export function createSaasOnboardingFeature(options = {}) {
           onCreated(result);
         } else {
           // Redireciona para o novo subdomínio
-          window.location.href = result.url || `https://${payload.slug}.atrium.adv.br/`;
+          window.location.href = result.url || `https://${payload.slug}.attocrm.adv.br/`;
         }
       } catch (err) {
         errorBox.textContent = err.message;

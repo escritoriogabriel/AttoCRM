@@ -93,7 +93,7 @@ try {
   await page.locator('#btnExportAuditLog').click();
   const exported = await page.evaluate(() => window.__uiV2AuditExports.at(-1));
   assert.deepEqual(exported.data, UI_V2_AUDIT_FIXTURE, 'Exportação deve usar o registro completo, não o filtro visual.');
-  assert.match(exported.filename, /^atrium-auditoria-\d{4}-\d{2}-\d{2}\.json$/);
+  assert.match(exported.filename, /^attocrm-auditoria-\d{4}-\d{2}-\d{2}\.json$/);
 
   await page.evaluate(() => {
     document.documentElement.dataset.ui = 'classic';

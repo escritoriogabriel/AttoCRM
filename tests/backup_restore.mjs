@@ -42,6 +42,7 @@ try {
   assert.equal(createResponse.status, 200, 'Master com CSRF deve conseguir criar backup.');
   const createPayload = await createResponse.json();
   assert.equal(createPayload.ok, true);
+  assert.match(createPayload.fileName, /^attocrm-backup-.*\.attocrm-backup$/);
   assert.equal(createPayload.backupData.format, 'atrium-encrypted-backup-v1');
   const emptyBackupPlaintext = cryptoManager.decrypt(createPayload.backupData.encryptedState);
   const emptyBackupState = JSON.parse(emptyBackupPlaintext);

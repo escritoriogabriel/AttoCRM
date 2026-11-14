@@ -72,6 +72,6 @@ assert.deepEqual(audit, originalAudit, 'Reset/filtros não podem mutar registros
 feature.export();
 assert.equal(exports.length, 1);
 assert.equal(exports[0].data, audit);
-assert.equal(exports[0].filename, 'atrium-auditoria-2026-08-29.json');
+  assert.equal(exports[0].filename, 'attocrm-auditoria-2026-08-29.json');
 assert.deepEqual(audit, originalAudit);
 console.log('✓ Auditoria modular aprovada: render, escaping, filtros, busca, reset, export e imutabilidade.');

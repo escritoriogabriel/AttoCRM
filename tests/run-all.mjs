@@ -443,7 +443,7 @@ async function runCommand(args, description) {
 }
 
 console.log('===============================================================');
-console.log('  AttoCRM SENDA — SUÍTE DE TESTES E AUDITORIA COMPLETA');
+console.log('  AttoCRM — SUÍTE DE TESTES E AUDITORIA COMPLETA');
 console.log('===============================================================');
 
 let hasFailure = false;

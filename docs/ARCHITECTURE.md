@@ -66,7 +66,7 @@ O backend é a autoridade de persistência. O estado tem schema/dataVersion/appV
 - `revision` opaca para concorrência otimista.
 - Escrita temporária, sincronização e troca atômica.
 - Quarentena preservadora quando runtime derivado está corrompido.
-- `.atrium-backup` cifrado com checksum e snapshot pré-restauração.
+- `.attocrm-backup` cifrado com checksum e snapshot pré-restauração.
 - Segredos locais gerados somente quando ausentes, sem sobrescrever `.env` válido.
 
 O diretório padrão é `data/`; `JURISFLOW_DATA_DIR` seleciona outro local. Veja [store e persistência](../specs/store-persistence.md).

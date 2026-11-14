@@ -1,7 +1,7 @@
 const CONFIGURATION_ICON_NAMES = new Set(['check', 'delete']);
 const iconSvg = name => {
   const safeName = CONFIGURATION_ICON_NAMES.has(name) ? name : 'check';
-  return `<svg class="atrium-icon" aria-hidden="true" focusable="false"><use href="assets/icons/atrium-ui-icons.svg#atrium-icon-${safeName}"></use></svg>`;
+  return `<svg class="attocrm-icon" aria-hidden="true" focusable="false"><use href="assets/icons/attocrm-ui-icons.svg#attocrm-icon-${safeName}"></use></svg>`;
 };
 
 const CONFIGURATION_SECTIONS = [
@@ -406,7 +406,7 @@ export function createConfigurationFeature({
 
       if (configurationSection === 'diagnostic') {
         if (byId('configurationHeading')) byId('configurationHeading').textContent = 'Diagnóstico & Saúde do Sistema';
-        if (byId('configurationCount')) byId('configurationCount').textContent = 'Atrium v2.0';
+        if (byId('configurationCount')) byId('configurationCount').textContent = 'AttoCRM';
         onRenderDiagnostic();
         presentation?.sync?.({ section: configurationSection, special: true });
         return;

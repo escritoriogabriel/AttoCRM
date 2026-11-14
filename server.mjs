@@ -624,7 +624,7 @@ async function mutateRuntime(mutator) {
 }
 async function createPreMigrationBackup(rawEncryptedEnvelope) {
   await mkdir(migrationsDirectory(), { recursive: true });
-  const filename = `pre-migration-${new Date().toISOString().replace(/[:.]/g, '-')}.atrium-backup`;
+  const filename = `pre-migration-${new Date().toISOString().replace(/[:.]/g, '-')}.attocrm-backup`;
   const targetPath = path.join(migrationsDirectory(), filename);
   await writeFile(targetPath, JSON.stringify(rawEncryptedEnvelope, null, 2), { encoding: 'utf8', mode: 0o600 });
   return targetPath;
@@ -2484,7 +2484,7 @@ async function createPreRestoreSafetySnapshot(currentEnv, session) {
   if (!currentEnv?.state) return null;
   const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
   const suffix = randomBytes(4).toString('hex');
-  const targetPath = path.join(workspaceDataDirectory(), 'backups', `safety-snapshot-pre-restore-${timestamp}-${suffix}.atrium-backup`);
+  const targetPath = path.join(workspaceDataDirectory(), 'backups', `safety-snapshot-pre-restore-${timestamp}-${suffix}.attocrm-backup`);
   const payload = createEncryptedBackupPayload(currentEnv.state, {
     createdBy: session.username,
     purpose: 'pre-restore-safety-snapshot',
@@ -2628,7 +2628,7 @@ const server = http.createServer(async (req, res) => {
       return res.end();
     }
     if (req.method === 'GET' && url.pathname === '/api/health') {
-      return json(res, 200, { ok: true, service: 'atrium-api', version: APP_VERSION });
+      return json(res, 200, { ok: true, service: 'attocrm-api', version: APP_VERSION });
     }
     if (url.pathname.startsWith('/api/') && url.pathname !== '/api/auth/status') {
     }
@@ -2925,7 +2925,7 @@ const server = http.createServer(async (req, res) => {
       let lastBackup = null;
       try {
         if (existsSync(backupDir)) {
-          const files = (await readdir(backupDir)).filter(f => f.endsWith('.json') || f.endsWith('.atrium-backup'));
+          const files = (await readdir(backupDir)).filter(f => f.endsWith('.json') || (f.endsWith('.attocrm-backup') || f.endsWith('.atrium-backup')));
           backupCount = files.length;
           if (files.length > 0) {
             files.sort();
@@ -2937,7 +2937,7 @@ const server = http.createServer(async (req, res) => {
 
       const diagnostic = {
         app: {
-          name: 'Atrium — Escritório Integrado',
+          name: 'AttoCRM — Escritório Integrado',
           version: APP_VERSION,
           uptimeSeconds: Math.floor(process.uptime()),
           nodeVersion: process.version,
@@ -3007,7 +3007,7 @@ const server = http.createServer(async (req, res) => {
 
       if (url.pathname === '/api/system/diagnostic/export') {
         const payloadStr = JSON.stringify(diagnostic, null, 2);
-        const fileName = `atrium-diagnostic-${new Date().toISOString().slice(0, 10)}.json`;
+        const fileName = `attocrm-diagnostic-${new Date().toISOString().slice(0, 10)}.json`;
         res.writeHead(200, {
           'Content-Type': 'application/json; charset=utf-8',
           'Content-Disposition': `attachment; filename="${fileName}"`,
@@ -3032,7 +3032,7 @@ const server = http.createServer(async (req, res) => {
       const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
       const backupPayload = createEncryptedBackupPayload(state, { createdBy: session.username });
 
-      const backupFileName = `atrium-backup-${timestamp}.atrium-backup`;
+      const backupFileName = `attocrm-backup-${timestamp}.attocrm-backup`;
       const backupFilePath = path.join(backupDir, backupFileName);
       await writeFile(backupFilePath, JSON.stringify(backupPayload, null, 2), 'utf8');
 
@@ -4439,13 +4439,13 @@ Diretrizes essenciais:
       let csvContent = '';
       let filename = 'modelo.csv';
       if (type === 'contacts') {
-        filename = 'modelo-contatos-atrium-senda.csv';
+        filename = 'modelo-contatos-attocrm.csv';
         csvContent = 'Nome;CPF/CNPJ;Telefone / WhatsApp;E-mail;Cidade;Estado;Profissão\nMaria de Souza;123.456.789-00;(51) 99999-8888;maria@exemplo.com;Porto Alegre;RS;Servidora Pública\nJoão da Silva;987.654.321-11;(51) 98888-7777;joao@exemplo.com;Canoas;RS;Aposentado';
       } else if (type === 'tasks') {
-        filename = 'modelo-tarefas-prazos-atrium-senda.csv';
+        filename = 'modelo-tarefas-prazos-attocrm.csv';
         csvContent = 'Título da Tarefa;Processo;Cliente;Data Limite;Responsável;Pontos\nElaborar Petição Inicial;5001234-56.2024.4.04.7100;Maria de Souza;2026-08-30;Dr. Advogado;10\nInterpor Recurso de Apelação;5009876-54.2023.8.21.0001;João da Silva;2026-08-25;Dr. Advogado;15';
       } else {
-        filename = 'modelo-processos-atrium-senda.csv';
+        filename = 'modelo-processos-attocrm.csv';
         csvContent = 'Número do Processo;Nome do Cliente;Tribunal / Comarca;Tipo de Ação;Etapa;Tipo de Honorários;Percentual de Êxito;Valor Fixo\n5001234-56.2024.4.04.7100;Maria de Souza;TRF4 · 1ª Vara Federal;Previdenciário;Instrução;exito;30;\n5009876-54.2023.8.21.0001;João da Silva;TJRS · 2ª Vara Cível;Cobrança;Execução;misto;20;1500';
       }
       res.writeHead(200, {

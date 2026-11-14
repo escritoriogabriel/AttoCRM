@@ -15,7 +15,7 @@ export function renderPromptsV2Presentation({
     ? prompts.map(prompt => {
         const typeClass = prompt.type ? `type-${normalizeText(prompt.type).replace(/\s+/g, '-')}` : 'type-geral';
         const tagsHtml = (prompt.tags || []).slice(0, 5).map(tag => `<span class="prompt-tag">${escapeHtml(tag)}</span>`).join('');
-        const origin = prompt.isCustom ? 'Personalizado' : 'Biblioteca Atrium';
+        const origin = prompt.isCustom ? 'Personalizado' : 'Biblioteca AttoCRM';
         const customActions = prompt.isCustom ? `
           <button type="button" class="button ghost btn-edit-prompt" data-edit-prompt="${escapeHtml(prompt.id)}" aria-label="Editar prompt ${escapeHtml(prompt.title)}">${iconSvg('edit')}Editar</button>
           <button type="button" class="button danger-ghost btn-delete-prompt" data-delete-prompt="${escapeHtml(prompt.id)}" aria-label="Excluir prompt ${escapeHtml(prompt.title)}">${iconSvg('delete')}Excluir</button>

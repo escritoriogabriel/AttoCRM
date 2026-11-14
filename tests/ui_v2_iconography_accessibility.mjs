@@ -17,9 +17,9 @@ try {
     const { page, pageErrors } = await prepareUiV2Page(desktop, session.server.baseUrl, { theme: 'light' });
 
     const iconEvidence = await page.evaluate(() => {
-      const icons = [...document.querySelectorAll('svg.atrium-icon')];
+      const icons = [...document.querySelectorAll('svg.attocrm-icon')];
       const iconOnlyControls = [...document.querySelectorAll('button, summary')].filter(control =>
-        control.querySelector('svg.atrium-icon') && !control.textContent.trim()
+        control.querySelector('svg.attocrm-icon') && !control.textContent.trim()
       );
       return {
         total: icons.length,
@@ -28,7 +28,7 @@ try {
         unnamedControls: iconOnlyControls.filter(control => !control.getAttribute('aria-label') && !control.getAttribute('title')).map(control => control.id || control.outerHTML.slice(0, 80)),
         duplicateIds: [...document.querySelectorAll('[id]')].map(element => element.id).filter((id, index, ids) => ids.indexOf(id) !== index),
         spriteRequests: performance.getEntriesByType('resource')
-          .filter(entry => entry.name.includes('assets/icons/atrium-ui-icons.svg'))
+          .filter(entry => entry.name.includes('assets/icons/attocrm-ui-icons.svg'))
           .map(entry => ({ name: entry.name.split('#')[0], transferSize: entry.transferSize }))
       };
     });
@@ -89,7 +89,7 @@ try {
       await page.locator('#sidebar.open').waitFor();
       assert.equal(await menu.getAttribute('aria-expanded'), 'true');
       const mobileIcons = await page.evaluate(() => [...document.querySelectorAll('.nav-item[data-view]')].map(item => {
-        const icon = item.querySelector('svg.atrium-icon');
+        const icon = item.querySelector('svg.attocrm-icon');
         const use = icon?.querySelector('use');
         const itemRect = item.getBoundingClientRect();
         const iconRect = icon?.getBoundingClientRect();
@@ -108,7 +108,7 @@ try {
         };
       }));
       assert.equal(mobileIcons.length, 17);
-      assert.ok(mobileIcons.every(icon => icon.href?.startsWith('assets/icons/atrium-ui-icons.svg#atrium-icon-')));
+      assert.ok(mobileIcons.every(icon => icon.href?.startsWith('assets/icons/attocrm-ui-icons.svg#attocrm-icon-')));
       assert.ok(mobileIcons.every(icon => icon.width >= 18 && icon.width <= 20 && icon.height >= 18 && icon.height <= 20), 'Containers óticos devem permanecer entre 18 e 20px.');
       assert.ok(mobileIcons.every(icon => icon.glyphWidth > 0 && icon.glyphHeight > 0), 'Os 17 símbolos da navegação primária devem renderizar geometria visível.');
       assert.ok(mobileIcons.every(icon => icon.verticallyCentered), 'Ícones mobile devem permanecer centralizados verticalmente.');

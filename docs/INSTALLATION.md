@@ -1,4 +1,4 @@
-# Instalação do AttoCRM 2.1.1
+# Instalação do AttoCRM
 
 Este guia atende tanto quem deseja apenas abrir o AttoCRM no Windows quanto quem administra uma instalação manual. Leia também o [manual do usuário](USER_MANUAL.md) e o [modelo de segurança](../.github/SECURITY.md).
 
@@ -14,7 +14,7 @@ O AttoCRM fixa pnpm 11.19.0 pelo campo `packageManager` e pelo lockfile do proje
 
 ## 2. Instalação de um clique no Windows
 
-1. Abra a [release v2.1.1](https://github.com/ricarossetto/Atrium-Senda/releases/tag/v2.1.1).
+1. Baixe o [ZIP do código-fonte da branch v2.1-dev](https://github.com/escritoriogabriel/AttoCRM/archive/refs/heads/v2.1-dev.zip).
 2. Baixe **Source code (zip)** e extraia todo o conteúdo.
 3. Abra a pasta extraída e dê duplo clique em `AttoCRM.bat`.
 4. Se o Node.js não existir e o `winget` estiver disponível, confirme a instalação do pacote oficial `OpenJS.NodeJS.LTS`. O inicializador não baixa executáveis de endereços arbitrários.
@@ -30,7 +30,7 @@ AttoCRM.bat --doctor
 AttoCRM.bat --install-only
 ```
 
-`--doctor` apenas verifica ambiente, arquivos, Chromium e porta. `--install-only` prepara dependências e Chromium, mas não inicia o servidor. O arquivo histórico `scripts/windows/iniciar-atrium.bat` continua funcionando como wrapper.
+`--doctor` apenas verifica ambiente, arquivos, Chromium e porta. `--install-only` prepara dependências e Chromium, mas não inicia o servidor. `scripts/windows/iniciar-attocrm.bat` é um wrapper opcional para o launcher principal.
 
 ## 3. Primeira inicialização
 
@@ -49,7 +49,7 @@ Nunca compartilhe segredo TOTP, QR, código de recuperação ou cookie de sessã
 O padrão é:
 
 ```text
-<pasta-do-atrium>\data
+<pasta-do-attocrm>\data
 ```
 
 Para separar os dados do código, defina um caminho absoluto antes de iniciar:
@@ -113,8 +113,8 @@ BrasilAPI atende CNPJ, CEP e bancos; ViaCEP é fallback de CEP. CPF recebe valid
 ## 13. Instalação manual no terminal
 
 ```powershell
-git clone https://github.com/ricarossetto/Atrium-Senda.git
-Set-Location Atrium-Senda
+git clone https://github.com/escritoriogabriel/AttoCRM.git
+Set-Location AttoCRM
 corepack --version
 corepack pnpm --version
 corepack pnpm install --frozen-lockfile
@@ -137,11 +137,11 @@ COLLECTOR_INGEST_TOKEN=<token-aleatorio-longo>
 COOKIE_SECURE=false
 ```
 
-Em exposição HTTPS real, use proxy reverso confiável e `COOKIE_SECURE=true`. O volume `atrium-data` mantém os dados; segredos devem permanecer estáveis fora da imagem.
+Em exposição HTTPS real, use proxy reverso confiável e `COOKIE_SECURE=true`. O volume legado `atrium-data` é preservado para não ocultar dados existentes; segredos devem permanecer estáveis fora da imagem.
 
 ## 15. Atualização
 
-1. Exporte um `.atrium-backup` e copie o diretório de dados.
+1. Exporte um `.attocrm-backup` e copie o diretório de dados.
 2. Pare o servidor.
 3. Preserve `.env`, `.env.collector` e o diretório definido em `JURISFLOW_DATA_DIR`.
 4. Extraia a nova versão em outra pasta ou atualize o clone com Git.
@@ -153,7 +153,7 @@ Não copie `node_modules` entre versões.
 
 ## 16. Backup antes de atualizar
 
-Use a exportação administrativa `.atrium-backup`, guarde a chave de criptografia e faça cópia do diretório de dados com o AttoCRM parado. Um backup sem a chave correspondente não é recuperável.
+Use a exportação administrativa `.attocrm-backup`, guarde a chave de criptografia e faça cópia do diretório de dados com o AttoCRM parado. Um backup sem a chave correspondente não é recuperável.
 
 ## 17. Desinstalação
 
@@ -201,7 +201,7 @@ Proxy, antivírus ou falta de espaço podem impedir o download. Não aponte o At
 
 ## 22. Recuperação de dados
 
-Se o estado estiver em `RECOVERY_REQUIRED` ou o runtime tiver sido quarentenado, não apague arquivos. Copie o diretório de dados, preserve `.env` e use o diagnóstico. Restaure somente um `.atrium-backup` confiável e cifrado com a chave correspondente. O runtime derivado pode ser reconstruído explicitamente; o Store canônico não deve ser substituído por arquivos derivados.
+Se o estado estiver em `RECOVERY_REQUIRED` ou o runtime tiver sido quarentenado, não apague arquivos. Copie o diretório de dados, preserve `.env` e use o diagnóstico. Restaure somente um `.attocrm-backup` confiável e cifrado com a chave correspondente. Backups antigos `.atrium-backup` continuam aceitos apenas para restauração. O runtime derivado pode ser reconstruído explicitamente; o Store canônico não deve ser substituído por arquivos derivados.
 
 ## 23. Diagnóstico seguro
 

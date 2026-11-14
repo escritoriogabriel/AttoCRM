@@ -80,10 +80,10 @@ try {
       const evidence = await page.evaluate(({ selectedNav, isCollapsed, isMobile }) => {
         const navItems = [...document.querySelectorAll('.nav-item[data-view]')];
         const activeItem = document.querySelector(`.nav-item[data-view="${selectedNav}"]`);
-        const activeIcon = activeItem?.querySelector('svg.atrium-icon');
+        const activeIcon = activeItem?.querySelector('svg.attocrm-icon');
         const iconRects = navItems.map(item => {
           const itemRect = item.getBoundingClientRect();
-          const icon = item.querySelector('svg.atrium-icon');
+          const icon = item.querySelector('svg.attocrm-icon');
           const iconRect = icon?.getBoundingClientRect();
           return {
             width: iconRect?.width || 0,

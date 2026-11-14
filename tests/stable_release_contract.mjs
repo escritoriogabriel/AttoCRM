@@ -23,7 +23,7 @@ assert.match(server, /pkg\.version\) APP_VERSION = pkg\.version/);
 assert.doesNotMatch(index, /id="uiModeControl"|data-ui-mode=/);
 assert.match(index, /AttoCRM/);
 assert.match(installer, /\[string\]\$ReleaseTag\s*=\s*'v2\.1\.1'/);
-assert.match(installer, /\$Repository\s*=\s*'ricarossetto\/Atrium-Senda'/);
+assert.match(installer, /\$Repository\s*=\s*'escritoriogabriel\/AttoCRM'/);
 assert.match(installer, /archive\/refs\/tags\/\$ReleaseTag\.zip/);
 assert.match(installer, /archive\/refs\/heads\/\$SourceRef\.zip/);
 assert.doesNotMatch(installer, /\$PSScriptRoot|\bexit\b/i);

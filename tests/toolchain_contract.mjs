@@ -5,9 +5,9 @@ console.log('\n=== CONTRATO CANÔNICO DE TOOLCHAIN ===\n');
 
 const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 const launcher = await readFile(new URL('../AttoCRM.bat', import.meta.url), 'utf8');
-const legacyWrapper = await readFile(new URL('../scripts/windows/iniciar-atrium.bat', import.meta.url), 'utf8');
-const bootstrap = await readFile(new URL('../scripts/windows/atrium-bootstrap.ps1', import.meta.url), 'utf8');
-const serverLauncher = await readFile(new URL('../scripts/windows/atrium-server.ps1', import.meta.url), 'utf8');
+const legacyWrapper = await readFile(new URL('../scripts/windows/iniciar-attocrm.bat', import.meta.url), 'utf8');
+const bootstrap = await readFile(new URL('../scripts/windows/attocrm-bootstrap.ps1', import.meta.url), 'utf8');
+const serverLauncher = await readFile(new URL('../scripts/windows/attocrm-server.ps1', import.meta.url), 'utf8');
 const installer = await readFile(new URL('../install.ps1', import.meta.url), 'utf8');
 const attributes = await readFile(new URL('../.gitattributes', import.meta.url), 'utf8');
 const workflow = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
@@ -24,7 +24,7 @@ assert.match(launcher, /chcp 65001/i);
 assert.match(launcher, /pushd "%~dp0"/i);
 assert.match(launcher, /--doctor/i);
 assert.match(launcher, /--install-only/i);
-assert.match(launcher, /scripts\\windows\\atrium-bootstrap\.ps1/i);
+assert.match(launcher, /scripts\\windows\\attocrm-bootstrap\.ps1/i);
 assert.match(launcher, /if not "%AttoCRM_EXIT%"=="0"/i);
 assert.match(launcher, /\bpause\b/i);
 assert.match(legacyWrapper, /call "%~dp0\.\.\\\.\.\\AttoCRM\.bat" %\*/i);
@@ -36,8 +36,8 @@ assert.match(attributes, /^\*\.ps1 text eol=crlf$/m);
 assert.match(installer, /archive\/refs\/tags\/\$ReleaseTag\.zip/);
 assert.match(installer, /LocalApplicationData/);
 assert.match(installer, /preservando \.env, \.env\.collector e data/i);
-assert.match(installer, /scripts\\windows\\atrium-bootstrap\.ps1/i);
-assert.match(installer, /scripts\\windows\\atrium-server\.ps1/i);
+assert.match(installer, /scripts\\windows\\attocrm-bootstrap\.ps1/i);
+assert.match(installer, /scripts\\windows\\attocrm-server\.ps1/i);
 assert.match(installer, /archive\/refs\/heads\/\$SourceRef\.zip/);
 assert.match(installer, /WScript\.Shell/);
 
@@ -56,8 +56,8 @@ assert.match(bootstrap, /chromium\.executablePath\(\)/);
 assert.match(bootstrap, /corepack pnpm exec playwright install chromium/);
 assert.match(bootstrap, /\/api\/auth\/status/);
 assert.match(serverLauncher, /corepack pnpm start/);
-assert.match(bootstrap, /Get-AtriumServerState/);
-assert.match(bootstrap, /Wait-AtriumHealthy/);
+assert.match(bootstrap, /Get-AttoCRMServerState/);
+assert.match(bootstrap, /Wait-AttoCRMHealthy/);
 
 for (const source of [launcher, legacyWrapper, bootstrap, serverLauncher, installer]) {
   assert.doesNotMatch(source, /\brunas\b|net\s+session/i, 'O inicializador não pode exigir elevação administrativa própria.');

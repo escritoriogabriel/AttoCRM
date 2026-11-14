@@ -9,9 +9,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
-$Repository = 'ricarossetto/Atrium-Senda'
+$Repository = 'escritoriogabriel/AttoCRM'
 $ResolvedInstallDirectory = [System.IO.Path]::GetFullPath($InstallDirectory)
-$TemporaryDirectory = Join-Path ([System.IO.Path]::GetTempPath()) ("atrium-install-" + [Guid]::NewGuid().ToString('N'))
+$TemporaryDirectory = Join-Path ([System.IO.Path]::GetTempPath()) ("attocrm-install-" + [Guid]::NewGuid().ToString('N'))
 
 function Stop-Install([string]$Message) {
     Write-Host "[ERRO] $Message" -ForegroundColor Red
@@ -43,7 +43,7 @@ function Resolve-OfficialArchive {
 }
 
 function Assert-DownloadedPackage([string]$SourceDirectory, [AllowNull()][string]$ExpectedVersion) {
-    foreach ($relativePath in @('AttoCRM.bat', 'package.json', 'pnpm-lock.yaml', 'server.mjs', 'index.html', 'scripts\windows\atrium-bootstrap.ps1', 'scripts\windows\atrium-server.ps1')) {
+    foreach ($relativePath in @('AttoCRM.bat', 'package.json', 'pnpm-lock.yaml', 'server.mjs', 'index.html', 'scripts\windows\attocrm-bootstrap.ps1', 'scripts\windows\attocrm-server.ps1')) {
         if (-not (Test-Path -LiteralPath (Join-Path $SourceDirectory $relativePath))) {
             Stop-Install "O pacote oficial está incompleto: $relativePath não foi encontrado."
         }
@@ -53,7 +53,7 @@ function Assert-DownloadedPackage([string]$SourceDirectory, [AllowNull()][string
     } catch {
         Stop-Install 'O package.json do pacote oficial é inválido.'
     }
-    if ($package.name -ne 'atrium' -or $package.version -notmatch '^\d+\.\d+\.\d+$') {
+    if ($package.name -ne 'attocrm' -or $package.version -notmatch '^\d+\.\d+\.\d+$') {
         Stop-Install 'O pacote baixado não foi reconhecido como uma distribuição do AttoCRM.'
     }
     if ($ExpectedVersion -and $package.version -ne $ExpectedVersion) {
@@ -61,7 +61,7 @@ function Assert-DownloadedPackage([string]$SourceDirectory, [AllowNull()][string
     }
 }
 
-function New-AtriumShortcut([string]$ShortcutPath) {
+function New-AttoCRMShortcut([string]$ShortcutPath) {
     $shell = New-Object -ComObject WScript.Shell
     $shortcut = $shell.CreateShortcut($ShortcutPath)
     $shortcut.TargetPath = Join-Path $ResolvedInstallDirectory 'AttoCRM.bat'
@@ -72,14 +72,14 @@ function New-AtriumShortcut([string]$ShortcutPath) {
     $shortcut.Save()
 }
 
-function Install-AtriumShortcuts {
+function Install-AttoCRMShortcuts {
     $desktopDirectory = [Environment]::GetFolderPath('Desktop')
     $startMenuDirectory = [Environment]::GetFolderPath('Programs')
     if ([string]::IsNullOrWhiteSpace($desktopDirectory) -or [string]::IsNullOrWhiteSpace($startMenuDirectory)) {
         Stop-Install 'O Windows não informou os diretórios da Área de Trabalho e do Menu Iniciar.'
     }
-    New-AtriumShortcut (Join-Path $desktopDirectory 'AttoCRM.lnk')
-    New-AtriumShortcut (Join-Path $startMenuDirectory 'AttoCRM.lnk')
+    New-AttoCRMShortcut (Join-Path $desktopDirectory 'AttoCRM.lnk')
+    New-AttoCRMShortcut (Join-Path $startMenuDirectory 'AttoCRM.lnk')
     Write-Host '[OK] Atalhos AttoCRM criados na Área de Trabalho e no Menu Iniciar.' -ForegroundColor Green
     Write-Host '[INFO] Como o pacote não inclui um .ico oficial, os atalhos usam o ícone nativo do Windows PowerShell.' -ForegroundColor DarkGray
 }
@@ -98,7 +98,7 @@ if (Test-Path -LiteralPath $ResolvedInstallDirectory) {
 
 New-Item -ItemType Directory -Path $TemporaryDirectory -Force | Out-Null
 try {
-    $archivePath = Join-Path $TemporaryDirectory 'atrium.zip'
+    $archivePath = Join-Path $TemporaryDirectory 'attocrm.zip'
     Write-Host "Baixando AttoCRM ($($source.Label)) do repositório oficial..." -ForegroundColor DarkYellow
     Invoke-WebRequest -Uri $source.Url -OutFile $archivePath -UseBasicParsing
     if (-not (Test-Path -LiteralPath $archivePath) -or (Get-Item -LiteralPath $archivePath).Length -lt 1024) {
@@ -118,14 +118,14 @@ try {
         Copy-Item -LiteralPath $_.FullName -Destination $ResolvedInstallDirectory -Recurse -Force
     }
 
-    $bootstrap = Join-Path $ResolvedInstallDirectory 'scripts\windows\atrium-bootstrap.ps1'
+    $bootstrap = Join-Path $ResolvedInstallDirectory 'scripts\windows\attocrm-bootstrap.ps1'
     if (-not (Test-Path -LiteralPath $bootstrap)) { Stop-Install 'O inicializador do Windows não foi encontrado no pacote instalado.' }
 
     Write-Host 'Arquivos validados. Preparando dependências do AttoCRM...' -ForegroundColor Green
     & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $bootstrap -InstallOnly
     if ($LASTEXITCODE -ne 0) { Stop-Install "A preparação do AttoCRM falhou com o código $LASTEXITCODE." }
 
-    Install-AtriumShortcuts
+    Install-AttoCRMShortcuts
 
     Write-Host 'Iniciando o AttoCRM e aguardando o servidor ficar saudável...' -ForegroundColor DarkYellow
     & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $bootstrap

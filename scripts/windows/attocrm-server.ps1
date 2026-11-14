@@ -4,8 +4,8 @@ param()
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$AtriumRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-Set-Location -LiteralPath $AtriumRoot
+$AttoCRMRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+Set-Location -LiteralPath $AttoCRMRoot
 
 Write-Host '==============================================================='
 Write-Host '  AttoCRM 2.1.1 — SERVIDOR LOCAL'
