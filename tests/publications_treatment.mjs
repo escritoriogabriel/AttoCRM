@@ -765,6 +765,9 @@ try {
       await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
       await page.waitForTimeout(200);
 
+      const toastPointerEvents = await page.locator('#toastRegion').evaluate(element => getComputedStyle(element).pointerEvents);
+      assert.equal(toastPointerEvents, 'none', 'Notificações não podem interceptar ações da interface.');
+
       const badgeColors = await page.evaluate(() => {
         const createAndMeasure = (className) => {
           const el = document.createElement('span');

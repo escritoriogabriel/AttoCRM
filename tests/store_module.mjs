@@ -73,6 +73,11 @@ try {
   await page.locator('#finishRecovery').click();
   await page.locator('#appShell:not(.hidden)').waitFor();
   await page.locator('#systemStatusBar').waitFor({ state: 'attached' });
+  await page.waitForFunction(() => {
+    const app = window.Atrium?.App;
+    const audit = window.Atrium?.Store?.state?.audit || [];
+    return app && !app.syncInProgress && audit.some(entry => entry.action === 'Sincronização concluída');
+  }, null, { timeout: 30_000 });
   await page.evaluate(() => window.Atrium.Store.flush());
   assert.equal(stateReads, 1, 'Store.load deve executar uma única vez no boot inicial.');
 

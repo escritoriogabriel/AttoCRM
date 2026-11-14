@@ -795,7 +795,7 @@ td small { color: var(--text-secondary); }
 .field select option { background: var(--surface); color: var(--text-primary); }
 .field-note { color: var(--muted); font-size: 9px; line-height: 1.5; }
 
-.toast-region { position: fixed; right: 22px; bottom: 22px; display: grid; gap: 9px; z-index: 100; }
+.toast-region { position: fixed; right: 22px; bottom: 22px; display: grid; gap: 9px; z-index: 100; pointer-events: none; }
 .toast { min-width: 280px; max-width: 420px; display: flex; align-items: center; gap: 10px; padding: 13px 15px; color: var(--ivory); background: #1d1c19; border: 1px solid var(--line-strong); border-left: 3px solid var(--gold); border-radius: 10px; box-shadow: var(--shadow); animation: toastIn .22s ease; }
 .toast.success { border-left-color: var(--success); }
 .toast.error { border-left-color: var(--danger); }
@@ -890,7 +890,7 @@ td small { color: var(--text-secondary); }
   .portal-coverage-row .portal-qr-button { grid-column: 2; justify-self: start; }
 }
 
-/* Autenticação e segundo fator Atrium Senda */
+/* Autenticação e segundo fator AttoCRM */
 .auth-gate{min-height:100vh;display:grid;grid-template-columns:minmax(380px,1.05fr) minmax(420px,.95fr);background:#090908;color:var(--ivory)}
 .auth-gate.hidden{display:none!important}
 .auth-visual{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(38px,6vw,88px);border-right:1px solid rgba(212,175,55,.2);background:radial-gradient(circle at 25% 25%,rgba(212,175,55,.16),transparent 45%),radial-gradient(circle at 85% 75%,rgba(74,123,176,.08),transparent 45%),linear-gradient(135deg,#131310 0%,#090908 100%)}
